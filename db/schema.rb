@@ -10,7 +10,21 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_17_164315) do
+ActiveRecord::Schema[8.0].define(version: 2025_03_24_151257) do
+  create_table "products", force: :cascade do |t|
+    t.string "code", null: false
+    t.boolean "packaged", default: false
+    t.decimal "diameter", precision: 10, scale: 2
+    t.decimal "length", precision: 10, scale: 2
+    t.string "description", null: false
+    t.text "long_description"
+    t.decimal "weight", precision: 10, scale: 2
+    t.integer "bundle", default: 1
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["code"], name: "index_products_on_code", unique: true
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
