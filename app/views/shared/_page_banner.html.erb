@@ -1,0 +1,24 @@
+<div class="banner">
+  <div class="container">
+    <h1 class="fw-bold mb-2"><%= title %></h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="<%= root_path %>" class="text-decoration-none">Home</a></li>
+        
+        <% if defined?(parents) && parents.is_a?(Array) && parents.any? %>
+          <% parents.each do |parent| %>
+            <li class="breadcrumb-item">
+              <a href="<%= parent[:path] %>" class="text-decoration-none"><%= parent[:title] %></a>
+            </li>
+          <% end %>
+        <% elsif defined?(parent_path) && defined?(parent_title) %>
+          <li class="breadcrumb-item">
+            <a href="<%= parent_path %>" class="text-decoration-none"><%= parent_title %></a>
+          </li>
+        <% end %>
+        
+        <li class="breadcrumb-item active" aria-current="page"><%= title %></li>
+      </ol>
+    </nav>
+  </div>
+</div> 

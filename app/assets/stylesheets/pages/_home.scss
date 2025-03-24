@@ -1,0 +1,140 @@
+// Styles specific to the home page 
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('https://via.placeholder.com/1920x600') center/cover no-repeat;
+    padding: 7rem 0;
+    color: white;
+}
+
+.product-category-card {
+    transition: transform 0.3s, box-shadow 0.3s;
+    height: 100%;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.product-category-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.product-category-img {
+    height: 180px;
+    object-fit: cover;
+}
+
+.industry-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+}
+
+.industry-card {
+    transition: transform 0.3s;
+    height: 100%;
+}
+
+.industry-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 1.25rem;
+}
+
+.bg-primary-subtle {
+    background-color: rgba(13, 110, 253, 0.1);
+    color: #0d6efd;
+}
+
+.bg-success-subtle {
+    background-color: rgba(25, 135, 84, 0.1);
+    color: #198754;
+}
+
+.bg-warning-subtle {
+    background-color: rgba(255, 193, 7, 0.1);
+    color: #ffc107;
+}
+
+.bg-danger-subtle {
+    background-color: rgba(220, 53, 69, 0.1);
+    color: #dc3545;
+}
+
+.testimonial-card {
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.testimonial-img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid white;
+}
+
+.quote-icon {
+    font-size: 3rem;
+    position: absolute;
+    opacity: 0.1;
+}
+
+.request-quote-btn {
+    background-color: #e67e22;
+    border-color: #d35400;
+}
+
+.request-quote-btn:hover {
+    background-color: #d35400;
+    border-color: #c44c00;
+}
+
+.catalog-btn {
+    font-size: 1.1rem;
+    padding: 0.75rem 1.5rem;
+}
+
+.cta-section {
+    background-color: #f8f9fa;
+    padding: 5rem 0;
+}
+
+.section-title {
+    position: relative;
+    margin-bottom: 2.5rem;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background-color: #0d6efd;
+}
+
+.counter-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.counter-text {
+    color: #6c757d;
+} 

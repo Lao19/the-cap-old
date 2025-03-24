@@ -1,2 +1,18 @@
-@import 'bootstrap/scss/bootstrap';
-@import 'bootstrap-icons/font/bootstrap-icons';
+@import "bootstrap/scss/bootstrap";
+@import "bootstrap-icons/font/bootstrap-icons";
+
+// Custom variables and mixins
+@import "variables";
+
+// Layout components
+@import "layouts/application";
+@import "layouts/admin";
+
+// Shared components
+@import "components/header";
+@import "components/footer";
+@import "components/banner";
+
+// Page-specific styles
+@import "pages/home";
+@import "pages/auth";

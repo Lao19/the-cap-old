@@ -23,7 +23,11 @@
   </head>
 
   <body>
-    <div data-controller="hello"></div>
-    <%= yield %>
+    <%= render 'shared/header' %>
+    
+      <%= render 'shared/flash_messages' if flash.any? %>
+      <%= yield %>
+    
+    <%= render 'shared/footer' %>
   </body>
 </html>

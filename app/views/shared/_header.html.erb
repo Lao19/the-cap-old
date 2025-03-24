@@ -1,0 +1,76 @@
+<header>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+    <div class="container">
+      <a class="navbar-brand" href="<%= root_path %>">
+        <span class="text-primary">Captain</span>Fasteners
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" href="<%= root_path %>">Home</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+              Products
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Bolts</a></li>
+              <li><a class="dropdown-item" href="#">Nuts</a></li>
+              <li><a class="dropdown-item" href="#">Screws</a></li>
+              <li><a class="dropdown-item" href="#">Washers</a></li>
+              <li><a class="dropdown-item" href="#">Anchors</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">Specialty Fasteners</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Industries</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Resources</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Contact</a>
+          </li>
+        </ul>
+        <form class="d-flex me-3">
+          <div class="input-group">
+            <input class="form-control" type="search" placeholder="Search fasteners..." aria-label="Search">
+            <button class="btn btn-outline-primary" type="submit"><i class="bi bi-search"></i></button>
+          </div>
+        </form>
+        <div class="d-flex align-items-center">
+          <% if user_signed_in? %>
+            <li class="nav-item dropdown list-unstyled">
+              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <%= current_user.email %>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                <li><a class="dropdown-item" href="#">My Account</a></li>
+                <li><a class="dropdown-item" href="#">Orders</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><%= button_to "Sign Out", destroy_user_session_path, method: :delete, class: "dropdown-item" %></li>
+              </ul>
+            </li>
+          <% else %>
+            <a href="<%= new_user_session_path %>" class="text-dark me-3"><i class="bi bi-person fs-5"></i></a>
+          <% end %>
+          <a href="#" class="position-relative text-dark">
+            <i class="bi bi-cart3 fs-5"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              0
+              <span class="visually-hidden">items in cart</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header> 

@@ -1,0 +1,24 @@
+// Styles for the footer component
+footer.bg-dark {
+    background-color: #212529 !important;
+}
+
+footer a.text-muted:hover {
+    color: #fff !important;
+    text-decoration: none;
+}
+
+footer .social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    transition: background-color 0.3s;
+}
+
+footer .social-icons a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+} 
