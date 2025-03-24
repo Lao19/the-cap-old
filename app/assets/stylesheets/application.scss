@@ -1,0 +1,17 @@
+// Bootstrap and icons
+@import "bootstrap/scss/bootstrap";
+@import "bootstrap-icons/font/bootstrap-icons";
+
+// Custom variables and mixins
+@import "variables";
+
+// Shared components
+@import "shared/header";
+@import "shared/footer";
+@import "shared/banner";
+@import "shared/flash";
+
+// Application-specific components
+@import "application/layout";
+@import "application/home";
+@import "application/auth"; 

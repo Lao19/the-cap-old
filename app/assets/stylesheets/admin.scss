@@ -1,0 +1,14 @@
+// Bootstrap and icons
+@import "bootstrap/scss/bootstrap";
+@import "bootstrap-icons/font/bootstrap-icons";
+
+// Custom variables and mixins
+@import "variables";
+
+// Shared components
+@import "shared/flash";
+
+// Admin-specific components
+@import "admin/layout";
+@import "admin/header";
+@import "admin/sidebar";
