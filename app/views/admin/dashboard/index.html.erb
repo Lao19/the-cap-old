@@ -1,0 +1,17 @@
+<div class="container mt-4">
+  <h1>Dashboard</h1>
+  
+  <div class="row mt-4">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header">
+          Welcome
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Hello, <%= current_user.email %></h5>
+          <p class="card-text">You are logged in as <%= current_user.role %>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 
