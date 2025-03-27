@@ -6,7 +6,5 @@ class CreateMaterialGrades < ActiveRecord::Migration[8.0]
 
       t.timestamps
     end
-    
-    add_index :material_grades, :material_id
   end
 end
