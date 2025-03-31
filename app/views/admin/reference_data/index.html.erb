@@ -1,0 +1,22 @@
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+  <h1 class="h2">Reference Data Management</h1>
+</div>
+
+<p class="lead">Select a reference data type to manage:</p>
+
+<div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
+  <% @model_stats.each do |key, stats| %>
+    <div class="col">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title"><%= stats[:name] %></h5>
+          <p class="card-text">
+            <span class="badge bg-primary"><%= stats[:count] %> records</span>
+            <span class="badge bg-info"><%= stats[:product_count] %> products using</span>
+          </p>
+          <%= link_to "Manage #{stats[:name]}", admin_reference_data_show_path(model: key), class: "btn btn-outline-primary" %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div> 

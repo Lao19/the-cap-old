@@ -9,6 +9,14 @@ Rails.application.routes.draw do
     get 'dashboard', to: 'dashboard#index', as: :dashboard
     resources :categories
     root to: 'dashboard#index'
+    
+    # Reference Data routes
+    get 'reference_data', to: 'reference_data#index'
+    get 'reference_data/:model', to: 'reference_data#show', as: 'reference_data_show'
+    post 'reference_data/:model', to: 'reference_data#create', as: 'reference_data_create'
+    get 'reference_data/:model/:id/edit', to: 'reference_data#edit', as: 'edit_reference_data'
+    patch 'reference_data/:model/:id', to: 'reference_data#update', as: 'reference_data_update'
+    delete 'reference_data/:model/:id', to: 'reference_data#destroy', as: 'reference_data_destroy'
   end
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

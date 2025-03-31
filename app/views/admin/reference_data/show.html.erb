@@ -1,0 +1,124 @@
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+  <h1 class="h2">Manage <%= @model_name_plural %></h1>
+  <div class="btn-toolbar mb-2 mb-md-0">
+    <div class="btn-group me-2">
+      <%= link_to "Back to Reference Data", admin_reference_data_path, class: "btn btn-sm btn-outline-secondary" %>
+    </div>
+  </div>
+</div>
+
+<div class="row mb-4">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">All <%= @model_name_plural %></h5>
+        <button class="btn btn-sm btn-primary" data-bs-toggle="collapse" data-bs-target="#newRecordForm">
+          <i class="bi bi-plus-circle"></i> Add New
+        </button>
+      </div>
+      <div class="card-body">
+        <div class="collapse mb-4" id="newRecordForm">
+          <div class="card card-body bg-light">
+            <h5 class="card-title">Add New <%= @model_name %></h5>
+            
+            <%= form_with model: @new_record, url: admin_reference_data_create_path(model: params[:model]), class: "row g-3" do |f| %>
+              <div class="col-md-6">
+                <%= f.label :name, class: "form-label" %>
+                <%= f.text_field :name, class: "form-control", required: true %>
+              </div>
+              
+              <% if @model_class == Material || @model_class == Finish %>
+                <div class="col-md-6">
+                  <%= f.label :code, class: "form-label" %>
+                  <%= f.text_field :code, class: "form-control" %>
+                </div>
+              <% end %>
+              
+              <% if @model_class == MaterialGrade %>
+                <div class="col-md-6">
+                  <%= f.label :material_id, "Material", class: "form-label" %>
+                  <%= f.collection_select :material_id, @materials, :id, :name, {}, { class: "form-select", required: true } %>
+                </div>
+              <% end %>
+              
+              <div class="col-12">
+                <%= f.submit "Create #{@model_name}", class: "btn btn-primary" %>
+                <button type="button" class="btn btn-secondary" data-bs-toggle="collapse" data-bs-target="#newRecordForm">Cancel</button>
+              </div>
+            <% end %>
+          </div>
+        </div>
+        
+        <% if @records.any? %>
+          <div class="table-responsive">
+            <table class="table table-striped table-hover">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <% if @model_class == Material || @model_class == Finish %>
+                    <th>Code</th>
+                  <% end %>
+                  <% if @model_class == MaterialGrade %>
+                    <th>Material</th>
+                  <% end %>
+                  <th>Products</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @records.each do |record| %>
+                  <tr>
+                    <td><%= record.name %></td>
+                    <% if @model_class == Material || @model_class == Finish %>
+                      <td><%= record.code %></td>
+                    <% end %>
+                    <% if @model_class == MaterialGrade %>
+                      <td><%= record.material&.name %></td>
+                    <% end %>
+                    <td>
+                      <% product_count = record.products.count %>
+                      <span class="badge bg-<%= product_count > 0 ? 'info' : 'secondary' %>">
+                        <%= product_count %> products
+                      </span>
+                    </td>
+                    <td>
+                      <%= link_to "/admin/reference_data/#{params[:model]}/#{record.id}/edit", class: "btn btn-sm btn-outline-primary me-1" do %>
+                        <i class="bi bi-pencil"></i>
+                      <% end %>
+                      
+                      <%= button_to admin_reference_data_destroy_path(model: params[:model], id: record.id), method: :delete, class: "btn btn-sm btn-outline-danger", form: { style: "display: inline-block;" }, data: { turbo_confirm: "Are you sure? This cannot be undone." }, disabled: record.products.any? do %>
+                        <i class="bi bi-trash"></i>
+                      <% end %>
+                    </td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        <% else %>
+          <div class="alert alert-info">
+            No <%= @model_name_plural.downcase %> found. Click "Add New" to create one.
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0">Quick Navigation</h5>
+      </div>
+      <div class="card-body">
+        <div class="list-group">
+          <% Admin::ReferenceDataController::ALLOWED_MODELS.each do |key, model_class| %>
+            <%= link_to admin_reference_data_show_path(model: key), class: "list-group-item list-group-item-action d-flex justify-content-between align-items-center #{params[:model] == key ? 'active' : ''}" do %>
+              <%= model_class.model_name.human.pluralize %>
+              <span class="badge bg-primary rounded-pill"><%= model_class.count %></span>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 
