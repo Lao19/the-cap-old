@@ -1,26 +1,32 @@
 class Product < ApplicationRecord
-  # Validations
-  validates :code, presence: true, uniqueness: true
+  belongs_to :material, optional: true
+  belongs_to :material_grade, optional: true
+  belongs_to :thread_type, optional: true
+  belongs_to :head_type, optional: true
+  belongs_to :point_type, optional: true
+  belongs_to :finish, optional: true
+  belongs_to :drive_type, optional: true
+  
+  has_many :product_categories, dependent: :destroy
+  has_many :categories, through: :product_categories
+  
+  validates :sku, presence: true, uniqueness: true
   validates :description, presence: true
+  validates :length, :thread_length, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
   
-  # Numeric validations
-  validates :diameter, :length, :weight, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
-  validates :bundle, numericality: { only_integer: true, greater_than: 0 }
+  enum measurement_system: { inch: "INCH", metric: "METRIC" }
   
-  # Scopes
-  scope :packaged, -> { where(packaged: true) }
-  scope :unpackaged, -> { where(packaged: false) }
+  scope :active, -> { where(active: true) }
   
-  # Methods
-  def dimensions
-    "#{diameter}mm x #{length}mm"
+  def full_name
+    short_description.presence || description
   end
   
   def to_param
-    code
+    sku
   end
   
   def display_name
-    "#{code} - #{description}"
+    "#{sku} - #{short_description || description}"
   end
 end 
