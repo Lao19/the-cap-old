@@ -1,0 +1,196 @@
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+  <h1 class="h2">Products</h1>
+  <div class="btn-toolbar mb-2 mb-md-0">
+    <div class="btn-group me-2">
+      <%= link_to new_admin_product_path, class: "btn btn-sm btn-outline-primary" do %>
+        <i class="bi bi-plus-circle"></i> Add New Product
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<div class="row mb-4">
+  <div class="col-md-12">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0">Search & Filter</h5>
+      </div>
+      <div class="card-body">
+        <%= form_with url: admin_products_path, method: :get, class: "row g-3" do |f| %>
+          <div class="col-md-4">
+            <%= f.label :search, "Search", class: "form-label" %>
+            <%= f.text_field :search, value: params[:search], class: "form-control", placeholder: "Search by SKU or description" %>
+          </div>
+          
+          <div class="col-md-4">
+            <%= f.label :material_id, "Material", class: "form-label" %>
+            <%= f.collection_select :material_id, @materials, :id, :name, { include_blank: "All Materials", selected: params[:material_id] }, { class: "form-select" } %>
+          </div>
+          
+          <div class="col-md-4">
+            <%= f.label :measurement_system, "Measurement System", class: "form-label" %>
+            <%= f.select :measurement_system, [["All", ""], ["Imperial", "inch"], ["Metric", "metric"]], { selected: params[:measurement_system] }, { class: "form-select" } %>
+          </div>
+          
+          <div class="col-12">
+            <button type="button" class="btn btn-link" data-bs-toggle="collapse" data-bs-target="#advancedFilters">
+              Advanced Filters <i class="bi bi-chevron-down"></i>
+            </button>
+          </div>
+          
+          <div class="collapse <%= params[:material_grade_id].present? || params[:thread_type_id].present? || params[:head_type_id].present? || params[:point_type_id].present? || params[:finish_id].present? || params[:drive_type_id].present? ? 'show' : '' %>" id="advancedFilters">
+            <div class="row g-3">
+              <div class="col-md-4">
+                <%= f.label :material_grade_id, "Material Grade", class: "form-label" %>
+                <%= f.collection_select :material_grade_id, @material_grades, :id, :name, { include_blank: "All Grades", selected: params[:material_grade_id] }, { class: "form-select" } %>
+              </div>
+              
+              <div class="col-md-4">
+                <%= f.label :thread_type_id, "Thread Type", class: "form-label" %>
+                <%= f.collection_select :thread_type_id, @thread_types, :id, :name, { include_blank: "All Thread Types", selected: params[:thread_type_id] }, { class: "form-select" } %>
+              </div>
+              
+              <div class="col-md-4">
+                <%= f.label :head_type_id, "Head Type", class: "form-label" %>
+                <%= f.collection_select :head_type_id, @head_types, :id, :name, { include_blank: "All Head Types", selected: params[:head_type_id] }, { class: "form-select" } %>
+              </div>
+              
+              <div class="col-md-4">
+                <%= f.label :point_type_id, "Point Type", class: "form-label" %>
+                <%= f.collection_select :point_type_id, @point_types, :id, :name, { include_blank: "All Point Types", selected: params[:point_type_id] }, { class: "form-select" } %>
+              </div>
+              
+              <div class="col-md-4">
+                <%= f.label :finish_id, "Finish", class: "form-label" %>
+                <%= f.collection_select :finish_id, @finishes, :id, :name, { include_blank: "All Finishes", selected: params[:finish_id] }, { class: "form-select" } %>
+              </div>
+              
+              <div class="col-md-4">
+                <%= f.label :drive_type_id, "Drive Type", class: "form-label" %>
+                <%= f.collection_select :drive_type_id, @drive_types, :id, :name, { include_blank: "All Drive Types", selected: params[:drive_type_id] }, { class: "form-select" } %>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12">
+            <%= f.submit "Apply Filters", class: "btn btn-primary" %>
+            <%= link_to "Clear Filters", admin_products_path, class: "btn btn-outline-secondary" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Products (<%= @total_count %>)</h5>
+      </div>
+      <div class="card-body">
+        <% if @products.any? %>
+          <div class="table-responsive">
+            <table class="table table-striped table-hover">
+              <thead>
+                <tr>
+                  <th>
+                    <%= link_to "SKU", admin_products_path(request.parameters.merge(sort: 'sku', direction: params[:sort] == 'sku' && params[:direction] == 'asc' ? 'desc' : 'asc')) %>
+                    <% if params[:sort] == 'sku' %>
+                      <i class="bi bi-arrow-<%= params[:direction] == 'asc' ? 'up' : 'down' %>"></i>
+                    <% end %>
+                  </th>
+                  <th>Description</th>
+                  <th>Material</th>
+                  <th>Thread Type</th>
+                  <th>Head Type</th>
+                  <th>Length</th>
+                  <th>System</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @products.each do |product| %>
+                  <tr>
+                    <td><%= link_to product.sku, admin_product_path(product) %></td>
+                    <td><%= product.short_description.presence || truncate(product.description, length: 50) %></td>
+                    <td>
+                      <% if product.material %>
+                        <%= link_to product.material.name, admin_reference_data_show_path(model: 'materials'), class: "badge bg-info text-decoration-none" %>
+                        <% if product.material_grade %>
+                          / <%= link_to product.material_grade.name, admin_reference_data_show_path(model: 'material_grades'), class: "badge bg-secondary text-decoration-none" %>
+                        <% end %>
+                      <% end %>
+                    </td>
+                    <td>
+                      <% if product.thread_type %>
+                        <%= link_to product.thread_type.name, admin_reference_data_show_path(model: 'thread_types'), class: "badge bg-info text-decoration-none" %>
+                      <% end %>
+                    </td>
+                    <td>
+                      <% if product.head_type %>
+                        <%= link_to product.head_type.name, admin_reference_data_show_path(model: 'head_types'), class: "badge bg-info text-decoration-none" %>
+                      <% end %>
+                    </td>
+                    <td><%= product.length %></td>
+                    <td><span class="badge bg-<%= product.measurement_system == 'inch' ? 'warning' : 'primary' %>"><%= product.measurement_system == 'inch' ? 'Imperial' : 'Metric' %></span></td>
+                    <td><span class="badge bg-<%= product.active? ? 'success' : 'danger' %>"><%= product.active? ? 'Active' : 'Inactive' %></span></td>
+                    <td>
+                      <%= link_to admin_product_path(product), class: "btn btn-sm btn-outline-info me-1" do %>
+                        <i class="bi bi-eye"></i>
+                      <% end %>
+                      
+                      <%= link_to edit_admin_product_path(product), class: "btn btn-sm btn-outline-primary me-1" do %>
+                        <i class="bi bi-pencil"></i>
+                      <% end %>
+                      
+                      <%= button_to admin_product_path(product), method: :delete, class: "btn btn-sm btn-outline-danger", form: { style: "display: inline-block;" }, data: { turbo_confirm: "Are you sure? This cannot be undone." } do %>
+                        <i class="bi bi-trash"></i>
+                      <% end %>
+                    </td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+          
+          <!-- Custom Pagination -->
+          <% if @total_pages > 1 %>
+            <nav aria-label="Product pagination" class="mt-4">
+              <ul class="pagination justify-content-center">
+                <li class="page-item <%= @page <= 1 ? 'disabled' : '' %>">
+                  <%= link_to admin_products_path(request.parameters.merge(page: @page - 1)), class: "page-link", aria: { label: "Previous" } do %>
+                    <span aria-hidden="true">&laquo;</span>
+                  <% end %>
+                </li>
+                
+                <% (1..@total_pages).each do |page_num| %>
+                  <% if page_num == 1 || page_num == @total_pages || (@page - 2..@page + 2).include?(page_num) %>
+                    <li class="page-item <%= page_num == @page ? 'active' : '' %>">
+                      <%= link_to page_num, admin_products_path(request.parameters.merge(page: page_num)), class: "page-link" %>
+                    </li>
+                  <% elsif page_num == 2 && @page > 4 || page_num == @total_pages - 1 && @page < @total_pages - 3 %>
+                    <li class="page-item disabled">
+                      <span class="page-link">...</span>
+                    </li>
+                  <% end %>
+                <% end %>
+                
+                <li class="page-item <%= @page >= @total_pages ? 'disabled' : '' %>">
+                  <%= link_to admin_products_path(request.parameters.merge(page: @page + 1)), class: "page-link", aria: { label: "Next" } do %>
+                    <span aria-hidden="true">&raquo;</span>
+                  <% end %>
+                </li>
+              </ul>
+            </nav>
+          <% end %>
+        <% else %>
+          <div class="alert alert-info">
+            No products found. <%= link_to "Add a new product", new_admin_product_path %> or adjust your search filters.
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div> 

@@ -8,7 +8,7 @@ Rails.application.routes.draw do
   namespace :admin do
     get 'dashboard', to: 'dashboard#index', as: :dashboard
     resources :categories
-    root to: 'dashboard#index'
+    resources :products
     
     # Reference Data routes
     get 'reference_data', to: 'reference_data#index'
@@ -17,6 +17,8 @@ Rails.application.routes.draw do
     get 'reference_data/:model/:id/edit', to: 'reference_data#edit', as: 'edit_reference_data'
     patch 'reference_data/:model/:id', to: 'reference_data#update', as: 'reference_data_update'
     delete 'reference_data/:model/:id', to: 'reference_data#destroy', as: 'reference_data_destroy'
+    
+    root to: 'dashboard#index'
   end
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

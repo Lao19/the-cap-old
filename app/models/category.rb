@@ -26,4 +26,8 @@ class Category < ApplicationRecord
     end
     result.reverse
   end
+  
+  def root
+    parent ? parent.root : self
+  end
 end 

@@ -1,0 +1,195 @@
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+  <h1 class="h2">Product: <%= @product.sku %></h1>
+  <div class="btn-toolbar mb-2 mb-md-0">
+    <div class="btn-group me-2">
+      <%= link_to admin_products_path, class: "btn btn-sm btn-outline-secondary" do %>
+        <i class="bi bi-arrow-left"></i> Back to Products
+      <% end %>
+      <%= link_to edit_admin_product_path(@product), class: "btn btn-sm btn-outline-primary" do %>
+        <i class="bi bi-pencil"></i> Edit
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="card mb-4">
+      <div class="card-header">
+        <h5 class="mb-0">Product Details</h5>
+      </div>
+      <div class="card-body">
+        <div class="row mb-3">
+          <div class="col-md-3 fw-bold">SKU:</div>
+          <div class="col-md-9"><%= @product.sku %></div>
+        </div>
+        
+        <div class="row mb-3">
+          <div class="col-md-3 fw-bold">Description:</div>
+          <div class="col-md-9"><%= @product.description %></div>
+        </div>
+        
+        <div class="row mb-3">
+          <div class="col-md-3 fw-bold">Short Description:</div>
+          <div class="col-md-9"><%= @product.short_description.presence || "-" %></div>
+        </div>
+        
+        <div class="row mb-3">
+          <div class="col-md-3 fw-bold">Status:</div>
+          <div class="col-md-9">
+            <span class="badge bg-<%= @product.active? ? 'success' : 'danger' %>">
+              <%= @product.active? ? 'Active' : 'Inactive' %>
+            </span>
+          </div>
+        </div>
+        
+        <div class="row mb-3">
+          <div class="col-md-3 fw-bold">Measurement System:</div>
+          <div class="col-md-9">
+            <span class="badge bg-<%= @product.measurement_system == 'inch' ? 'warning' : 'primary' %>">
+              <%= @product.measurement_system == 'inch' ? 'Imperial' : 'Metric' %>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card mb-4">
+      <div class="card-header">
+        <h5 class="mb-0">Specifications</h5>
+      </div>
+      <div class="card-body">
+        <div class="row mb-3">
+          <div class="col-md-3 fw-bold">Material:</div>
+          <div class="col-md-9">
+            <% if @product.material %>
+              <%= link_to @product.material.name, admin_reference_data_show_path(model: 'materials'), class: "badge bg-info text-decoration-none" %>
+            <% else %>
+              -
+            <% end %>
+          </div>
+        </div>
+        
+        <div class="row mb-3">
+          <div class="col-md-3 fw-bold">Material Grade:</div>
+          <div class="col-md-9">
+            <% if @product.material_grade %>
+              <%= link_to @product.material_grade.name, admin_reference_data_show_path(model: 'material_grades'), class: "badge bg-info text-decoration-none" %>
+            <% else %>
+              -
+            <% end %>
+          </div>
+        </div>
+        
+        <div class="row mb-3">
+          <div class="col-md-3 fw-bold">Thread Type:</div>
+          <div class="col-md-9">
+            <% if @product.thread_type %>
+              <%= link_to @product.thread_type.name, admin_reference_data_show_path(model: 'thread_types'), class: "badge bg-info text-decoration-none" %>
+            <% else %>
+              -
+            <% end %>
+          </div>
+        </div>
+        
+        <div class="row mb-3">
+          <div class="col-md-3 fw-bold">Head Type:</div>
+          <div class="col-md-9">
+            <% if @product.head_type %>
+              <%= link_to @product.head_type.name, admin_reference_data_show_path(model: 'head_types'), class: "badge bg-info text-decoration-none" %>
+            <% else %>
+              -
+            <% end %>
+          </div>
+        </div>
+        
+        <div class="row mb-3">
+          <div class="col-md-3 fw-bold">Point Type:</div>
+          <div class="col-md-9">
+            <% if @product.point_type %>
+              <%= link_to @product.point_type.name, admin_reference_data_show_path(model: 'point_types'), class: "badge bg-info text-decoration-none" %>
+            <% else %>
+              -
+            <% end %>
+          </div>
+        </div>
+        
+        <div class="row mb-3">
+          <div class="col-md-3 fw-bold">Finish:</div>
+          <div class="col-md-9">
+            <% if @product.finish %>
+              <%= link_to @product.finish.name, admin_reference_data_show_path(model: 'finishes'), class: "badge bg-info text-decoration-none" %>
+            <% else %>
+              -
+            <% end %>
+          </div>
+        </div>
+        
+        <div class="row mb-3">
+          <div class="col-md-3 fw-bold">Drive Type:</div>
+          <div class="col-md-9">
+            <% if @product.drive_type %>
+              <%= link_to @product.drive_type.name, admin_reference_data_show_path(model: 'drive_types'), class: "badge bg-info text-decoration-none" %>
+            <% else %>
+              -
+            <% end %>
+          </div>
+        </div>
+        
+        <div class="row mb-3">
+          <div class="col-md-3 fw-bold">Length:</div>
+          <div class="col-md-9"><%= @product.length %> <%= @product.measurement_system == 'inch' ? 'in' : 'mm' %></div>
+        </div>
+        
+        <div class="row mb-3">
+          <div class="col-md-3 fw-bold">Thread Length:</div>
+          <div class="col-md-9"><%= @product.thread_length %> <%= @product.measurement_system == 'inch' ? 'in' : 'mm' %></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-4">
+    <div class="card mb-4">
+      <div class="card-header">
+        <h5 class="mb-0">Categories</h5>
+      </div>
+      <div class="card-body">
+        <% if @product.categories.any? %>
+          <ul class="list-group">
+            <% @product.categories.each do |category| %>
+              <li class="list-group-item">
+                <% 
+                  # Build the category path from root to current
+                  category_path = []
+                  current = category
+                  
+                  # Add the current category
+                  category_path.unshift(current.name)
+                  
+                  # Add all parent categories
+                  while current.parent
+                    current = current.parent
+                    category_path.unshift(current.name)
+                  end
+                %>
+                
+                <!-- Display the full path with arrows between levels -->
+                <% category_path.each_with_index do |cat_name, index| %>
+                  <% if index > 0 %> 
+                    <i class="bi bi-chevron-right text-muted mx-1"></i> 
+                  <% end %>
+                  <span class="<%= index == category_path.size - 1 ? 'fw-bold' : 'text-muted' %>">
+                    <%= cat_name %>
+                  </span>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="text-muted">No categories assigned to this product.</p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div> 
