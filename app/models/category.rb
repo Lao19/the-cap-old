@@ -15,4 +15,15 @@ class Category < ApplicationRecord
       [[root.name, root.id]] + root.subcategories.map { |sub| [["-- #{sub.name}", sub.id]] }
     end.flatten(1)
   end
+  
+  # Returns all ancestors of the current category
+  def ancestors
+    result = []
+    current = self.parent
+    while current
+      result << current
+      current = current.parent
+    end
+    result.reverse
+  end
 end 

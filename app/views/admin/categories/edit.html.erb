@@ -1,0 +1,62 @@
+<div class="container-fluid">
+  <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Edit Category</h1>
+    <div>
+      <% if @category.parent_id.present? %>
+        <%= link_to "Back to Parent", admin_category_path(@category.parent_id), class: "btn btn-outline-secondary" %>
+      <% else %>
+        <%= link_to "Back to Categories", admin_categories_path, class: "btn btn-outline-secondary" %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-body">
+          <%= form_with(model: [:admin, @category], local: true) do |form| %>
+            <% if @category.errors.any? %>
+              <div class="alert alert-danger">
+                <h6><%= pluralize(@category.errors.count, "error") %> prohibited this category from being saved:</h6>
+                <ul>
+                  <% @category.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                  <% end %>
+                </ul>
+              </div>
+            <% end %>
+
+            <div class="mb-3">
+              <%= form.label :name, class: "form-label" %>
+              <%= form.text_field :name, class: "form-control" %>
+            </div>
+
+            <div class="mb-3 form-check">
+              <%= form.check_box :is_visible, class: "form-check-input" %>
+              <%= form.label :is_visible, class: "form-check-label" %>
+            </div>
+
+            <div class="mb-3">
+              <%= form.label :display_order, class: "form-label" %>
+              <%= form.number_field :display_order, class: "form-control" %>
+            </div>
+
+            <div class="mb-3">
+              <%= form.label :meta_title, class: "form-label" %>
+              <%= form.text_field :meta_title, class: "form-control" %>
+            </div>
+
+            <div class="mb-3">
+              <%= form.label :meta_description, class: "form-label" %>
+              <%= form.text_area :meta_description, class: "form-control", rows: 3 %>
+            </div>
+
+            <div class="d-grid">
+              <%= form.submit "Update Category", class: "btn btn-primary" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

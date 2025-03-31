@@ -4,6 +4,7 @@ Rails.application.routes.draw do
 
   namespace :admin do
     get 'dashboard', to: 'dashboard#index', as: :dashboard
+    resources :categories
     root to: 'dashboard#index'
   end
 
