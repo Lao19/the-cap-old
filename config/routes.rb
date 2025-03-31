@@ -2,6 +2,9 @@ Rails.application.routes.draw do
   devise_for :users
   root "static_pages#home"
 
+  # Catalog routes
+  resources :catalog, only: [:index, :show]
+
   namespace :admin do
     get 'dashboard', to: 'dashboard#index', as: :dashboard
     resources :categories

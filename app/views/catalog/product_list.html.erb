@@ -1,0 +1,62 @@
+<%= render 'shared/page_banner', 
+  title: @category.name,
+  parents: @breadcrumb_parents %>
+
+<main class="container py-4">
+  <div class="row">
+    <!-- Left Sidebar - Categories & Filters -->
+    <%= render 'shared/catalog/sidebar', 
+      measurement_system: @measurement_system,
+      category: @category,
+      applied_filters: @applied_filters %>
+
+    <!-- Main Content -->
+    <div class="col-lg-9">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="h3 mb-0">Available Products</h2>
+      </div>
+
+      <% if @products_by_length.any? %>
+        <div class="bg-light p-3 rounded mb-4">
+          <h4 class="mb-0">Available Sizes</h4>
+        </div>
+        
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Length</th>
+                <th>SKU</th>
+                <th>Description</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @products_by_length.each do |length, products| %>
+                <% products.each do |product| %>
+                  <tr>
+                    <td><%= length %> <%= product.measurement_system == 0 ? 'in' : 'mm' %></td>
+                    <td><%= product.sku %></td>
+                    <td><%= product.short_description.presence || product.description.truncate(50) %></td>
+                    <td>
+                      <div class="btn-group btn-group-sm">
+                        <button class="btn btn-sm btn-primary">View Details</button>
+                        <button class="btn btn-sm btn-outline-primary">
+                          <i class="bi bi-cart-plus"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                <% end %>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <div class="alert alert-info">
+          No products found matching the selected criteria. Please try different filters.
+        </div>
+      <% end %>
+    </div>
+  </div>
+</main> 

@@ -1,0 +1,105 @@
+<%= render 'shared/page_banner', 
+  title: @category.name,
+  parents: @breadcrumb_parents %>
+
+<main class="container py-4">
+  <div class="row">
+    <!-- Left Sidebar - Categories & Filters -->
+    <%= render 'shared/catalog/sidebar', 
+      measurement_system: @measurement_system,
+      category: @category,
+      applied_filters: @applied_filters %>
+
+    <!-- Main Content -->
+    <div class="col-lg-9">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="h3 mb-0">
+          <% if @filters[:materials].present? %>
+            Select Material
+          <% elsif @filters[:thread_types].present? %>
+            Select Thread Type
+          <% elsif @filters[:thread_specifications].present? %>
+            Select Thread Specification
+          <% end %>
+        </h2>
+      </div>
+
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <% if @filters[:materials].present? %>
+          <% @filters[:materials].each do |material| %>
+            <div class="col">
+              <div class="card collection-card border h-100">
+                <img src="<%= asset_path('200.png') %>" class="collection-image" alt="<%= material.name %>">
+                <div class="card-body">
+                  <h5 class="card-title"><%= material.name %></h5>
+                  <p class="card-text">
+                    <%= material.code.present? ? "Code: #{material.code}" : "" %>
+                    <%= @category.name %> made from <%= material.name %>
+                  </p>
+                  <div class="mt-auto">
+                    <%= link_to "Select", 
+                                catalog_path(
+                                  measurement_system: @measurement_system,
+                                  category_id: @category.id,
+                                  material_id: material.id
+                                ), 
+                                class: "btn btn-outline-primary" %>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        <% elsif @filters[:thread_types].present? %>
+          <% @filters[:thread_types].each do |thread_type| %>
+            <div class="col">
+              <div class="card collection-card border h-100">
+                <img src="<%= asset_path('200.png') %>" class="collection-image" alt="<%= thread_type.name %>">
+                <div class="card-body">
+                  <h5 class="card-title"><%= thread_type.name %></h5>
+                  <p class="card-text">
+                    <%= @category.name %> with <%= thread_type.name %> threading
+                  </p>
+                  <div class="mt-auto">
+                    <%= link_to "Select", 
+                                catalog_path(
+                                  measurement_system: @measurement_system,
+                                  category_id: @category.id,
+                                  material_id: @material.id,
+                                  thread_type_id: thread_type.id
+                                ), 
+                                class: "btn btn-outline-primary" %>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        <% elsif @filters[:thread_specifications].present? %>
+          <% @filters[:thread_specifications].each do |spec| %>
+            <div class="col">
+              <div class="card collection-card border h-100">
+                <img src="<%= asset_path('200.png') %>" class="collection-image" alt="<%= spec[:name] %>">
+                <div class="card-body">
+                  <h5 class="card-title"><%= spec[:name] %></h5>
+                  <p class="card-text">
+                    <%= @category.name %> with <%= spec[:name] %> specification
+                  </p>
+                  <div class="mt-auto">
+                    <%= link_to "Select", 
+                                catalog_path(
+                                  measurement_system: @measurement_system,
+                                  category_id: @category.id,
+                                  material_id: @material.id,
+                                  thread_type_id: @thread_type.id,
+                                  thread_specification: spec[:id]
+                                ), 
+                                class: "btn btn-outline-primary" %>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</main> 

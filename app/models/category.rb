@@ -8,7 +8,7 @@ class Category < ApplicationRecord
   validates :name, presence: true
   
   scope :visible, -> { where(is_visible: true) }
-  scope :root_categories, -> { where(parent_id: nil) }
+  scope :root_categories, -> { where(parent_id: nil) } # Use parent_id for now
   
   def self.hierarchical_options
     root_categories.map do |root|
