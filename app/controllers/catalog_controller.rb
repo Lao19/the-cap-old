@@ -86,4 +86,41 @@ class CatalogController < ApplicationController
       render :product_list
     end
   end
+
+  def show_product
+    # Try to find by ID first (if it's a number)
+    if params[:id].to_i.to_s == params[:id]
+      @product = Product.find(params[:id])
+    else
+      # If not a number, try to find by SKU
+      @product = Product.find_by!(sku: params[:id])
+    end
+    
+    # Get the first category of the product for breadcrumb and sidebar
+    @category = @product.categories.first
+    
+    # Build breadcrumb data
+    @breadcrumb_parents = []
+    if @category
+      parent_id = @category.parent_id
+      while parent_id.present?
+        parent = Category.find(parent_id)
+        @breadcrumb_parents.unshift({ title: parent.name, path: catalog_path(parent) })
+        parent_id = parent.parent_id
+      end
+      @breadcrumb_parents << { title: @category.name, path: catalog_path(@category) }
+    end
+    
+    # Get related products (same category, different sizes)
+    if @category
+      @related_products = Product.active
+                                .joins(:product_categories)
+                                .where(product_categories: { category_id: @category.id })
+                                .where.not(id: @product.id)
+                                .limit(5)
+                                .order(:length)
+    else
+      @related_products = []
+    end
+  end
 end 

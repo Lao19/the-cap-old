@@ -40,7 +40,7 @@
                     <td><%= product.short_description.presence || product.description.truncate(50) %></td>
                     <td>
                       <div class="btn-group btn-group-sm">
-                        <button class="btn btn-sm btn-primary">View Details</button>
+                        <%= link_to "View Details", product_path(product), class: "btn btn-sm btn-primary" %>
                         <button class="btn btn-sm btn-outline-primary">
                           <i class="bi bi-cart-plus"></i>
                         </button>

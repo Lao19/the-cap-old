@@ -4,6 +4,7 @@ Rails.application.routes.draw do
 
   # Catalog routes
   resources :catalog, only: [:index, :show]
+  get 'product/:id', to: 'catalog#show_product', as: :product
 
   namespace :admin do
     get 'dashboard', to: 'dashboard#index', as: :dashboard
