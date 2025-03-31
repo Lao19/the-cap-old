@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_27_054411) do
+ActiveRecord::Schema[8.0].define(version: 2025_03_31_112101) do
   create_table "categories", force: :cascade do |t|
     t.string "name", null: false
     t.integer "parent_id"
@@ -89,15 +89,15 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_27_054411) do
     t.decimal "length", precision: 10, scale: 3
     t.decimal "thread_length", precision: 10, scale: 3
     t.string "q"
-    t.string "measurement_system"
     t.boolean "active", default: true
+    t.integer "measurement_system"
     t.index ["drive_type_id"], name: "index_products_on_drive_type_id"
     t.index ["finish_id"], name: "index_products_on_finish_id"
     t.index ["head_type_id"], name: "index_products_on_head_type_id"
+    t.index ["length"], name: "index_products_on_measurement_system_and_length"
     t.index ["material_grade_id"], name: "index_products_on_material_grade_id"
     t.index ["material_id", "thread_type_id"], name: "index_products_on_material_id_and_thread_type_id"
     t.index ["material_id"], name: "index_products_on_material_id"
-    t.index ["measurement_system", "length"], name: "index_products_on_measurement_system_and_length"
     t.index ["point_type_id"], name: "index_products_on_point_type_id"
     t.index ["sku"], name: "index_products_on_sku", unique: true
     t.index ["thread_type_id"], name: "index_products_on_thread_type_id"

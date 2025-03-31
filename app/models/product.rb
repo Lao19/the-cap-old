@@ -14,7 +14,7 @@ class Product < ApplicationRecord
   validates :description, presence: true
   validates :length, :thread_length, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
   
-  enum measurement_system: { inch: "INCH", metric: "METRIC" }
+  enum :measurement_system, { inch: 0, metric: 1 }
   
   scope :active, -> { where(active: true) }
   
