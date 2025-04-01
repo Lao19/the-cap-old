@@ -228,43 +228,6 @@
                   </table>
                 </div>
               </div>
-              
-              <h5 class="border-bottom pb-2 mb-3 mt-4">Categories</h5>
-              <% if @product.categories.any? %>
-                <div class="d-flex flex-wrap gap-2">
-                  <% @product.categories.each do |category| %>
-                    <% 
-                      # Build the category path from root to current
-                      category_path = []
-                      current = category
-                      
-                      # Add the current category
-                      category_path.unshift(current.name)
-                      
-                      # Add all parent categories
-                      while current.parent
-                        current = current.parent
-                        category_path.unshift(current.name)
-                      end
-                    %>
-                    
-                    <%= link_to catalog_path(category), class: "text-decoration-none" do %>
-                      <div class="badge bg-light text-dark p-2">
-                        <% category_path.each_with_index do |cat_name, index| %>
-                          <% if index > 0 %> 
-                            <i class="bi bi-chevron-right text-muted mx-1"></i> 
-                          <% end %>
-                          <span class="<%= index == category_path.size - 1 ? 'fw-bold' : 'text-muted' %>">
-                            <%= cat_name %>
-                          </span>
-                        <% end %>
-                      </div>
-                    <% end %>
-                  <% end %>
-                </div>
-              <% else %>
-                <p class="text-muted">No categories assigned to this product.</p>
-              <% end %>
             </div>
           </div>
         </div>
