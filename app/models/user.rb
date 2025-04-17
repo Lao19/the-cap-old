@@ -9,4 +9,8 @@ class User < ApplicationRecord
       employee: 1,
       admin: 2
     }
+
+    has_one :cart, dependent: :destroy
+    has_one :company_profile, dependent: :destroy
+    has_many :quotes, dependent: :destroy
 end

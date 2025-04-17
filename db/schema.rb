@@ -10,7 +10,24 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_31_112101) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_16_172316) do
+  create_table "cart_items", force: :cascade do |t|
+    t.integer "cart_id", null: false
+    t.integer "product_id", null: false
+    t.integer "quantity", default: 1, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["cart_id"], name: "index_cart_items_on_cart_id"
+    t.index ["product_id"], name: "index_cart_items_on_product_id"
+  end
+
+  create_table "carts", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_carts_on_user_id"
+  end
+
   create_table "categories", force: :cascade do |t|
     t.string "name", null: false
     t.integer "parent_id"
@@ -21,6 +38,22 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_31_112101) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["parent_id"], name: "index_categories_on_parent_id"
+  end
+
+  create_table "company_profiles", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "company_name", null: false
+    t.string "contact_name", null: false
+    t.string "email", null: false
+    t.string "phone", null: false
+    t.string "address", null: false
+    t.string "city", null: false
+    t.string "state", null: false
+    t.string "zip_code", null: false
+    t.string "country", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_company_profiles_on_user_id"
   end
 
   create_table "drive_types", force: :cascade do |t|
@@ -103,6 +136,37 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_31_112101) do
     t.index ["thread_type_id"], name: "index_products_on_thread_type_id"
   end
 
+  create_table "quote_items", force: :cascade do |t|
+    t.integer "quote_id", null: false
+    t.integer "product_id", null: false
+    t.integer "quantity", default: 1, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.decimal "price", precision: 10, scale: 2
+    t.index ["product_id"], name: "index_quote_items_on_product_id"
+    t.index ["quote_id"], name: "index_quote_items_on_quote_id"
+  end
+
+  create_table "quotes", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "company_profile_id", null: false
+    t.string "reference_number", null: false
+    t.integer "status", default: 0, null: false
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "internal_notes"
+    t.integer "priority", default: 0
+    t.integer "assigned_employee_id"
+    t.date "expiration_date"
+    t.index ["assigned_employee_id"], name: "index_quotes_on_assigned_employee_id"
+    t.index ["company_profile_id"], name: "index_quotes_on_company_profile_id"
+    t.index ["expiration_date"], name: "index_quotes_on_expiration_date"
+    t.index ["priority"], name: "index_quotes_on_priority"
+    t.index ["reference_number"], name: "index_quotes_on_reference_number", unique: true
+    t.index ["user_id"], name: "index_quotes_on_user_id"
+  end
+
   create_table "thread_types", force: :cascade do |t|
     t.string "name", null: false
     t.datetime "created_at", null: false
@@ -122,7 +186,11 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_31_112101) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "cart_items", "carts"
+  add_foreign_key "cart_items", "products"
+  add_foreign_key "carts", "users"
   add_foreign_key "categories", "categories", column: "parent_id"
+  add_foreign_key "company_profiles", "users"
   add_foreign_key "material_grades", "materials"
   add_foreign_key "product_categories", "categories"
   add_foreign_key "product_categories", "products"
@@ -133,4 +201,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_31_112101) do
   add_foreign_key "products", "materials"
   add_foreign_key "products", "point_types"
   add_foreign_key "products", "thread_types"
+  add_foreign_key "quote_items", "products"
+  add_foreign_key "quote_items", "quotes"
+  add_foreign_key "quotes", "company_profiles"
+  add_foreign_key "quotes", "users"
 end

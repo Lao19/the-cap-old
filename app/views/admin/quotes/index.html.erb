@@ -1,0 +1,182 @@
+<div class="container-fluid">
+  <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Quotes</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+      <div class="btn-group me-2">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#filterModal">
+          <i class="bi bi-funnel"></i> Filter
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body">
+          <% if @quotes.any? %>
+            <div class="table-responsive">
+              <table class="table table-striped table-hover">
+                <thead>
+                  <tr>
+                    <th>Reference</th>
+                    <th>Company</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                    <th>Created</th>
+                    <th>Expires</th>
+                    <th>Assigned To</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% @quotes.each do |quote| %>
+                    <tr>
+                      <td><%= link_to quote.reference_number, admin_quote_path(quote) %></td>
+                      <td><%= quote.company_profile.company_name %></td>
+                      <td><span class="badge bg-<%= quote.status_color %>"><%= quote.status.titleize %></span></td>
+                      <td><span class="badge bg-<%= quote.priority_color %>"><%= quote.priority.titleize %></span></td>
+                      <td><%= quote.created_at.strftime("%B %d, %Y") %></td>
+                      <td><%= quote.expiration_date.strftime("%B %d, %Y") %></td>
+                      <td>
+                        <% if quote.assigned_employee %>
+                          <%= quote.assigned_employee.email %>
+                        <% else %>
+                          <span class="text-muted">Unassigned</span>
+                        <% end %>
+                      </td>
+                      <td>
+                        <div class="btn-group">
+                          <%= link_to admin_quote_path(quote), class: "btn btn-sm btn-outline-primary" do %>
+                            <i class="bi bi-eye"></i>
+                          <% end %>
+                          <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown">
+                            <span class="visually-hidden">Toggle Dropdown</span>
+                          </button>
+                          <ul class="dropdown-menu">
+                            <% if quote.can_be_approved? %>
+                              <li>
+                                <%= button_to approve_admin_quote_path(quote), method: :post, class: "dropdown-item text-success" do %>
+                                  <i class="bi bi-check-circle"></i> Approve
+                                <% end %>
+                              </li>
+                            <% end %>
+                            <% if quote.can_be_rejected? %>
+                              <li>
+                                <%= button_to reject_admin_quote_path(quote), method: :post, class: "dropdown-item text-danger" do %>
+                                  <i class="bi bi-x-circle"></i> Reject
+                                <% end %>
+                              </li>
+                            <% end %>
+                            <li>
+                              <button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#assignModal<%= quote.id %>">
+                                <i class="bi bi-person-plus"></i> Assign
+                              </button>
+                            </li>
+                          </ul>
+                        </div>
+
+                        <!-- Assign Modal -->
+                        <div class="modal fade" id="assignModal<%= quote.id %>" tabindex="-1">
+                          <div class="modal-dialog">
+                            <div class="modal-content">
+                              <div class="modal-header">
+                                <h5 class="modal-title">Assign Quote</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                              </div>
+                              <%= form_with url: assign_admin_quote_path(quote), method: :post do |f| %>
+                                <div class="modal-body">
+                                  <div class="mb-3">
+                                    <%= f.label :employee_id, "Select Employee", class: "form-label" %>
+                                    <%= f.collection_select :employee_id, @employees, :id, :email, { include_blank: "Unassign" }, class: "form-select" %>
+                                  </div>
+                                </div>
+                                <div class="modal-footer">
+                                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                  <%= f.submit "Assign", class: "btn btn-primary" %>
+                                </div>
+                              <% end %>
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Custom Pagination -->
+            <% if @total_pages > 1 %>
+              <nav aria-label="Quote pagination" class="mt-4">
+                <ul class="pagination justify-content-center">
+                  <li class="page-item <%= @page <= 1 ? 'disabled' : '' %>">
+                    <%= link_to admin_quotes_path(request.parameters.merge(page: @page - 1)), class: "page-link", aria: { label: "Previous" } do %>
+                      <span aria-hidden="true">&laquo;</span>
+                    <% end %>
+                  </li>
+                  
+                  <% (1..@total_pages).each do |page_num| %>
+                    <% if page_num == 1 || page_num == @total_pages || (@page - 2..@page + 2).include?(page_num) %>
+                      <li class="page-item <%= page_num == @page ? 'active' : '' %>">
+                        <%= link_to page_num, admin_quotes_path(request.parameters.merge(page: page_num)), class: "page-link" %>
+                      </li>
+                    <% elsif page_num == 2 && @page > 4 || page_num == @total_pages - 1 && @page < @total_pages - 3 %>
+                      <li class="page-item disabled">
+                        <span class="page-link">...</span>
+                      </li>
+                    <% end %>
+                  <% end %>
+                  
+                  <li class="page-item <%= @page >= @total_pages ? 'disabled' : '' %>">
+                    <%= link_to admin_quotes_path(request.parameters.merge(page: @page + 1)), class: "page-link", aria: { label: "Next" } do %>
+                      <span aria-hidden="true">&raquo;</span>
+                    <% end %>
+                  </li>
+                </ul>
+              </nav>
+            <% end %>
+          <% else %>
+            <div class="alert alert-info">
+              No quotes found. <%= link_to "Clear filters", admin_quotes_path %> or adjust your search criteria.
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Filter Modal -->
+<div class="modal fade" id="filterModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Filter Quotes</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <%= form_with url: admin_quotes_path, method: :get do |f| %>
+        <div class="modal-body">
+          <div class="mb-3">
+            <%= f.label :status, "Status", class: "form-label" %>
+            <%= f.select :status, Quote.statuses.keys.map { |s| [s.titleize, s] }, { include_blank: "All Statuses" }, class: "form-select" %>
+          </div>
+          
+          <div class="mb-3">
+            <%= f.label :priority, "Priority", class: "form-label" %>
+            <%= f.select :priority, Quote.priorities.keys.map { |p| [p.titleize, p] }, { include_blank: "All Priorities" }, class: "form-select" %>
+          </div>
+          
+          <div class="mb-3">
+            <%= f.label :assigned_to, "Assigned To", class: "form-label" %>
+            <%= f.collection_select :assigned_to, @employees, :id, :email, { include_blank: "All Employees" }, class: "form-select" %>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <%= link_to "Clear Filters", admin_quotes_path, class: "btn btn-secondary" %>
+          <%= f.submit "Apply Filters", class: "btn btn-primary" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div> 

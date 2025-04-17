@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+  </head>
+  <body>
+    <h1>Your Quote has been Rejected</h1>
+    
+    <p>Dear <%= @company.contact_name %>,</p>
+    
+    <p>We regret to inform you that your quote request <%= @quote.reference_number %> has been rejected.</p>
+    
+    <p>If you would like to discuss this further or make any adjustments to your quote request, please don't hesitate to contact us.</p>
+    
+    <p>Best regards,<br>
+    The Cap Team</p>
+  </body>
+</html> 

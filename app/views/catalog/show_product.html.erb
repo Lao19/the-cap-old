@@ -112,23 +112,26 @@
                   <!-- Quantity field - full width on small screens, partial width on larger screens -->
                   <div class="col-12 col-md-4 col-lg-5">
                     <label for="quantity" class="form-label fw-medium">Quantity</label>
-                    <div class="input-group input-group-lg">
-                      <input type="number" class="form-control" id="quantity" value="1" min="1" placeholder="Enter quantity">
-                      <span class="input-group-text">units</span>
-                    </div>
-                    <small class="text-muted">Bulk quantities available</small>
-                  </div>
-                  
-                  <!-- Buttons - full width on small screens, partial width on larger screens -->
-                  <div class="col-12 col-md-8 col-lg-7">
-                    <div class="d-grid gap-2">
-                      <button class="btn btn-primary btn-lg">
-                        <i class="bi bi-cart-plus me-2"></i> Add to Cart
-                      </button>
-                      <button class="btn btn-lg text-white custom-orange-btn">
-                        <i class="bi bi-chat-quote me-2"></i> Request Quote
-                      </button>
-                    </div>
+                    <%= form_with model: CartItem.new, url: cart_items_path, class: "d-flex flex-column" do |f| %>
+                      <div class="input-group input-group-lg">
+                        <%= f.number_field :quantity, class: "form-control", value: 1, min: 1, placeholder: "Enter quantity" %>
+                        <span class="input-group-text">units</span>
+                      </div>
+                      <%= f.hidden_field :product_id, value: @product.id %>
+                      <small class="text-muted">Bulk quantities available</small>
+                      
+                      <!-- Buttons - full width on small screens, partial width on larger screens -->
+                      <div class="col-12 col-md-8 col-lg-7 mt-3">
+                        <div class="d-grid gap-2">
+                          <%= f.submit "Add to Cart", class: "btn btn-primary btn-lg" do %>
+                            <i class="bi bi-cart-plus me-2"></i> Add to Cart
+                          <% end %>
+                          <button class="btn btn-lg text-white custom-orange-btn">
+                            <i class="bi bi-chat-quote me-2"></i> Request Quote
+                          </button>
+                        </div>
+                      </div>
+                    <% end %>
                   </div>
                 </div>
               </div>

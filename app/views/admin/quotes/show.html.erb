@@ -1,0 +1,88 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h1 class="h3 mb-0">Quote Details</h1>
+        </div>
+        <div class="card-body">
+          <%= form_with model: [:admin, @quote], data: { controller: "quote" } do |f| %>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label class="form-label">Reference Number</label>
+                  <p class="form-control-static"><%= @quote.reference_number %></p>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Status</label>
+                  <p class="form-control-static">
+                    <span class="badge bg-<%= @quote.status_color %>"><%= @quote.status.titleize %></span>
+                  </p>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Company</label>
+                  <p class="form-control-static"><%= @quote.company_profile.company_name %></p>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Contact</label>
+                  <p class="form-control-static"><%= @quote.company_profile.contact_name %></p>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Email</label>
+                  <p class="form-control-static"><%= @quote.company_profile.email %></p>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Phone</label>
+                  <p class="form-control-static"><%= @quote.company_profile.phone %></p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label class="form-label">Created At</label>
+                  <p class="form-control-static"><%= @quote.created_at.strftime("%B %d, %Y %H:%M") %></p>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Expiration Date</label>
+                  <%= f.date_field :expiration_date, class: "form-control" %>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Priority</label>
+                  <%= f.select :priority, Quote.priorities.keys.map { |p| [p.titleize, p] }, {}, class: "form-control" %>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Assigned Employee</label>
+                  <%= f.collection_select :assigned_employee_id,
+                      User.employee.order(:email),
+                      :id, :email,
+                      { include_blank: "Unassigned" },
+                      class: "form-control" %>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Internal Notes</label>
+                  <%= f.text_area :internal_notes, class: "form-control", rows: 4 %>
+                </div>
+              </div>
+            </div>
+
+            <%= render partial: "quote", locals: { quote: @quote, form: f } %>
+
+            <div class="mt-4">
+              <%= f.submit "Save Changes", class: "btn btn-primary" %>
+            </div>
+          <% end %>
+
+          <% if @quote.can_be_approved? || @quote.can_be_rejected? %>
+            <div class="mt-4">
+              <% if @quote.can_be_approved? %>
+                <%= button_to "Approve Quote", approve_admin_quote_path(@quote), method: :post, class: "btn btn-success", data: { confirm: "Are you sure you want to approve this quote?" } %>
+              <% end %>
+              <% if @quote.can_be_rejected? %>
+                <%= button_to "Reject Quote", reject_admin_quote_path(@quote), method: :post, class: "btn btn-danger", data: { confirm: "Are you sure you want to reject this quote?" } %>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

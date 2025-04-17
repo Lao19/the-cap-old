@@ -6,10 +6,37 @@ Rails.application.routes.draw do
   resources :catalog, only: [:index, :show]
   get 'product/:id', to: 'catalog#show_product', as: :product
 
+  # Cart routes
+  resource :cart, only: [:show, :update, :destroy]
+  resources :cart_items, only: [:create, :update, :destroy]
+  
+  # Quote routes
+  resources :quotes, except: [:edit, :update] do
+    member do
+      post :submit
+      post :duplicate
+      post :accept
+      post :decline
+    end
+  end
+  
+  # Company profile routes
+  resource :company_profile, only: [:show, :edit, :update]
+
   namespace :admin do
     get 'dashboard', to: 'dashboard#index', as: :dashboard
     resources :categories
     resources :products
+    resources :users
+    
+    # Admin quotes routes
+    resources :quotes do
+      member do
+        post :approve
+        post :reject
+        post :assign
+      end
+    end
     
     # Reference Data routes
     get 'reference_data', to: 'reference_data#index'

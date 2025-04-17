@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "The Cap Admin" %></title>
+    <title>Admin - The Cap</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -17,23 +17,57 @@
 
     <%# Includes admin stylesheet %>
     <%= stylesheet_link_tag "admin", "data-turbo-track": "reload" %>
-    <%= javascript_importmap_tags %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
   </head>
 
   <body>
-   <%= render 'shared/admin/header' %>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <%= link_to "The Cap Admin", admin_root_path, class: "navbar-brand" %>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
 
-    <div class="container-fluid">
-      <div class="row">
-       <%= render 'shared/admin/sidebar' %>
-        
-        <!-- Main Content -->
-        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
-          <%= render 'shared/flash_messages' if flash.any? %>
-          <%= yield %>
-        </main>
+        <div class="collapse navbar-collapse" id="adminNavbar">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <%= link_to "Dashboard", admin_root_path, class: "nav-link" %>
+            </li>
+            <li class="nav-item">
+              <%= link_to "Quotes", admin_quotes_path, class: "nav-link" %>
+            </li>
+            <li class="nav-item">
+              <%= link_to "Products", admin_products_path, class: "nav-link" %>
+            </li>
+            <li class="nav-item">
+              <%= link_to "Categories", admin_categories_path, class: "nav-link" %>
+            </li>
+            <li class="nav-item">
+              <%= link_to "Users", admin_users_path, class: "nav-link" %>
+            </li>
+          </ul>
+
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <%= link_to "Back to Site", root_path, class: "nav-link" %>
+            </li>
+            <li class="nav-item">
+              <%= button_to "Sign Out", destroy_user_session_path, method: :delete, class: "nav-link btn btn-link" %>
+            </li>
+          </ul>
+        </div>
       </div>
-    </div>
+    </nav>
 
+    <div class="container mt-4">
+      <% if notice %>
+        <div class="alert alert-success"><%= notice %></div>
+      <% end %>
+      <% if alert %>
+        <div class="alert alert-danger"><%= alert %></div>
+      <% end %>
+
+      <%= yield %>
+    </div>
   </body>
 </html> 

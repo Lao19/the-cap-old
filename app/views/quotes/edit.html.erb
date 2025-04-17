@@ -1,0 +1,146 @@
+<div class="container py-5">
+  <div class="row">
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Edit Quote #<%= @quote.reference_number %></h1>
+        <div>
+          <span class="badge bg-<%= @quote.status_color %>"><%= @quote.status.titleize %></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-8">
+      <div class="card mb-4">
+        <div class="card-header">
+          <h5 class="card-title mb-0">Quote Items</h5>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Specifications</th>
+                  <th>Quantity</th>
+                  <th>Unit Price</th>
+                  <th>Total</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @quote.quote_items.includes(:product).each do |item| %>
+                  <tr>
+                    <td><%= item.product.name %></td>
+                    <td><%= item.product.specifications %></td>
+                    <td>
+                      <%= form_with model: [@quote, item], class: "d-inline" do |f| %>
+                        <%= f.number_field :quantity, class: "form-control form-control-sm", min: 1 %>
+                        <%= f.submit "Update", class: "btn btn-sm btn-outline-primary" %>
+                      <% end %>
+                    </td>
+                    <td><%= number_to_currency(item.product.price) %></td>
+                    <td><%= number_to_currency(item.product.price * item.quantity) %></td>
+                    <td>
+                      <%= button_to quote_quote_item_path(@quote, item), method: :delete, class: "btn btn-sm btn-outline-danger", form: { data: { turbo_confirm: "Are you sure you want to remove this item?" } } do %>
+                        <i class="bi bi-trash"></i>
+                      <% end %>
+                    </td>
+                  </tr>
+                <% end %>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="4" class="text-end"><strong>Total:</strong></td>
+                  <td><strong><%= number_to_currency(@quote.total) %></strong></td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-header">
+          <h5 class="card-title mb-0">Special Instructions</h5>
+        </div>
+        <div class="card-body">
+          <%= form_with model: @quote, class: "mb-3" do |f| %>
+            <div class="mb-3">
+              <%= f.label :notes, class: "form-label" %>
+              <%= f.text_area :notes, class: "form-control", rows: 3 %>
+            </div>
+            <%= f.submit "Update Instructions", class: "btn btn-primary" %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card mb-4">
+        <div class="card-header">
+          <h5 class="card-title mb-0">Quote Details</h5>
+        </div>
+        <div class="card-body">
+          <dl class="row mb-0">
+            <dt class="col-sm-4">Created</dt>
+            <dd class="col-sm-8"><%= @quote.created_at.strftime("%B %d, %Y") %></dd>
+
+            <dt class="col-sm-4">Expires</dt>
+            <dd class="col-sm-8"><%= @quote.expiration_date.strftime("%B %d, %Y") %></dd>
+
+            <dt class="col-sm-4">Priority</dt>
+            <dd class="col-sm-8">
+              <span class="badge bg-<%= @quote.priority_color %>">
+                <%= @quote.priority.titleize %>
+              </span>
+            </dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-header">
+          <h5 class="card-title mb-0">Company Information</h5>
+        </div>
+        <div class="card-body">
+          <dl class="row mb-0">
+            <dt class="col-sm-4">Company</dt>
+            <dd class="col-sm-8"><%= @quote.company_profile.company_name %></dd>
+
+            <dt class="col-sm-4">Contact</dt>
+            <dd class="col-sm-8"><%= @quote.company_profile.contact_name %></dd>
+
+            <dt class="col-sm-4">Email</dt>
+            <dd class="col-sm-8"><%= @quote.company_profile.email %></dd>
+
+            <dt class="col-sm-4">Phone</dt>
+            <dd class="col-sm-8"><%= @quote.company_profile.phone %></dd>
+
+            <dt class="col-sm-4">Address</dt>
+            <dd class="col-sm-8">
+              <%= @quote.company_profile.address %><br>
+              <%= @quote.company_profile.city %>, <%= @quote.company_profile.state %> <%= @quote.company_profile.zip_code %><br>
+              <%= @quote.company_profile.country %>
+            </dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h5 class="card-title mb-0">Actions</h5>
+        </div>
+        <div class="card-body">
+          <% if @quote.can_be_submitted? %>
+            <%= button_to "Submit Quote", submit_quote_path(@quote), method: :post, class: "btn btn-primary w-100 mb-2" %>
+          <% end %>
+
+          <%= link_to "Back to Quote", quote_path(@quote), class: "btn btn-outline-secondary w-100" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

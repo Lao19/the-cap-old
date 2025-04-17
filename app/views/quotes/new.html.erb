@@ -1,0 +1,131 @@
+<div class="container py-5">
+  <div class="row">
+    <div class="col-12">
+      <h1 class="mb-4">Create Quote from Cart</h1>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-8">
+      <div class="card mb-4">
+        <div class="card-header">
+          <h5 class="card-title mb-0">Quote Items</h5>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Specifications</th>
+                  <th>Quantity</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @cart.cart_items.includes(:product).each do |item| %>
+                  <tr>
+                    <td><%= item.product.sku %></td>
+                    <td><%= item.product.specifications %></td>
+                    <td><%= item.quantity %></td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <%= form_with(model: @quote, local: true) do |f| %>
+        <div class="card mb-4">
+          <div class="card-header">
+            <h5 class="card-title mb-0">Quote Details</h5>
+          </div>
+          <div class="card-body">
+            <div class="mb-3">
+              <%= f.label :notes, "Special Instructions", class: "form-label" %>
+              <%= f.text_area :notes, class: "form-control", rows: 4, placeholder: "Add any special instructions or requirements for this quote..." %>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header">
+            <h5 class="card-title mb-0">Company Information</h5>
+          </div>
+          <div class="card-body">
+            <%= f.fields_for :company_profile, @company_profile do |cp| %>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <%= cp.label :company_name, class: "form-label" %>
+                  <%= cp.text_field :company_name, class: "form-control" %>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <%= cp.label :contact_name, class: "form-label" %>
+                  <%= cp.text_field :contact_name, class: "form-control" %>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <%= cp.label :email, class: "form-label" %>
+                  <%= cp.email_field :email, class: "form-control" %>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <%= cp.label :phone, class: "form-label" %>
+                  <%= cp.telephone_field :phone, class: "form-control" %>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <%= cp.label :address, class: "form-label" %>
+                <%= cp.text_field :address, class: "form-control" %>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <%= cp.label :city, class: "form-label" %>
+                  <%= cp.text_field :city, class: "form-control" %>
+                </div>
+                <div class="col-md-3 mb-3">
+                  <%= cp.label :state, class: "form-label" %>
+                  <%= cp.text_field :state, class: "form-control" %>
+                </div>
+                <div class="col-md-3 mb-3">
+                  <%= cp.label :zip_code, class: "form-label" %>
+                  <%= cp.text_field :zip_code, class: "form-control" %>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <%= cp.label :country, class: "form-label" %>
+                <%= cp.text_field :country, class: "form-control" %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between">
+          <%= link_to "Back to Cart", cart_path, class: "btn btn-secondary" %>
+          <%= f.submit "Create Quote", class: "btn btn-primary" %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="card-title mb-0">Quote Process</h5>
+        </div>
+        <div class="card-body">
+          <ol class="list-group list-group-numbered">
+            <li class="list-group-item">Review your cart items</li>
+            <li class="list-group-item">Add any special instructions</li>
+            <li class="list-group-item">Verify your company information</li>
+            <li class="list-group-item">Submit the quote request</li>
+            <li class="list-group-item">Our team will review and respond</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

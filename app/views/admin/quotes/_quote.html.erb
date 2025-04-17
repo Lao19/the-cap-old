@@ -1,0 +1,77 @@
+<div id="quote_<%= quote.id %>">
+  <div class="card mb-4">
+    <div class="card-header">
+      <h5 class="mb-0">Quote Items</h5>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Specifications</th>
+              <th>Quantity</th>
+              <th>Unit Price</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if quote.quote_items.any? %>
+              <%= form.fields_for :quote_items do |item_form| %>
+                <% item = item_form.object %>
+                <tr>
+                  <td>
+                    <% if item.product.present? %>
+                      <%= item.product.sku %>
+                      <small class="text-muted d-block">Product ID: <%= item.product_id %></small>
+                      <small class="text-muted d-block">Quote Item ID: <%= item.id %></small>
+                    <% else %>
+                      <span class="text-danger">Product not found (ID: <%= item.product_id %>)</span>
+                    <% end %>
+                    <%= item_form.hidden_field :id %>
+                  </td>
+                  <td>
+                    <% if item.product.present? %>
+                      <%= item.product.specifications %>
+                    <% else %>
+                      <span class="text-danger">No specifications available</span>
+                    <% end %>
+                  </td>
+                  <td><%= item.quantity %></td>
+                  <td>
+                    <% if quote.under_review? || quote.approved? %>
+                      <%= number_to_currency(item.price) %>
+                    <% else %>
+                      <div class="input-group">
+                        <span class="input-group-text">$</span>
+                        <%= item_form.number_field :price, class: "form-control", step: "0.01", min: "0", 
+                            data: { action: "change->quote#calculateTotal" } %>
+                      </div>
+                    <% end %>
+                  </td>
+                  <td class="item-total">
+                    <% if quote.under_review? || quote.approved? %>
+                      <%= number_to_currency((item.price || 0) * item.quantity) %>
+                    <% else %>
+                      <%= number_to_currency((item.price || 0) * item.quantity) %>
+                    <% end %>
+                  </td>
+                </tr>
+              <% end %>
+            <% else %>
+              <tr>
+                <td colspan="5" class="text-center">No items in this quote</td>
+              </tr>
+            <% end %>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4" class="text-end"><strong>Quote Total:</strong></td>
+              <td class="quote-total"><strong><%= number_to_currency(quote.total) %></strong></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+</div> 
