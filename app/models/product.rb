@@ -11,6 +11,12 @@ class Product < ApplicationRecord
   has_many :categories, through: :product_categories
   has_many :quote_items, dependent: :destroy
   
+  has_many_attached :images do |attachable|
+    attachable.variant :thumb, resize_to_limit: [100, 100]
+    attachable.variant :medium, resize_to_limit: [300, 300]
+    attachable.variant :large, resize_to_limit: [800, 800]
+  end
+  
   validates :sku, presence: true, uniqueness: true
   validates :description, presence: true
   validates :length, :thread_length, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true

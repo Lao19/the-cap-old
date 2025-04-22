@@ -54,6 +54,25 @@
       </div>
     </div>
     
+    <% if @product.images.attached? %>
+      <div class="card mb-4">
+        <div class="card-header">
+          <h5 class="mb-0">Product Images</h5>
+        </div>
+        <div class="card-body">
+          <div class="row g-3">
+            <% @product.images.each do |image| %>
+              <div class="col-md-4">
+                <div class="card">
+                  <%= image_tag image.variant(:medium), class: "card-img-top" %>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+    
     <div class="card mb-4">
       <div class="card-header">
         <h5 class="mb-0">Specifications</h5>

@@ -264,6 +264,35 @@
     </div>
   </div>
   
+  <div class="card mb-4">
+    <div class="card-header">
+      <h5 class="mb-0">Product Images</h5>
+    </div>
+    <div class="card-body">
+      <div class="mb-3">
+        <%= f.label :images, "Upload Images", class: "form-label" %>
+        <%= f.file_field :images, multiple: true, accept: 'image/*', class: "form-control" %>
+        <small class="text-muted">You can select multiple images. Supported formats: JPG, PNG, GIF</small>
+      </div>
+
+      <% if @product.images.attached? %>
+        <div class="row g-3">
+          <% @product.images.each do |image| %>
+            <div class="col-md-3">
+              <div class="card">
+                <%= image_tag image.variant(:medium), class: "card-img-top" %>
+                <div class="card-body p-2">
+                  <%= check_box_tag "remove_images[]", image.id, false, class: "form-check-input" %>
+                  <label class="form-check-label">Remove</label>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+  
   <div class="col-12 mt-4">
     <%= f.submit class: "btn btn-primary" %>
     <% if @product.persisted? %>

@@ -70,6 +70,14 @@ class Admin::ProductsController < Admin::BaseController
   
   def update
     if @product.update(product_params)
+      # Handle image removal
+      if params[:remove_images].present?
+        params[:remove_images].each do |image_id|
+          image = @product.images.find_by(id: image_id)
+          image.purge if image
+        end
+      end
+      
       redirect_to admin_product_path(@product), notice: 'Product was successfully updated.'
     else
       render :edit, status: :unprocessable_entity
@@ -79,6 +87,13 @@ class Admin::ProductsController < Admin::BaseController
   def destroy
     @product.destroy
     redirect_to admin_products_path, notice: 'Product was successfully deleted.'
+  end
+  
+  def delete_image
+    @product = Product.find(params[:id])
+    image = @product.images.find(params[:image_id])
+    image.purge
+    redirect_to edit_admin_product_path(@product), notice: 'Image was successfully removed.'
   end
   
   private
@@ -108,7 +123,7 @@ class Admin::ProductsController < Admin::BaseController
     params.require(:product).permit(
       :sku, :description, :short_description, :material_id, :material_grade_id,
       :thread_type_id, :head_type_id, :point_type_id, :finish_id, :drive_type_id,
-      :length, :thread_length, :active, :measurement_system, category_ids: []
+      :length, :thread_length, :active, :measurement_system, category_ids: [], images: []
     )
   end
 end 
