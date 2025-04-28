@@ -27,6 +27,14 @@ materials:
       en: "ALLOY STEEL"
       es: "ACERO ALEADO"
     code: "AS"
+  - name:
+      en: "BRASS"
+      es: "LATÓN"
+    code: "BR"
+  - name:
+      en: "ALUMINUM"
+      es: "ALUMINIO"
+    code: "AL"
 
 # Material Grades
 material_grades:
@@ -46,6 +54,18 @@ material_grades:
       en: "A4"
       es: "A4"
     material: "STAINLESS STEEL"
+  - name:
+      en: "1018"
+      es: "1018"
+    material: "CARBON STEEL"
+  - name:
+      en: "1045"
+      es: "1045"
+    material: "CARBON STEEL"
+  - name:
+      en: "4140"
+      es: "4140"
+    material: "ALLOY STEEL"
 
 # Thread Types
 thread_types:
@@ -69,6 +89,10 @@ thread_types:
       en: "METRIC"
       es: "MÉTRICA"
     code: "METRIC"
+  - name:
+      en: "FINE THREAD"
+      es: "ROSCA FINA"
+    code: "FINE"
 
 # Head Types
 head_types:
@@ -88,6 +112,14 @@ head_types:
       en: "FLAT HEAD"
       es: "CABEZA PLANA"
     code: "FLAT"
+  - name:
+      en: "ROUND HEAD"
+      es: "CABEZA REDONDA"
+    code: "ROUND"
+  - name:
+      en: "TRUSS HEAD"
+      es: "CABEZA TRUSS"
+    code: "TRUSS"
 
 # Point Types
 point_types:
@@ -103,6 +135,14 @@ point_types:
       en: "CUP POINT"
       es: "PUNTA COPA"
     code: "CUP"
+  - name:
+      en: "DOG POINT"
+      es: "PUNTA PERRO"
+    code: "DOG"
+  - name:
+      en: "OVAL POINT"
+      es: "PUNTA OVAL"
+    code: "OVAL"
 
 # Finishes
 finishes:
@@ -122,6 +162,14 @@ finishes:
       en: "BLACK OXIDE"
       es: "ÓXIDO NEGRO"
     code: "BLACK"
+  - name:
+      en: "CHROME PLATED"
+      es: "CROMADO"
+    code: "CHROME"
+  - name:
+      en: "NICKEL PLATED"
+      es: "NÍQUEL"
+    code: "NICKEL"
 
 # Drive Types
 drive_types:
@@ -141,6 +189,14 @@ drive_types:
       en: "TORX"
       es: "TORX"
     code: "TORX"
+  - name:
+      en: "SQUARE"
+      es: "CUADRADO"
+    code: "SQ"
+  - name:
+      en: "POZI"
+      es: "POZI"
+    code: "POZI"
 
 # Categories (4-level hierarchy)
 categories:
@@ -171,6 +227,15 @@ categories:
                   en: "PARTIAL THREAD"
                   es: "ROSCA PARCIAL"
                 code: "PT"
+          - name:
+              en: "316 STAINLESS STEEL"
+              es: "ACERO INOXIDABLE 316"
+            code: "316"
+            children:
+              - name:
+                  en: "FULL THREAD"
+                  es: "ROSCA COMPLETA"
+                code: "FT"
       - name:
           en: "STAINLESS STEEL / SOCKET HEAD CAP SCREWS"
           es: "ACERO INOXIDABLE / TORNILLOS ALLEN"
@@ -180,6 +245,20 @@ categories:
               en: "18-8 STAINLESS STEEL"
               es: "ACERO INOXIDABLE 18-8"
             code: "18-8"
+            children:
+              - name:
+                  en: "FULL THREAD"
+                  es: "ROSCA COMPLETA"
+                code: "FT"
+      - name:
+          en: "CARBON STEEL / HEXAGON HEAD CAP SCREWS"
+          es: "ACERO AL CARBONO / TORNILLOS HEXAGONALES"
+        code: "FI0300"
+        children:
+          - name:
+              en: "1018 CARBON STEEL"
+              es: "ACERO AL CARBONO 1018"
+            code: "1018"
             children:
               - name:
                   en: "FULL THREAD"
@@ -200,6 +279,34 @@ categories:
               en: "18-8 STAINLESS STEEL"
               es: "ACERO INOXIDABLE 18-8"
             code: "18-8"
+            children:
+              - name:
+                  en: "FULL THREAD"
+                  es: "ROSCA COMPLETA"
+                code: "FT"
+      - name:
+          en: "STAINLESS STEEL / SOCKET HEAD CAP SCREWS"
+          es: "ACERO INOXIDABLE / TORNILLOS ALLEN"
+        code: "FM0200"
+        children:
+          - name:
+              en: "18-8 STAINLESS STEEL"
+              es: "ACERO INOXIDABLE 18-8"
+            code: "18-8"
+            children:
+              - name:
+                  en: "FULL THREAD"
+                  es: "ROSCA COMPLETA"
+                code: "FT"
+      - name:
+          en: "CARBON STEEL / HEXAGON HEAD CAP SCREWS"
+          es: "ACERO AL CARBONO / TORNILLOS HEXAGONALES"
+        code: "FM0300"
+        children:
+          - name:
+              en: "1018 CARBON STEEL"
+              es: "ACERO AL CARBONO 1018"
+            code: "1018"
             children:
               - name:
                   en: "FULL THREAD"
