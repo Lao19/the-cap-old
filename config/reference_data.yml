@@ -1,0 +1,207 @@
+# Reference Data Configuration
+# This file contains all reference data definitions in both English and Spanish
+# Used for initial database population and CSV import matching
+
+# Measurement Systems
+measurement_systems:
+  - name:
+      en: "IMPERIAL (INCH)"
+      es: "IMPERIAL (PULGADA)"
+    code: "IMPERIAL"
+  - name:
+      en: "METRIC"
+      es: "MÉTRICO"
+    code: "METRIC"
+
+# Materials
+materials:
+  - name:
+      en: "STAINLESS STEEL"
+      es: "ACERO INOXIDABLE"
+    code: "SS"
+  - name:
+      en: "CARBON STEEL"
+      es: "ACERO AL CARBONO"
+    code: "CS"
+  - name:
+      en: "ALLOY STEEL"
+      es: "ACERO ALEADO"
+    code: "AS"
+
+# Material Grades
+material_grades:
+  - name:
+      en: "18-8"
+      es: "18-8"
+    material: "STAINLESS STEEL"
+  - name:
+      en: "316"
+      es: "316"
+    material: "STAINLESS STEEL"
+  - name:
+      en: "A2"
+      es: "A2"
+    material: "STAINLESS STEEL"
+  - name:
+      en: "A4"
+      es: "A4"
+    material: "STAINLESS STEEL"
+
+# Thread Types
+thread_types:
+  - name:
+      en: "FULL THREAD"
+      es: "ROSCA COMPLETA"
+    code: "FT"
+  - name:
+      en: "PARTIAL THREAD"
+      es: "ROSCA PARCIAL"
+    code: "PT"
+  - name:
+      en: "UNC"
+      es: "UNC"
+    code: "UNC"
+  - name:
+      en: "UNF"
+      es: "UNF"
+    code: "UNF"
+  - name:
+      en: "METRIC"
+      es: "MÉTRICA"
+    code: "METRIC"
+
+# Head Types
+head_types:
+  - name:
+      en: "HEX HEAD"
+      es: "CABEZA HEXAGONAL"
+    code: "HEX"
+  - name:
+      en: "SOCKET HEAD"
+      es: "CABEZA ALLEN"
+    code: "SOCKET"
+  - name:
+      en: "PAN HEAD"
+      es: "CABEZA PAN"
+    code: "PAN"
+  - name:
+      en: "FLAT HEAD"
+      es: "CABEZA PLANA"
+    code: "FLAT"
+
+# Point Types
+point_types:
+  - name:
+      en: "STANDARD POINT"
+      es: "PUNTA ESTÁNDAR"
+    code: "STD"
+  - name:
+      en: "BLUNT POINT"
+      es: "PUNTA ROMA"
+    code: "BLUNT"
+  - name:
+      en: "CUP POINT"
+      es: "PUNTA COPA"
+    code: "CUP"
+
+# Finishes
+finishes:
+  - name:
+      en: "PLAIN"
+      es: "NATURAL"
+    code: "PLAIN"
+  - name:
+      en: "PASSIVATED"
+      es: "PASIVADO"
+    code: "PASS"
+  - name:
+      en: "ZINC PLATED"
+      es: "ZINCADO"
+    code: "ZINC"
+  - name:
+      en: "BLACK OXIDE"
+      es: "ÓXIDO NEGRO"
+    code: "BLACK"
+
+# Drive Types
+drive_types:
+  - name:
+      en: "HEX SOCKET"
+      es: "ALLEN"
+    code: "HEX"
+  - name:
+      en: "PHILLIPS"
+      es: "PHILLIPS"
+    code: "PH"
+  - name:
+      en: "SLOTTED"
+      es: "RANURADO"
+    code: "SLOT"
+  - name:
+      en: "TORX"
+      es: "TORX"
+    code: "TORX"
+
+# Categories (4-level hierarchy)
+categories:
+  # Level 1: Measurement System
+  - name:
+      en: "IMPERIAL (INCH)"
+      es: "IMPERIAL (PULGADA)"
+    code: "IMPERIAL"
+    children:
+      # Level 2: Product Family
+      - name:
+          en: "STAINLESS STEEL / HEXAGON HEAD CAP SCREWS"
+          es: "ACERO INOXIDABLE / TORNILLOS HEXAGONALES"
+        code: "FI0100"
+        children:
+          # Level 3: Material Type
+          - name:
+              en: "18-8 STAINLESS STEEL"
+              es: "ACERO INOXIDABLE 18-8"
+            code: "18-8"
+            children:
+              # Level 4: Thread Type
+              - name:
+                  en: "FULL THREAD"
+                  es: "ROSCA COMPLETA"
+                code: "FT"
+              - name:
+                  en: "PARTIAL THREAD"
+                  es: "ROSCA PARCIAL"
+                code: "PT"
+      - name:
+          en: "STAINLESS STEEL / SOCKET HEAD CAP SCREWS"
+          es: "ACERO INOXIDABLE / TORNILLOS ALLEN"
+        code: "FI0200"
+        children:
+          - name:
+              en: "18-8 STAINLESS STEEL"
+              es: "ACERO INOXIDABLE 18-8"
+            code: "18-8"
+            children:
+              - name:
+                  en: "FULL THREAD"
+                  es: "ROSCA COMPLETA"
+                code: "FT"
+
+  - name:
+      en: "METRIC"
+      es: "MÉTRICO"
+    code: "METRIC"
+    children:
+      - name:
+          en: "STAINLESS STEEL / HEXAGON HEAD CAP SCREWS"
+          es: "ACERO INOXIDABLE / TORNILLOS HEXAGONALES"
+        code: "FM0100"
+        children:
+          - name:
+              en: "18-8 STAINLESS STEEL"
+              es: "ACERO INOXIDABLE 18-8"
+            code: "18-8"
+            children:
+              - name:
+                  en: "FULL THREAD"
+                  es: "ROSCA COMPLETA"
+                code: "FT" 
