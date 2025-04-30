@@ -294,11 +294,6 @@ drive_types:
     code: "SLB"
 
 # Diameter
-diameter:
-  - name:
-      en: "HEX"
-      es: "HEXAGONAL"
-    code: "HEX"
 
     
 # Categories (4-level hierarchy)
@@ -374,11 +369,7 @@ categories:
           en: "FLAT WASHER"
           es: "ARANDELAS PLANAS"
         code: "FWS"      
-      - name:
-          en: "EXTERNAL TOOTH LOCK WASHER"
-          es: "ARANDELAS EXTERNAL"
-        code: "EWS"     
-        
+
 # Level 1: Categories (product family) 
   - name:
       en: "THREADED RODS & STUDS"
@@ -395,9 +386,9 @@ categories:
           es: "ESPÁRRAGOS"
         code: "STD" 
       - name:
-          en: "STUDS"
+          en: "FURNITURE STUDS"
           es: "ESPÁRRAGOS PARA MUEBLES"
-        code: "STD" 
+        code: "FTD" 
         
 # Level 1: Categories (product family) 
   - name:
@@ -447,11 +438,11 @@ categories:
     children:
       # Level 2: Sub-categories (product sub-line)
       - name:
-          en: "HEX SOCKET SET SCREWS"
+          en: "SOCKET SET"
           es: "PRISIONEROS ALLEN"
-        code: "HSS"      
+        code: "SKS"      
       - name:
-          en: "SQUARE HEAD SET SCREWS"
+          en: "SQUARE SET"
           es: "PRISIONEROS CUADRADOS"
         code: "SQS" 
         
@@ -469,10 +460,250 @@ categories:
     children:
       # Level 2: Sub-categories (product sub-line)
       - name:
-          en: "HEX SOCKET SET SCREWS"
+          en: "SOCKET SHOULDER SCREWS"
           es: "TORNILLOS ALLEN CON HOMBRO"
-        code: "HSS"      
+        code: "SSH"    
+        
+# Level 1: Categories (product family) 
+  - name:
+      en: "SELF-DRILLING SCREWS"
+      es: "TORNILLOS AUTOTALADRANTES"
+    code: "SDS"
+    children:
+      # Level 2: Sub-categories (product sub-line)
       - name:
+          en: "SELF-DRILLING DRYWALL SCREWS"
+          es: "TORNILLOS AUTOTALADRANTES PARA DRYWALL"
+        code: "SDD"   
+      - name:
+          en: "SELF-DRILLING WITH BONDED WASHERS"
+          es: "TORNILLOS AUTOTALADRANTES CON ARANDELA SELLANTE"
+        code: "SDB" 
+
+# Level 1: Categories (product family) 
+  - name:
+      en: "CARRIAGE AND ELEVATOR BOLTS"
+      es: "TORNILLOS CARRUAJES Y ELEVADORES"
+    code: "CAE"
+    children:
+      # Level 2: Sub-categories (product sub-line)
+      - name:
+          en: "CARRIAGE BOLTS"
+          es: "TORNILLOS CARRUAJE"
+        code: "CRB"   
+      - name:
+          en: "ELEVATOR BOLTS"
+          es: "TORNILLOS ELEVADORES"
+        code: "EVB" 
+
+# Level 1: Categories (product family) 
+  - name:
+      en: "DRYWALL SCREWS"
+      es: "TORNILLOS DRYWALL"
+    code: "DRS"
+
+# Level 1: Categories (product family) 
+  - name:
+      en: "HEAVY SCREWS"
+      es: "TORNILLOS ESTRUCTURALES"
+    code: "HVS"
+
+# Level 1: Categories (product family) 
+  - name:
+      en: "HEX CAP SCREWS"
+      es: "TORNILLOS HEXAGONALES"
+    code: "HCS"
+    children:
+      # Level 2: Sub-categories (product sub-line)
+      - name:
+          en: "HEX FLANGE BOLTS"
+          es: "TORNILLOS HEXAGONALES CON FLANGE"
+        code: "HFB" 
+
+# Level 1: Categories (product family) 
+  - name:
+      en: "MACHINE SCREWS"
+      es: "TORNILLOS METALES"
+    code: "MCH"
+
+# Level 1: Categories (product family) 
+  - name:
+      en: "WOOD SCREWS"
+      es: "TORNILLOS PARA MADERA"
+    code: "WDS"
+        
+# Level 1: Categories (product family) 
+  - name:
+      en: "LAG AND SELF-TAPPING SCREWS"
+      es: "TORNILLOS TIRAFONDOS Y AUTORROSCANTES"
+    code: "LSS"
+    children:
+      # Level 2: Sub-categories (product sub-line)
+      - name:
+          en: "LAG SCREWS"
+          es: "TORNILLOS TIRAFONDOS"
+        code: "LGS"
+      - name:
+          en: "SELF-TAPPING SCREWS"
+          es: "TORNILLOS AUTORROSCANTES"
+        code: "STS"
+
+# Level 1: Categories (product family) 
+  - name:
+      en: "NUTS"
+      es: "TUERCAS"
+    code: "NTS"
+    children:
+      # Level 2: Sub-categories (product sub-line)
+      - name:
+          en: "JAM NUT"
+          es: "TUERCAS BAJAS"
+        code: "JNT"
+      - name:
+          en: "CASTLE NUT"
+          es: "TUERCAS CASTILLO"
+        code: "CNT"
+      - name:
+          en: "CAP NUT"
+          es: "TUERCAS CIEGAS"
+        code: "CPN"
+      - name:
+          en: "FLANGE NUT"
+          es: "TUERCAS FLANGE"
+        code: "FLN"
+      - name:
+          en: "SQUARE NUT"
+          es: "TUERCAS CUADRADAS"
+        code: "SQN"
+      - name:
+          en: "COUPLING NUT"
+          es: "TUERCAS DE ACOPLE"
+        code: "CON"
+      - name:
+          en: "ANCHOR NUT"
+          es: "TUERCAS DE ANCLAJE"
+        code: "ANN"
+      - name:
+          en: "LOCK NUT"
+          es: "TUERCAS DE SEGURIDAD"
+        code: "LCN"
+      - name:
+          en: "HEX NUT"
+          es: "TUERCAS HEXAGONALES"
+        code: "HXN"
+      - name:
+          en: "WING NUT"
+          es: "TUERCAS MARIPOSA"
+        code: "WNN"
+      - name:
+          en: "HEAVY NUT"
+          es: "TUERCAS PESADAS"
+        code: "HVN"
+
+# Level 1: Categories (product family) 
+  - name:
+      en: "AUTOMOTIVE BOLTS AND NUTS"
+      es: "TORNILLOS Y TUERCAS AUTOMOTRICES"
+    code: "ABN"
+    children:
+      # Level 2: Sub-categories (product sub-line)
+      - name:
+          en: "WHEEL NUT COVER"
+          es: "CAPUCHÓN"
+        code: "WNC"
+      - name:
+          en: "WHEEL STUD CONES"
+          es: "CONOS PARA ESPÁRRAGOS"
+        code: "WST"
+      - name:
+          en: "STUDS"
+          es: "ESPÁRRAGOS"
+        code: "STD"
+      - name:
+          en: "FORKLIFT STUDS"
+          es: "ESPÁRRAGOS PARA MONTACARGA"
+        code: "FKS"
+      - name:
+          en: "SPRING GUIDES"
+          es: "GUÍAS DE RESORTE"
+        code: "SPG"
+      - name:
+          en: "TOYOTA KITS"
+          es: "KITS TOYOTA"
+        code: "TYK"
+      - name:
+          en: "PLOW BOLTS"
+          es: "PLOW BOLTS"
+        code: "PLB"
+      - name:
+          en: "STARTER BOLTS"
+          es: "TORNILLOS DE ARRANQUE"
+        code: "STB"        
+      - name:
+          en: "BUMPER BOLTS"
+          es: "TORNILLOS DE PARACHOQUE"
+        code: "BPB"
+      - name:
+          en: "LUG BOLTS"
+          es: "TORNILLOS DE RUEDA"
+        code: "LGB"
+      - name:
+          en: "HIGH NUTS"
+          es: "TUERCAS ALTAS"
+        code: "HNT"
+      - name:
+          en: "JAM NUTS"
+          es: "TUERCAS BAJAS"
+        code: "JNT"
+      - name:
+          en: "CASTLE NUTS"
+          es: "TUERCAS CASTILLO"
+        code: "CNT"
+      - name:
+          en: "TAPERED LUG NUTS"
+          es: "TUERCAS CÓNICAS"
+        code: "TLN"
+      - name:
+          en: "TAPERED SEAT LUG NUTS"
+          es: "TUERCAS CÓNICAS DE RUEDA"
+        code: "TSN"
+      - name:
+          en: "ARTILLERY LUG NUTS"
+          es: "TUERCAS DE ARTILLERÍA"
+        code: "ALN"
+      - name:
+          en: "BELL NUTS"
+          es: "TUERCAS CAMPANA"
+        code: "BNT"
+      - name:
+          en: "ENCAVA NUTS"
+          es: "TUERCAS ENCAVA"
+        code: "ENN"
+      - name:
+          en: "HAMMERHEAD NUTS"
+          es: "TUERCAS MARTILLO"
+        code: "HMN"
+      - name:
+          en: "CAP NUTS"
+          es: "TUERCAS PARA CAPUCHÓN"
+        code: "CPN"
+      - name:
+          en: "PINION NUTS"
+          es: "TUERCAS PIÑÓN"
+        code: "PIN"
+      - name:
+          en: "SLOTTED NUTS"
+          es: "TUERCAS RANURADAS"
+        code: "SLN"
+      - name:
+          en: "RING NUTS"
+          es: "TUERCAS RING"
+        code: "RGN"
+      - name:
+          en: "LOCK NUTS"
+          es: "TUERCAS DE SEGURIDAD"
+        code: "LCN"
+        
 
 
 
@@ -483,6 +714,7 @@ categories:
 
 
 
+        
 
 
         
