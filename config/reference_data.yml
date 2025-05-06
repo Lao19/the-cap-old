@@ -66,7 +66,7 @@ material_grades:
       en: "410"
       es: "410"
     material: "STAINLESS STEEL"
-    - name:
+  - name:
       en: "420"
       es: "420"
     material: "STAINLESS STEEL"
@@ -82,19 +82,19 @@ material_grades:
       en: "2"
       es: "2"
     material: "CARBON STEEL"
-    - name:
+  - name:
       en: "4.8"
       es: "4.8"
     material: "CARBON STEEL"
-    - name:
+  - name:
       en: "5"
       es: "5"
     material: "CARBON STEEL"
-    - name:
+  - name:
       en: "8"
       es: "8"
     material: "CARBON STEEL"
-    - name:
+  - name:
       en: "A193 B7"
       es: "A193 B7"
     material: "CARBON STEEL"
@@ -106,7 +106,7 @@ material_grades:
       en: "400"
       es: "400"
     material: "MONEL"
-    - name:
+  - name:
       en: "651"
       es: "651"
     material: "SILICON BRONZE"
@@ -171,15 +171,15 @@ head_types:
       en: "TRUSS"
       es: "GOTA DE SEBO"
     code: "TRUSS"
-    - name:
+  - name:
       en: "CARRIAGE"
       es: "CARRUAJE"
     code: "CRG"
-    - name:
+  - name:
       en: "CUADRADA"
       es: "SQUARE"
     code: "SQR"
-    - name:
+  - name:
       en: "CAP"
       es: "CILÍNDRICA"
     code: "CAP"
@@ -293,9 +293,6 @@ drive_types:
       es: "TORX"
     code: "SLB"
 
-# Diameter
-
-    
 # Categories (4-level hierarchy)
 categories:
   # Level 1: Categories (product family) 
@@ -318,7 +315,7 @@ categories:
           es: "MICRO ABRAZADERAS"
         code: "MHC"
         
-# Level 1: Categories (product family) 
+  # Level 1: Categories (product family) 
   - name:
       en: "ANCHORS"
       es: "ANCLAJES"
@@ -338,11 +335,11 @@ categories:
           es: "ANCLAJE DE CONO INTERNO"
         code: "DIA"
         
-# Level 1: Categories (product family) 
+  # Level 1: Categories (product family) 
   - name:
       en: "WASHERS"
       es: "ARANDELAS"
-    code: "ANC"
+    code: "WAS"
     children:
       # Level 2: Sub-categories (product sub-line)
       - name:
@@ -370,7 +367,7 @@ categories:
           es: "ARANDELAS PLANAS"
         code: "FWS"      
 
-# Level 1: Categories (product family) 
+  # Level 1: Categories (product family) 
   - name:
       en: "THREADED RODS & STUDS"
       es: "BARRAS ROSCADAS Y ESPÁRRAGOS"
@@ -390,7 +387,7 @@ categories:
           es: "ESPÁRRAGOS PARA MUEBLES"
         code: "FTD" 
         
-# Level 1: Categories (product family) 
+  # Level 1: Categories (product family) 
   - name:
       en: "TOOLS AND OTHERS"
       es: "HERRAMIENTAS Y OTROS"
@@ -410,7 +407,7 @@ categories:
           es: "LLAVES ALLEN"
         code: "AWC" 
         
-# Level 1: Categories (product family) 
+  # Level 1: Categories (product family) 
   - name:
       en: "PINS"
       es: "PASADORES"
@@ -430,7 +427,7 @@ categories:
           es: "PASADORES DE PRESIÓN"
         code: "SPN" 
         
-# Level 1: Categories (product family) 
+  # Level 1: Categories (product family) 
   - name:
       en: "SET SCREWS"
       es: "PRISIONEROS"
@@ -446,13 +443,13 @@ categories:
           es: "PRISIONEROS CUADRADOS"
         code: "SQS" 
         
-# Level 1: Categories (product family) 
+  # Level 1: Categories (product family) 
   - name:
       en: "RIVETS"
       es: "REMACHES"
     code: "RVT"
     
-# Level 1: Categories (product family) 
+  # Level 1: Categories (product family) 
   - name:
       en: "SOCKET HEAD CAP SCREWS"
       es: "TORNILLOS ALLEN"
@@ -464,7 +461,7 @@ categories:
           es: "TORNILLOS ALLEN CON HOMBRO"
         code: "SSH"    
         
-# Level 1: Categories (product family) 
+  # Level 1: Categories (product family) 
   - name:
       en: "SELF-DRILLING SCREWS"
       es: "TORNILLOS AUTOTALADRANTES"
@@ -480,7 +477,7 @@ categories:
           es: "TORNILLOS AUTOTALADRANTES CON ARANDELA SELLANTE"
         code: "SDB" 
 
-# Level 1: Categories (product family) 
+  # Level 1: Categories (product family) 
   - name:
       en: "CARRIAGE AND ELEVATOR BOLTS"
       es: "TORNILLOS CARRUAJES Y ELEVADORES"
@@ -496,19 +493,19 @@ categories:
           es: "TORNILLOS ELEVADORES"
         code: "EVB" 
 
-# Level 1: Categories (product family) 
+  # Level 1: Categories (product family) 
   - name:
       en: "DRYWALL SCREWS"
       es: "TORNILLOS DRYWALL"
     code: "DRS"
 
-# Level 1: Categories (product family) 
+  # Level 1: Categories (product family) 
   - name:
       en: "HEAVY SCREWS"
       es: "TORNILLOS ESTRUCTURALES"
     code: "HVS"
 
-# Level 1: Categories (product family) 
+  # Level 1: Categories (product family) 
   - name:
       en: "HEX CAP SCREWS"
       es: "TORNILLOS HEXAGONALES"
@@ -520,19 +517,19 @@ categories:
           es: "TORNILLOS HEXAGONALES CON FLANGE"
         code: "HFB" 
 
-# Level 1: Categories (product family) 
+  # Level 1: Categories (product family) 
   - name:
       en: "MACHINE SCREWS"
       es: "TORNILLOS METALES"
     code: "MCH"
 
-# Level 1: Categories (product family) 
+  # Level 1: Categories (product family) 
   - name:
       en: "WOOD SCREWS"
       es: "TORNILLOS PARA MADERA"
     code: "WDS"
         
-# Level 1: Categories (product family) 
+  # Level 1: Categories (product family) 
   - name:
       en: "LAG AND SELF-TAPPING SCREWS"
       es: "TORNILLOS TIRAFONDOS Y AUTORROSCANTES"
@@ -548,7 +545,7 @@ categories:
           es: "TORNILLOS AUTORROSCANTES"
         code: "STS"
 
-# Level 1: Categories (product family) 
+  # Level 1: Categories (product family) 
   - name:
       en: "NUTS"
       es: "TUERCAS"
@@ -600,7 +597,7 @@ categories:
           es: "TUERCAS PESADAS"
         code: "HVN"
 
-# Level 1: Categories (product family) 
+  # Level 1: Categories (product family) 
   - name:
       en: "AUTOMOTIVE BOLTS AND NUTS"
       es: "TORNILLOS Y TUERCAS AUTOMOTRICES"
@@ -703,7 +700,6 @@ categories:
           en: "LOCK NUTS"
           es: "TUERCAS DE SEGURIDAD"
         code: "LCN"
-        
 
 
 

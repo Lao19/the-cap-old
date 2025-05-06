@@ -44,7 +44,24 @@ rails db:create
 rails db:migrate
 ```
 
-4. **Run the Server:**
+4. **Populate Reference Data:**
+
+The application uses reference data for materials, finishes, categories, etc. You can populate this data in either English or Spanish:
+
+```bash
+# For English
+rake reference_data:populate
+
+# For Spanish
+LANGUAGE=es rake reference_data:populate
+```
+
+The script will:
+- Create or update reference data based on the selected language
+- Show progress with dots (.) for new records and 'u' for updated records
+- Handle hierarchical categories automatically
+
+5. **Run the Server:**
 
 ```bash
 bin/dev
@@ -70,7 +87,7 @@ git commit -m "Your commit message"
 git push origin your-feature-branch-name
 ```
 
-3. **Create a Pull Request** on GitHub targeting the `main` branch. Once the PR is reviewed and merged, it will automatically deploy to Heroku.
+3. **Create a Pull Request** on GitHub targeting the `main` branch. Once the PR is reviewed and merged, it will automaticall y deploy to Heroku.
 
 ## Production (Heroku)
 
