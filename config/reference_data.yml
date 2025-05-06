@@ -24,17 +24,25 @@ materials:
       es: "ACERO AL CARBONO"
     code: "CS"
   - name:
-      en: "ALLOY STEEL"
-      es: "ACERO ALEADO"
-    code: "AS"
+      en: "CARBON STEEL / ALUMINUM"
+      es: "ACERO AL CARBONO / ALUMINIO"
+    code: "CSA"
+  - name:
+      en: "ALUMINUM"
+      es: "ALUMINIO"
+    code: "AL"
   - name:
       en: "BRASS"
       es: "LATÓN"
     code: "BR"
   - name:
-      en: "ALUMINUM"
-      es: "ALUMINIO"
-    code: "AL"
+      en: "MONEL"
+      es: "MONEL"
+    code: "MON"
+  - name:
+      en: "SILICON BRONZE"
+      es: "BRONCE SILICIO"
+    code: "SBR"
 
 # Material Grades
 material_grades:
@@ -47,6 +55,22 @@ material_grades:
       es: "316"
     material: "STAINLESS STEEL"
   - name:
+      en: "304"
+      es: "304"
+    material: "STAINLESS STEEL"
+  - name:
+      en: "300"
+      es: "300"
+    material: "STAINLESS STEEL"
+  - name:
+      en: "410"
+      es: "410"
+    material: "STAINLESS STEEL"
+    - name:
+      en: "420"
+      es: "420"
+    material: "STAINLESS STEEL"
+  - name:
       en: "A2"
       es: "A2"
     material: "STAINLESS STEEL"
@@ -55,28 +79,40 @@ material_grades:
       es: "A4"
     material: "STAINLESS STEEL"
   - name:
-      en: "1018"
-      es: "1018"
+      en: "2"
+      es: "2"
+    material: "CARBON STEEL"
+    - name:
+      en: "4.8"
+      es: "4.8"
+    material: "CARBON STEEL"
+    - name:
+      en: "5"
+      es: "5"
+    material: "CARBON STEEL"
+    - name:
+      en: "8"
+      es: "8"
+    material: "CARBON STEEL"
+    - name:
+      en: "A193 B7"
+      es: "A193 B7"
     material: "CARBON STEEL"
   - name:
-      en: "1045"
-      es: "1045"
+      en: "A325"
+      es: "A325"
     material: "CARBON STEEL"
   - name:
-      en: "4140"
-      es: "4140"
-    material: "ALLOY STEEL"
+      en: "400"
+      es: "400"
+    material: "MONEL"
+    - name:
+      en: "651"
+      es: "651"
+    material: "SILICON BRONZE"
 
 # Thread Types
 thread_types:
-  - name:
-      en: "FULL THREAD"
-      es: "ROSCA COMPLETA"
-    code: "FT"
-  - name:
-      en: "PARTIAL THREAD"
-      es: "ROSCA PARCIAL"
-    code: "PT"
   - name:
       en: "UNC"
       es: "UNC"
@@ -86,229 +122,599 @@ thread_types:
       es: "UNF"
     code: "UNF"
   - name:
-      en: "METRIC"
-      es: "MÉTRICA"
-    code: "METRIC"
+      en: "UNS"
+      es: "UNS"
+    code: "UNS"
+    
+# Thread Length
+thread_length:
   - name:
-      en: "FINE THREAD"
-      es: "ROSCA FINA"
-    code: "FINE"
+      en: "FULL THREAD"
+      es: "ROSCA COMPLETA"
+    code: "FT"
+  - name:
+      en: "PARTIAL THREAD"
+      es: "ROSCA PARCIAL"
+    code: "PT"
+  - name:
+      en: "6¨ DE ROSCA"
+      es: "6¨ THREADED"
+    code: "ST"
 
 # Head Types
 head_types:
   - name:
-      en: "HEX HEAD"
-      es: "CABEZA HEXAGONAL"
+      en: "HEX"
+      es: "HEXAGONAL"
     code: "HEX"
   - name:
-      en: "SOCKET HEAD"
-      es: "CABEZA ALLEN"
-    code: "SOCKET"
+      en: "BUTTON"
+      es: "BOTÓN"
+    code: "BTN"
   - name:
-      en: "PAN HEAD"
-      es: "CABEZA PAN"
+      en: "PAN"
+      es: "PAN"
     code: "PAN"
   - name:
-      en: "FLAT HEAD"
-      es: "CABEZA PLANA"
-    code: "FLAT"
+      en: "FLAT"
+      es: "PLANA"
+    code: "FLT"
   - name:
-      en: "ROUND HEAD"
-      es: "CABEZA REDONDA"
-    code: "ROUND"
+      en: "FLAT UNDERCUT"
+      es: "PLANA UNDERCUT"
+    code: "FUN"
   - name:
-      en: "TRUSS HEAD"
-      es: "CABEZA TRUSS"
+      en: "ROUND"
+      es: "REDONDA"
+    code: "RND"
+  - name:
+      en: "TRUSS"
+      es: "GOTA DE SEBO"
     code: "TRUSS"
+    - name:
+      en: "CARRIAGE"
+      es: "CARRUAJE"
+    code: "CRG"
+    - name:
+      en: "CUADRADA"
+      es: "SQUARE"
+    code: "SQR"
+    - name:
+      en: "CAP"
+      es: "CILÍNDRICA"
+    code: "CAP"
+  - name:
+      en: "OVAL"
+      es: "OVALADA"
+    code: "OVL"
 
 # Point Types
 point_types:
   - name:
-      en: "STANDARD POINT"
-      es: "PUNTA ESTÁNDAR"
-    code: "STD"
+      en: "SHEET METAL SCREW"
+      es: "AUTORROSCANTES"
+    code: "SMS"
   - name:
-      en: "BLUNT POINT"
-      es: "PUNTA ROMA"
-    code: "BLUNT"
+      en: "SELF-DRILLING"
+      es: "AUTOTALADRANTE"
+    code: "SD"
   - name:
       en: "CUP POINT"
-      es: "PUNTA COPA"
+      es: "COPA"
     code: "CUP"
   - name:
-      en: "DOG POINT"
-      es: "PUNTA PERRO"
-    code: "DOG"
+      en: "MACHINE SCREW"
+      es: "ESTUFA"
+    code: "MS"
   - name:
-      en: "OVAL POINT"
-      es: "PUNTA OVAL"
-    code: "OVAL"
+      en: "LAG SCREW"
+      es: "TIRAFONDO"
+    code: "LS"
 
 # Finishes
 finishes:
   - name:
-      en: "PLAIN"
+      en: "CHROME"
+      es: "CROMADO"
+    code: "CHR"
+  - name:
+      en: "PHOSPHATIZED"
+      es: "FOSFATIZADO"
+    code: "PHS"
+  - name:
+      en: "ZINC"
+      es: "ZINC"
+    code: "ZNC"
+  - name:
+      en: "WHITE ZINC"
+      es: "ZINC BLANCO"
+    code: "WZN"
+  - name:
+      en: "YELLOW ZINC"
+      es: "ZINC AMARILLO"
+    code: "YZN"
+  - name:
+      en: "NICKEL"
+      es: "NÍQUEL"
+    code: "NKL"
+  - name:
+      en: "HOT-DIP GALVANIZED"
+      es: "GALVANIZADO EN CALIENTE"
+    code: "HDG"
+  - name:
+      en: "NATURAL"
       es: "NATURAL"
-    code: "PLAIN"
+    code: "NTR"
+  - name:
+      en: "BLACK"
+      es: "NEGRO"
+    code: "BLK"
   - name:
       en: "PASSIVATED"
       es: "PASIVADO"
-    code: "PASS"
+    code: "PSV"
   - name:
-      en: "ZINC PLATED"
-      es: "ZINCADO"
-    code: "ZINC"
-  - name:
-      en: "BLACK OXIDE"
-      es: "ÓXIDO NEGRO"
-    code: "BLACK"
-  - name:
-      en: "CHROME PLATED"
-      es: "CROMADO"
-    code: "CHROME"
-  - name:
-      en: "NICKEL PLATED"
-      es: "NÍQUEL"
-    code: "NICKEL"
+      en: "BLUED"
+      es: "PAVONADO"
+    code: "BLD"
 
 # Drive Types
 drive_types:
   - name:
-      en: "HEX SOCKET"
-      es: "ALLEN"
+      en: "HEX"
+      es: "HEXAGONAL"
     code: "HEX"
   - name:
       en: "PHILLIPS"
       es: "PHILLIPS"
     code: "PH"
   - name:
+      en: "SOCKET"
+      es: "ALLEN"
+    code: "SCT"
+  - name:
+      en: "COMBO"
+      es: "COMBO"
+    code: "CMB"
+  - name:
       en: "SLOTTED"
-      es: "RANURADO"
-    code: "SLOT"
+      es: "ESTÁNDAR"
+    code: "SLT"
   - name:
-      en: "TORX"
+      en: "SNAKE EYES"
+      es: "OJO DE CULEBRA"
+    code: "SNE"
+  - name:
+      en: "ONE WAY"
+      es: "ONE WAY"
+    code: "ONW"
+  - name:
+      en: "SIX LOBE"
       es: "TORX"
-    code: "TORX"
-  - name:
-      en: "SQUARE"
-      es: "CUADRADO"
-    code: "SQ"
-  - name:
-      en: "POZI"
-      es: "POZI"
-    code: "POZI"
+    code: "SLB"
 
+# Diameter
+
+    
 # Categories (4-level hierarchy)
 categories:
-  # Level 1: Measurement System
+  # Level 1: Categories (product family) 
   - name:
-      en: "IMPERIAL (INCH)"
-      es: "IMPERIAL (PULGADA)"
-    code: "IMPERIAL"
+      en: "HOSE CLAMPS"
+      es: "ABRAZADERAS"
+    code: "HCL"
     children:
-      # Level 2: Product Family
+      # Level 2: Sub-categories (product sub-line)
       - name:
-          en: "STAINLESS STEEL / HEXAGON HEAD CAP SCREWS"
-          es: "ACERO INOXIDABLE / TORNILLOS HEXAGONALES"
-        code: "FI0100"
-        children:
-          # Level 3: Material Type
-          - name:
-              en: "18-8 STAINLESS STEEL"
-              es: "ACERO INOXIDABLE 18-8"
-            code: "18-8"
-            children:
-              # Level 4: Thread Type
-              - name:
-                  en: "FULL THREAD"
-                  es: "ROSCA COMPLETA"
-                code: "FT"
-              - name:
-                  en: "PARTIAL THREAD"
-                  es: "ROSCA PARCIAL"
-                code: "PT"
-          - name:
-              en: "316 STAINLESS STEEL"
-              es: "ACERO INOXIDABLE 316"
-            code: "316"
-            children:
-              - name:
-                  en: "FULL THREAD"
-                  es: "ROSCA COMPLETA"
-                code: "FT"
+          en: "HY-GEAR HOSE CLAMPS"
+          es: "ABRAZADERAS HY-GEAR"
+        code: "HGH"
       - name:
-          en: "STAINLESS STEEL / SOCKET HEAD CAP SCREWS"
-          es: "ACERO INOXIDABLE / TORNILLOS ALLEN"
-        code: "FI0200"
-        children:
-          - name:
-              en: "18-8 STAINLESS STEEL"
-              es: "ACERO INOXIDABLE 18-8"
-            code: "18-8"
-            children:
-              - name:
-                  en: "FULL THREAD"
-                  es: "ROSCA COMPLETA"
-                code: "FT"
+          en: "T-BOLT HOSE CLAMPS"
+          es: "ABRAZADERAS T-BOLT"
+        code: "TBH"
       - name:
-          en: "CARBON STEEL / HEXAGON HEAD CAP SCREWS"
-          es: "ACERO AL CARBONO / TORNILLOS HEXAGONALES"
-        code: "FI0300"
-        children:
-          - name:
-              en: "1018 CARBON STEEL"
-              es: "ACERO AL CARBONO 1018"
-            code: "1018"
-            children:
-              - name:
-                  en: "FULL THREAD"
-                  es: "ROSCA COMPLETA"
-                code: "FT"
+          en: "MICRO HOSE CLAMPS"
+          es: "MICRO ABRAZADERAS"
+        code: "MHC"
+        
+# Level 1: Categories (product family) 
+  - name:
+      en: "ANCHORS"
+      es: "ANCLAJES"
+    code: "ANC"
+    children:
+      # Level 2: Sub-categories (product sub-line)
+      - name:
+          en: "SLEEVE ANCHOR"
+          es: "ANCLAJE DE CAMISA"
+        code: "SAN"
+      - name:
+          en: "WEDGE ANCHOR"
+          es: "ANCLAJE DE EXPANSIÓN"
+        code: "WAN"
+      - name:
+          en: "DROP-IN ANCHOR"
+          es: "ANCLAJE DE CONO INTERNO"
+        code: "DIA"
+        
+# Level 1: Categories (product family) 
+  - name:
+      en: "WASHERS"
+      es: "ARANDELAS"
+    code: "ANC"
+    children:
+      # Level 2: Sub-categories (product sub-line)
+      - name:
+          en: "FENDER WASHER"
+          es: "ARANDELAS DE DEFENSA"
+        code: "FWS"
+      - name:
+          en: "BODY WASHER"
+          es: "ARANDELAS DE CARROCERÍA"
+        code: "BWS"
+      - name:
+          en: "LOCK WASHER"
+          es: "ARANDELAS DE PRESIÓN"
+        code: "LWS"
+      - name:
+          en: "EXTERNAL TOOTH LOCK WASHER"
+          es: "ARANDELAS EXTERNAL"
+        code: "EWS"
+      - name:
+          en: "INTERNAL TOOTH LOCK WASHER"
+          es: "ARANDELAS INTERNAL"
+        code: "IWS"
+      - name:
+          en: "FLAT WASHER"
+          es: "ARANDELAS PLANAS"
+        code: "FWS"      
 
+# Level 1: Categories (product family) 
   - name:
-      en: "METRIC"
-      es: "MÉTRICO"
-    code: "METRIC"
+      en: "THREADED RODS & STUDS"
+      es: "BARRAS ROSCADAS Y ESPÁRRAGOS"
+    code: "TRS"
     children:
+      # Level 2: Sub-categories (product sub-line)
       - name:
-          en: "STAINLESS STEEL / HEXAGON HEAD CAP SCREWS"
-          es: "ACERO INOXIDABLE / TORNILLOS HEXAGONALES"
-        code: "FM0100"
-        children:
-          - name:
-              en: "18-8 STAINLESS STEEL"
-              es: "ACERO INOXIDABLE 18-8"
-            code: "18-8"
-            children:
-              - name:
-                  en: "FULL THREAD"
-                  es: "ROSCA COMPLETA"
-                code: "FT"
+          en: "THREADED RODS"
+          es: "BARRAS ROSCADAS"
+        code: "THR"      
       - name:
-          en: "STAINLESS STEEL / SOCKET HEAD CAP SCREWS"
-          es: "ACERO INOXIDABLE / TORNILLOS ALLEN"
-        code: "FM0200"
-        children:
-          - name:
-              en: "18-8 STAINLESS STEEL"
-              es: "ACERO INOXIDABLE 18-8"
-            code: "18-8"
-            children:
-              - name:
-                  en: "FULL THREAD"
-                  es: "ROSCA COMPLETA"
-                code: "FT"
+          en: "STUDS"
+          es: "ESPÁRRAGOS"
+        code: "STD" 
       - name:
-          en: "CARBON STEEL / HEXAGON HEAD CAP SCREWS"
-          es: "ACERO AL CARBONO / TORNILLOS HEXAGONALES"
-        code: "FM0300"
-        children:
-          - name:
-              en: "1018 CARBON STEEL"
-              es: "ACERO AL CARBONO 1018"
-            code: "1018"
-            children:
-              - name:
-                  en: "FULL THREAD"
-                  es: "ROSCA COMPLETA"
-                code: "FT" 
+          en: "FURNITURE STUDS"
+          es: "ESPÁRRAGOS PARA MUEBLES"
+        code: "FTD" 
+        
+# Level 1: Categories (product family) 
+  - name:
+      en: "TOOLS AND OTHERS"
+      es: "HERRAMIENTAS Y OTROS"
+    code: "TAO"
+    children:
+      # Level 2: Sub-categories (product sub-line)
+      - name:
+          en: "OTHERS"
+          es: "OTROS"
+        code: "OTH"      
+      - name:
+          en: "RAWPLUGS"
+          es: "RAWPLUGS"
+        code: "RPG" 
+      - name:
+          en: "ALLEN WRENCHES"
+          es: "LLAVES ALLEN"
+        code: "AWC" 
+        
+# Level 1: Categories (product family) 
+  - name:
+      en: "PINS"
+      es: "PASADORES"
+    code: "PNS"
+    children:
+      # Level 2: Sub-categories (product sub-line)
+      - name:
+          en: "TAPER PINS"
+          es: "PASADORES CÓNICOS"
+        code: "TPN"      
+      - name:
+          en: "COTTER PIN"
+          es: "CUPILLA"
+        code: "CPN" 
+      - name:
+          en: "SPRING PIN"
+          es: "PASADORES DE PRESIÓN"
+        code: "SPN" 
+        
+# Level 1: Categories (product family) 
+  - name:
+      en: "SET SCREWS"
+      es: "PRISIONEROS"
+    code: "SSC"
+    children:
+      # Level 2: Sub-categories (product sub-line)
+      - name:
+          en: "SOCKET SET"
+          es: "PRISIONEROS ALLEN"
+        code: "SKS"      
+      - name:
+          en: "SQUARE SET"
+          es: "PRISIONEROS CUADRADOS"
+        code: "SQS" 
+        
+# Level 1: Categories (product family) 
+  - name:
+      en: "RIVETS"
+      es: "REMACHES"
+    code: "RVT"
+    
+# Level 1: Categories (product family) 
+  - name:
+      en: "SOCKET HEAD CAP SCREWS"
+      es: "TORNILLOS ALLEN"
+    code: "SHC"
+    children:
+      # Level 2: Sub-categories (product sub-line)
+      - name:
+          en: "SOCKET SHOULDER SCREWS"
+          es: "TORNILLOS ALLEN CON HOMBRO"
+        code: "SSH"    
+        
+# Level 1: Categories (product family) 
+  - name:
+      en: "SELF-DRILLING SCREWS"
+      es: "TORNILLOS AUTOTALADRANTES"
+    code: "SDS"
+    children:
+      # Level 2: Sub-categories (product sub-line)
+      - name:
+          en: "SELF-DRILLING DRYWALL SCREWS"
+          es: "TORNILLOS AUTOTALADRANTES PARA DRYWALL"
+        code: "SDD"   
+      - name:
+          en: "SELF-DRILLING WITH BONDED WASHERS"
+          es: "TORNILLOS AUTOTALADRANTES CON ARANDELA SELLANTE"
+        code: "SDB" 
+
+# Level 1: Categories (product family) 
+  - name:
+      en: "CARRIAGE AND ELEVATOR BOLTS"
+      es: "TORNILLOS CARRUAJES Y ELEVADORES"
+    code: "CAE"
+    children:
+      # Level 2: Sub-categories (product sub-line)
+      - name:
+          en: "CARRIAGE BOLTS"
+          es: "TORNILLOS CARRUAJE"
+        code: "CRB"   
+      - name:
+          en: "ELEVATOR BOLTS"
+          es: "TORNILLOS ELEVADORES"
+        code: "EVB" 
+
+# Level 1: Categories (product family) 
+  - name:
+      en: "DRYWALL SCREWS"
+      es: "TORNILLOS DRYWALL"
+    code: "DRS"
+
+# Level 1: Categories (product family) 
+  - name:
+      en: "HEAVY SCREWS"
+      es: "TORNILLOS ESTRUCTURALES"
+    code: "HVS"
+
+# Level 1: Categories (product family) 
+  - name:
+      en: "HEX CAP SCREWS"
+      es: "TORNILLOS HEXAGONALES"
+    code: "HCS"
+    children:
+      # Level 2: Sub-categories (product sub-line)
+      - name:
+          en: "HEX FLANGE BOLTS"
+          es: "TORNILLOS HEXAGONALES CON FLANGE"
+        code: "HFB" 
+
+# Level 1: Categories (product family) 
+  - name:
+      en: "MACHINE SCREWS"
+      es: "TORNILLOS METALES"
+    code: "MCH"
+
+# Level 1: Categories (product family) 
+  - name:
+      en: "WOOD SCREWS"
+      es: "TORNILLOS PARA MADERA"
+    code: "WDS"
+        
+# Level 1: Categories (product family) 
+  - name:
+      en: "LAG AND SELF-TAPPING SCREWS"
+      es: "TORNILLOS TIRAFONDOS Y AUTORROSCANTES"
+    code: "LSS"
+    children:
+      # Level 2: Sub-categories (product sub-line)
+      - name:
+          en: "LAG SCREWS"
+          es: "TORNILLOS TIRAFONDOS"
+        code: "LGS"
+      - name:
+          en: "SELF-TAPPING SCREWS"
+          es: "TORNILLOS AUTORROSCANTES"
+        code: "STS"
+
+# Level 1: Categories (product family) 
+  - name:
+      en: "NUTS"
+      es: "TUERCAS"
+    code: "NTS"
+    children:
+      # Level 2: Sub-categories (product sub-line)
+      - name:
+          en: "JAM NUT"
+          es: "TUERCAS BAJAS"
+        code: "JNT"
+      - name:
+          en: "CASTLE NUT"
+          es: "TUERCAS CASTILLO"
+        code: "CNT"
+      - name:
+          en: "CAP NUT"
+          es: "TUERCAS CIEGAS"
+        code: "CPN"
+      - name:
+          en: "FLANGE NUT"
+          es: "TUERCAS FLANGE"
+        code: "FLN"
+      - name:
+          en: "SQUARE NUT"
+          es: "TUERCAS CUADRADAS"
+        code: "SQN"
+      - name:
+          en: "COUPLING NUT"
+          es: "TUERCAS DE ACOPLE"
+        code: "CON"
+      - name:
+          en: "ANCHOR NUT"
+          es: "TUERCAS DE ANCLAJE"
+        code: "ANN"
+      - name:
+          en: "LOCK NUT"
+          es: "TUERCAS DE SEGURIDAD"
+        code: "LCN"
+      - name:
+          en: "HEX NUT"
+          es: "TUERCAS HEXAGONALES"
+        code: "HXN"
+      - name:
+          en: "WING NUT"
+          es: "TUERCAS MARIPOSA"
+        code: "WNN"
+      - name:
+          en: "HEAVY NUT"
+          es: "TUERCAS PESADAS"
+        code: "HVN"
+
+# Level 1: Categories (product family) 
+  - name:
+      en: "AUTOMOTIVE BOLTS AND NUTS"
+      es: "TORNILLOS Y TUERCAS AUTOMOTRICES"
+    code: "ABN"
+    children:
+      # Level 2: Sub-categories (product sub-line)
+      - name:
+          en: "WHEEL NUT COVER"
+          es: "CAPUCHÓN"
+        code: "WNC"
+      - name:
+          en: "WHEEL STUD CONES"
+          es: "CONOS PARA ESPÁRRAGOS"
+        code: "WST"
+      - name:
+          en: "STUDS"
+          es: "ESPÁRRAGOS"
+        code: "STD"
+      - name:
+          en: "FORKLIFT STUDS"
+          es: "ESPÁRRAGOS PARA MONTACARGA"
+        code: "FKS"
+      - name:
+          en: "SPRING GUIDES"
+          es: "GUÍAS DE RESORTE"
+        code: "SPG"
+      - name:
+          en: "TOYOTA KITS"
+          es: "KITS TOYOTA"
+        code: "TYK"
+      - name:
+          en: "PLOW BOLTS"
+          es: "PLOW BOLTS"
+        code: "PLB"
+      - name:
+          en: "STARTER BOLTS"
+          es: "TORNILLOS DE ARRANQUE"
+        code: "STB"        
+      - name:
+          en: "BUMPER BOLTS"
+          es: "TORNILLOS DE PARACHOQUE"
+        code: "BPB"
+      - name:
+          en: "LUG BOLTS"
+          es: "TORNILLOS DE RUEDA"
+        code: "LGB"
+      - name:
+          en: "HIGH NUTS"
+          es: "TUERCAS ALTAS"
+        code: "HNT"
+      - name:
+          en: "JAM NUTS"
+          es: "TUERCAS BAJAS"
+        code: "JNT"
+      - name:
+          en: "CASTLE NUTS"
+          es: "TUERCAS CASTILLO"
+        code: "CNT"
+      - name:
+          en: "TAPERED LUG NUTS"
+          es: "TUERCAS CÓNICAS"
+        code: "TLN"
+      - name:
+          en: "TAPERED SEAT LUG NUTS"
+          es: "TUERCAS CÓNICAS DE RUEDA"
+        code: "TSN"
+      - name:
+          en: "ARTILLERY LUG NUTS"
+          es: "TUERCAS DE ARTILLERÍA"
+        code: "ALN"
+      - name:
+          en: "BELL NUTS"
+          es: "TUERCAS CAMPANA"
+        code: "BNT"
+      - name:
+          en: "ENCAVA NUTS"
+          es: "TUERCAS ENCAVA"
+        code: "ENN"
+      - name:
+          en: "HAMMERHEAD NUTS"
+          es: "TUERCAS MARTILLO"
+        code: "HMN"
+      - name:
+          en: "CAP NUTS"
+          es: "TUERCAS PARA CAPUCHÓN"
+        code: "CPN"
+      - name:
+          en: "PINION NUTS"
+          es: "TUERCAS PIÑÓN"
+        code: "PIN"
+      - name:
+          en: "SLOTTED NUTS"
+          es: "TUERCAS RANURADAS"
+        code: "SLN"
+      - name:
+          en: "RING NUTS"
+          es: "TUERCAS RING"
+        code: "RGN"
+      - name:
+          en: "LOCK NUTS"
+          es: "TUERCAS DE SEGURIDAD"
+        code: "LCN"
+        
+
+
+
+
+
+
+
+
+
+
+        
+
+
+        
