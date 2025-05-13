@@ -49,67 +49,67 @@ material_grades:
   - name:
       en: "18-8"
       es: "18-8"
-    material: "STAINLESS STEEL"
+    material: "SS"
   - name:
       en: "316"
       es: "316"
-    material: "STAINLESS STEEL"
+    material: "SS"
   - name:
       en: "304"
       es: "304"
-    material: "STAINLESS STEEL"
+    material: "SS"
   - name:
       en: "300"
       es: "300"
-    material: "STAINLESS STEEL"
+    material: "SS"
   - name:
       en: "410"
       es: "410"
-    material: "STAINLESS STEEL"
+    material: "SS"
   - name:
       en: "420"
       es: "420"
-    material: "STAINLESS STEEL"
+    material: "SS"
   - name:
       en: "A2"
       es: "A2"
-    material: "STAINLESS STEEL"
+    material: "SS"
   - name:
       en: "A4"
       es: "A4"
-    material: "STAINLESS STEEL"
+    material: "SS"
   - name:
       en: "2"
       es: "2"
-    material: "CARBON STEEL"
+    material: "CS"
   - name:
       en: "4.8"
       es: "4.8"
-    material: "CARBON STEEL"
+    material: "CS"
   - name:
       en: "5"
       es: "5"
-    material: "CARBON STEEL"
+    material: "CS"
   - name:
       en: "8"
       es: "8"
-    material: "CARBON STEEL"
+    material: "CS"
   - name:
       en: "A193 B7"
       es: "A193 B7"
-    material: "CARBON STEEL"
+    material: "CS"
   - name:
       en: "A325"
       es: "A325"
-    material: "CARBON STEEL"
+    material: "CS"
   - name:
       en: "400"
       es: "400"
-    material: "MONEL"
+    material: "MON"
   - name:
       en: "651"
       es: "651"
-    material: "SILICON BRONZE"
+    material: "SBR"
 
 # Thread Types
 thread_types:
@@ -192,7 +192,7 @@ head_types:
 point_types:
   - name:
       en: "SHEET METAL SCREW"
-      es: "AUTORROSCANTES"
+      es: "AUTORROSCANTE"
     code: "SMS"
   - name:
       en: "SELF-DRILLING"
