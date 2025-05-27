@@ -1,15 +1,25 @@
+require 'csv'
+
 class ProductImportService
   attr_reader :errors, :processed_count
 
-  def initialize(file_path)
-    @file_path = file_path
+  def initialize(file_path_or_content)
+    @file_path_or_content = file_path_or_content
     @errors = []
     @processed_count = 0
   end
 
   def process
-    CSV.foreach(@file_path, headers: true) do |row|
-      process_row(row)
+    if @file_path_or_content.is_a?(String) && File.exist?(@file_path_or_content)
+      # Handle file path (for rake tasks)
+      CSV.foreach(@file_path_or_content, headers: true) do |row|
+        process_row(row)
+      end
+    else
+      # Handle file content (for web uploads)
+      CSV.parse(@file_path_or_content, headers: true) do |row|
+        process_row(row)
+      end
     end
 
     generate_error_report

@@ -1,0 +1,78 @@
+<div class="container py-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>New Product Import</h1>
+    <%= link_to admin_product_imports_path, class: "btn btn-outline-secondary" do %>
+      <i class="bi bi-arrow-left"></i> Back to Imports
+    <% end %>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0">Upload CSV File</h5>
+        </div>
+        <div class="card-body">
+          <%= form_with model: [:admin, @import], local: true, class: "row g-3" do |f| %>
+            <% if @import.errors.any? %>
+              <div class="alert alert-danger">
+                <h4><%= pluralize(@import.errors.count, "error") %> prohibited this import from being saved:</h4>
+                <ul>
+                  <% @import.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                  <% end %>
+                </ul>
+              </div>
+            <% end %>
+
+            <div class="col-12">
+              <%= f.label :file, "CSV File", class: "form-label" %>
+              <%= f.file_field :file, class: "form-control", accept: ".csv" %>
+              <div class="form-text">
+                The CSV file should have the following columns: CODIGO, DESCRIPCION, Categoria, Sub-Categoria, Material, Grado, Tipo de Rosca, Cabeza, Punta, Acabado, Drive, Largo, Largo de Rosca, Size Unit
+              </div>
+            </div>
+
+            <div class="col-12">
+              <%= f.submit "Start Import", class: "btn btn-primary" %>
+              <%= link_to "Cancel", admin_product_imports_path, class: "btn btn-outline-secondary" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0">Instructions</h5>
+        </div>
+        <div class="card-body">
+          <h6>CSV File Format</h6>
+          <p>The CSV file should contain the following columns:</p>
+          <ul>
+            <li><strong>CODIGO</strong> - Product SKU (required)</li>
+            <li><strong>DESCRIPCION</strong> - Product description (required)</li>
+            <li><strong>Categoria</strong> - Main category</li>
+            <li><strong>Sub-Categoria</strong> - Subcategory</li>
+            <li><strong>Material</strong> - Material type</li>
+            <li><strong>Grado</strong> - Material grade</li>
+            <li><strong>Tipo de Rosca</strong> - Thread type</li>
+            <li><strong>Cabeza</strong> - Head type</li>
+            <li><strong>Punta</strong> - Point type</li>
+            <li><strong>Acabado</strong> - Finish type</li>
+            <li><strong>Drive</strong> - Drive type</li>
+            <li><strong>Largo</strong> - Length</li>
+            <li><strong>Largo de Rosca</strong> - Thread length</li>
+            <li><strong>Size Unit</strong> - Measurement system (INCH or METRIC)</li>
+          </ul>
+          
+          <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i>
+            The import process will run in the background. You can check the status on the imports page.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

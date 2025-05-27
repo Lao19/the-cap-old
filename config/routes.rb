@@ -30,6 +30,7 @@ Rails.application.routes.draw do
       delete 'delete_image', on: :member
     end
     resources :users
+    resources :product_imports, only: [:index, :new, :create, :show]
     
     # Admin quotes routes
     resources :quotes do
