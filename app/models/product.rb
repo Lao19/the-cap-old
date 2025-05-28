@@ -19,7 +19,6 @@ class Product < ApplicationRecord
   
   validates :sku, presence: true, uniqueness: true
   validates :description, presence: true
-  validates :length_str, :thread_length_str, :diameter_str, format: { with: /\A[\d\.]+\s*(in|mm)?\z/i, message: "must be a number followed by optional unit (in or mm)" }, allow_nil: true
   
   enum :measurement_system, { inch: 0, metric: 1 }
   
