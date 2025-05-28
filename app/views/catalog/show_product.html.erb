@@ -74,9 +74,9 @@
                 </span>
               </div>
               
-              <h1 class="h3 fw-bold mb-2"><%= generate_product_title(@product) %></h1>
+              <h1 class="h3 fw-bold mb-2"><%= @product.description %></h1>
               <p class="small text-muted mb-1">SKU: <%= @product.sku %></p>
-              <p class="text-muted mb-4"><%= @product.description %></p>
+              # <p class="text-muted mb-4"></p>
               
               <div class="mb-4">
                 <h5 class="mb-3">Key Specifications</h5>
@@ -110,7 +110,7 @@
                       <i class="bi bi-rulers text-secondary me-2"></i>
                       <div>
                         <small class="text-muted d-block">Length</small>
-                        <span><%= @product.length %> <%= @product.measurement_system == 'inch' ? 'in' : 'mm' %></span>
+                        <span><%= @product.length_str.presence || '-' %></span>
                       </div>
                     </div>
                   </div>
@@ -243,11 +243,15 @@
                       </tr>
                       <tr>
                         <th class="ps-0">Length</th>
-                        <td><%= @product.length %> <%= @product.measurement_system == 'inch' ? 'in' : 'mm' %></td>
+                        <td><%= @product.length_str.presence || '-' %></td>
                       </tr>
                       <tr>
                         <th class="ps-0">Thread Length</th>
-                        <td><%= @product.thread_length %> <%= @product.measurement_system == 'inch' ? 'in' : 'mm' %></td>
+                        <td><%= @product.thread_length_str.presence || '-' %></td>
+                      </tr>
+                      <tr>
+                        <th class="ps-0">Diameter</th>
+                        <td><%= @product.diameter_str.presence || '-' %></td>
                       </tr>
                     </tbody>
                   </table>
@@ -308,7 +312,7 @@
                     <div>
                       <h6>Manufacturing</h6>
                       <p class="text-muted small">
-                        These <%= @product.length %> <%= @product.measurement_system == 'inch' ? 'inch' : 'mm' %> 
+                        These <%= @product.length_str.presence || 'standard' %> 
                         fasteners are suitable for manufacturing equipment and machinery assembly.
                       </p>
                     </div>
