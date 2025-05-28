@@ -19,7 +19,7 @@ class Product < ApplicationRecord
   
   validates :sku, presence: true, uniqueness: true
   validates :description, presence: true
-  validates :length, :thread_length, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
+  validates :length_str, :thread_length_str, :diameter_str, format: { with: /\A[\d\.]+\s*(in|mm)?\z/i, message: "must be a number followed by optional unit (in or mm)" }, allow_nil: true
   
   enum :measurement_system, { inch: 0, metric: 1 }
   
@@ -46,8 +46,9 @@ class Product < ApplicationRecord
     specs << "#{point_type.name}" if point_type
     specs << "#{finish.name}" if finish
     specs << "#{drive_type.name}" if drive_type
-    specs << "#{length} #{measurement_system == 'inch' ? 'in' : 'mm'}" if length
-    specs << "#{thread_length} #{measurement_system == 'inch' ? 'in' : 'mm'} thread" if thread_length
+    specs << "#{length_str}" if length_str.present?
+    specs << "#{thread_length_str}" if thread_length_str.present?
+    specs << "#{diameter_str}" if diameter_str.present?
     
     specs.join(" • ")
   end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_05_27_163544) do
+ActiveRecord::Schema[8.0].define(version: 2025_05_28_192929) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -161,6 +161,9 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_27_163544) do
     t.string "q"
     t.boolean "active", default: true
     t.integer "measurement_system"
+    t.string "length_str"
+    t.string "thread_length_str"
+    t.string "diameter_str"
     t.index ["drive_type_id"], name: "index_products_on_drive_type_id"
     t.index ["finish_id"], name: "index_products_on_finish_id"
     t.index ["head_type_id"], name: "index_products_on_head_type_id"

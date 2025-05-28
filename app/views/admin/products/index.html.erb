@@ -133,7 +133,7 @@
                         <%= link_to product.head_type.name, admin_reference_data_show_path(model: 'head_types'), class: "badge bg-info text-decoration-none" %>
                       <% end %>
                     </td>
-                    <td><%= product.length %></td>
+                    <td><%= product.length_str.presence || "-" %></td>
                     <td><span class="badge bg-<%= product.measurement_system == 'inch' ? 'warning' : 'primary' %>"><%= product.measurement_system == 'inch' ? 'Imperial' : 'Metric' %></span></td>
                     <td><span class="badge bg-<%= product.active? ? 'success' : 'danger' %>"><%= product.active? ? 'Active' : 'Inactive' %></span></td>
                     <td>

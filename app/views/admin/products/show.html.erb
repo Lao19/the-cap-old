@@ -157,12 +157,17 @@
         
         <div class="row mb-3">
           <div class="col-md-3 fw-bold">Length:</div>
-          <div class="col-md-9"><%= @product.length %> <%= @product.measurement_system == 'inch' ? 'in' : 'mm' %></div>
+          <div class="col-md-9"><%= @product.length_str.presence || "-" %></div>
         </div>
         
         <div class="row mb-3">
           <div class="col-md-3 fw-bold">Thread Length:</div>
-          <div class="col-md-9"><%= @product.thread_length %> <%= @product.measurement_system == 'inch' ? 'in' : 'mm' %></div>
+          <div class="col-md-9"><%= @product.thread_length_str.presence || "-" %></div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-3 fw-bold">Diameter:</div>
+          <div class="col-md-9"><%= @product.diameter_str.presence || "-" %></div>
         </div>
       </div>
     </div>

@@ -67,8 +67,9 @@ class ProductImportService
       point_type_id: find_or_create_reference_data(:point_type, row['Punta'])&.id,
       finish_id: find_or_create_reference_data(:finish, row['Acabado'])&.id,
       drive_type_id: find_or_create_reference_data(:drive_type, row['Drive'])&.id,
-      length: parse_length(row['Largo']),
-      thread_length: parse_length(row['Largo de Rosca']),
+      length_str: row['Largo'],
+      thread_length_str: row['Largo de Rosca'],
+      diameter_str: row['Diametro'],
       active: true
     }
   end
@@ -118,22 +119,6 @@ class ProductImportService
       ProductCategory.create!(product: product, category: subcategory)
     else
       ProductCategory.create!(product: product, category: main_category)
-    end
-  end
-
-  def parse_length(length_str)
-    return nil unless length_str.present?
-    
-    # Remove any whitespace
-    length_str = length_str.strip
-    
-    # If it's a fraction
-    if length_str.include?('/')
-      numerator, denominator = length_str.split('/')
-      numerator.to_f / denominator.to_f
-    else
-      # If it's already a decimal
-      length_str.to_f
     end
   end
 
