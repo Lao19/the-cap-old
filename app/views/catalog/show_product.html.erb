@@ -3,6 +3,7 @@
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb">
       <li class="breadcrumb-item"><%= link_to "Home", root_path %></li>
+      <li class="breadcrumb-item"><%= link_to "Catalog", catalog_index_path %></li>
       <% if @breadcrumb_parents.present? %>
         <% @breadcrumb_parents.each do |parent| %>
           <li class="breadcrumb-item"><%= link_to parent[:title], parent[:path] %></li>
@@ -13,14 +14,10 @@
   </nav>
 </div>
 
-<main class="container py-4">
+<main class="container">
   <div class="row">
-    <!-- Left Sidebar - Categories & Filters -->
-    <%= render 'shared/catalog/sidebar', 
-      category: @category %>
-
     <!-- Main Content -->
-    <div class="col-lg-9">
+    <div class="col-12">
       <!-- Product Overview Section -->
       <div class="card border-0 shadow-sm mb-4">
         <div class="card-body p-4">
@@ -76,7 +73,6 @@
               
               <h1 class="h3 fw-bold mb-2"><%= @product.description %></h1>
               <p class="small text-muted mb-1">SKU: <%= @product.sku %></p>
-              # <p class="text-muted mb-4"></p>
               
               <div class="mb-4">
                 <h5 class="mb-3">Key Specifications</h5>

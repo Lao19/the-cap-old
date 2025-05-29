@@ -4,6 +4,7 @@
     <nav aria-label="breadcrumb">
       <ol class="breadcrumb">
         <li class="breadcrumb-item"><a href="<%= root_path %>" class="text-decoration-none">Home</a></li>
+        <li class="breadcrumb-item"><a href="<%= catalog_index_path %>" class="text-decoration-none">Catalog</a></li>
         
         <% if defined?(parents) && parents.is_a?(Array) && parents.any? %>
           <% parents.each do |parent| %>

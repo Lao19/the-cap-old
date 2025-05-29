@@ -4,8 +4,8 @@
 
 <main class="container py-4">
   <div class="row">
-    <!-- Left Sidebar - Categories & Filters -->
-    <%= render 'shared/catalog/sidebar', current_category: @category %>
+    <!-- Left Sidebar - Filters -->
+    <%= render 'shared/catalog/filter_sidebar' %>
 
     <!-- Main Content -->
     <div class="col-lg-9">
@@ -14,135 +14,68 @@
       </div>
 
       <% if @subcategories.any? %>
-        <!-- Subcategories View -->
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-          <% @subcategories.each do |subcategory| %>
-            <div class="col">
-              <div class="card collection-card border h-100">
-                <img src="<%= asset_path('200.png') %>" class="collection-image" alt="<%= subcategory.name %>">
-                <div class="card-body">
-                  <h5 class="card-title"><%= subcategory.name %></h5>
-                  <p class="card-text"><%= subcategory.meta_description.presence || "Browse our selection of #{subcategory.name}" %></p>
-                  <div class="d-flex justify-content-between align-items-center mt-auto">
-                    <span class="badge bg-light text-dark">
-                      <%= subcategory.products.where(active: true).count %> Products
-                    </span>
-                    <%= link_to "Select", catalog_path(subcategory), 
-                                class: "btn btn-sm btn-outline-primary" %>
+        <!-- Subcategories Section -->
+        <div class="mb-5">
+          <h3 class="h4 mb-4">Subcategories</h3>
+          <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <% @subcategories.each do |subcategory| %>
+              <div class="col">
+                <div class="card collection-card border h-100">
+                  <img src="<%= asset_path('200.png') %>" class="collection-image" alt="<%= subcategory.name %>">
+                  <div class="card-body">
+                    <h5 class="card-title"><%= subcategory.name %></h5>
+                    <p class="card-text"><%= subcategory.meta_description.presence || "Browse our selection of #{subcategory.name}" %></p>
+                    <div class="d-flex justify-content-between align-items-center mt-auto">
+                      <span class="badge bg-light text-dark">
+                        <%= subcategory.products.where(active: true).count %> Products
+                      </span>
+                      <%= link_to "Select", catalog_path(subcategory), 
+                                  class: "btn btn-sm btn-outline-primary" %>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          <% end %>
-        </div>
-      <% else %>
-        <!-- Product List with Filters -->
-        <div class="row">
-          <!-- Filters Column -->
-          <div class="col-md-3">
-            <div class="card mb-4">
-              <div class="card-header bg-light">
-                <h5 class="mb-0">Filter Products</h5>
-              </div>
-              <div class="card-body">
-                <%= form_with url: catalog_path(@category), method: :get, class: "filter-form" do |f| %>
-                  <% if @available_materials.any? %>
-                    <div class="mb-3">
-                      <%= f.label :material_id, "Material", class: "form-label" %>
-                      <%= f.select :material_id, 
-                                  options_from_collection_for_select(@available_materials, :id, :name, params[:material_id]), 
-                                  { include_blank: "All Materials" }, 
-                                  { class: "form-select form-select-sm" } %>
-                    </div>
-                  <% end %>
-                  
-                  <% if @available_thread_types.any? %>
-                    <div class="mb-3">
-                      <%= f.label :thread_type_id, "Thread Type", class: "form-label" %>
-                      <%= f.select :thread_type_id, 
-                                  options_from_collection_for_select(@available_thread_types, :id, :name, params[:thread_type_id]), 
-                                  { include_blank: "All Thread Types" }, 
-                                  { class: "form-select form-select-sm" } %>
-                    </div>
-                  <% end %>
-                  
-                  <% if @available_head_types.any? %>
-                    <div class="mb-3">
-                      <%= f.label :head_type_id, "Head Type", class: "form-label" %>
-                      <%= f.select :head_type_id, 
-                                  options_from_collection_for_select(@available_head_types, :id, :name, params[:head_type_id]), 
-                                  { include_blank: "All Head Types" }, 
-                                  { class: "form-select form-select-sm" } %>
-                    </div>
-                  <% end %>
-                  
-                  <% if @available_drive_types.any? %>
-                    <div class="mb-3">
-                      <%= f.label :drive_type_id, "Drive Type", class: "form-label" %>
-                      <%= f.select :drive_type_id, 
-                                  options_from_collection_for_select(@available_drive_types, :id, :name, params[:drive_type_id]), 
-                                  { include_blank: "All Drive Types" }, 
-                                  { class: "form-select form-select-sm" } %>
-                    </div>
-                  <% end %>
-                  
-                  <div class="d-grid">
-                    <%= f.submit "Apply Filters", class: "btn btn-primary btn-sm" %>
-                    
-                    <% if params[:material_id].present? || params[:thread_type_id].present? || 
-                          params[:head_type_id].present? || params[:drive_type_id].present? %>
-                      <%= link_to "Clear Filters", catalog_path(@category), class: "btn btn-outline-secondary btn-sm mt-2" %>
-                    <% end %>
-                  </div>
-                <% end %>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Products Column -->
-          <div class="col-md-9">
-            <% if @products_by_length.any? %>
-              <div class="bg-light p-3 rounded mb-4">
-                <h4 class="mb-0">Available Sizes</h4>
-              </div>
-              
-              <div class="table-responsive">
-                <table class="table table-striped">
-                  <thead>
-                    <tr>
-                      <th>Length</th>
-                      <th>SKU</th>
-                      <th>Description</th>
-                      <th>Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <% @products_by_length.each do |length, products| %>
-                      <% products.each do |product| %>
-                        <tr>
-                          <td><%= length %> <%= product.measurement_system == 0 ? 'in' : 'mm' %></td>
-                          <td><%= product.sku %></td>
-                          <td><%= product.short_description.presence || product.description.truncate(50) %></td>
-                          <td>
-                            <div class="btn-group btn-group-sm">
-                              <button class="btn btn-sm btn-primary">View Details</button>
-                              <button class="btn btn-sm btn-outline-primary">
-                                <i class="bi bi-cart-plus"></i>
-                              </button>
-                            </div>
-                          </td>
-                        </tr>
-                      <% end %>
-                    <% end %>
-                  </tbody>
-                </table>
-              </div>
-            <% else %>
-              <div class="alert alert-info">
-                No products found matching the selected criteria. Please try different filters.
-              </div>
             <% end %>
           </div>
+        </div>
+      <% end %>
+
+      <% if @products.any? %>
+        <!-- Products Section -->
+        <div>
+          <h3 class="h4 mb-4">Products in this Category</h3>
+          <div class="table-responsive">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Description</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @products_by_length.each do |product| %>
+                  <tr>
+                    <td><%= product.sku %></td>
+                    <td><%= product.description %></td>
+                    <td>
+                      <div class="btn-group btn-group-sm">
+                        <%= link_to "View Details", product_path(product), class: "btn btn-sm btn-primary" %>
+                      </div>
+                    </td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="d-flex justify-content-center mt-4">
+            <%= paginate @products_by_length %>
+          </div>
+        </div>
+      <% elsif @subcategories.empty? %>
+        <div class="alert alert-info">
+          No products found in this category. Please use the filter sidebar to browse other products.
         </div>
       <% end %>
     </div>

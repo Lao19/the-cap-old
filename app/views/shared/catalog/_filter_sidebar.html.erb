@@ -1,0 +1,137 @@
+<div class="col-lg-3 mb-4">
+  <%= turbo_frame_tag "filter_sidebar" do %>
+    <div class="card border mb-4">
+      <div class="card-header bg-light">
+        <h5 class="mb-0">Filter Products</h5>
+      </div>
+      <div class="card-body">
+        <%= form_with url: catalog_index_path, method: :get, data: { controller: "filter-form", action: "change->filter-form#submit" } do |f| %>
+          <!-- Measurement System -->
+          <div class="mb-4">
+            <h6 class="mb-2">Measurement System</h6>
+            <%= f.select :measurement_system,
+                        options_for_select([
+                          ['Select Measurement System', ''],
+                          ['Imperial', 0],
+                          ['Metric', 1]
+                        ], params[:measurement_system]),
+                        {},
+                        { class: "form-select form-select-sm",
+                          data: { action: "change->filter-form#updateAllMeasurementOptions" } } %>
+          </div>
+
+          <!-- Measurements Section -->
+          <div class="mb-4">
+            <h6 class="mb-2">Measurements</h6>
+            
+            <div class="mb-3">
+              <%= f.label :length, "Length", class: "form-label" %>
+              <%= f.select :length, 
+                          [], 
+                          { include_blank: "Select Length" }, 
+                          { class: "form-select form-select-sm" } %>
+            </div>
+
+            <div class="mb-3">
+              <%= f.label :thread_length, "Thread Length", class: "form-label" %>
+              <%= f.select :thread_length, 
+                          [], 
+                          { include_blank: "Select Thread Length" }, 
+                          { class: "form-select form-select-sm" } %>
+            </div>
+
+            <div class="mb-3">
+              <%= f.label :diameter, "Diameter", class: "form-label" %>
+              <%= f.select :diameter, 
+                          [], 
+                          { include_blank: "Select Diameter" }, 
+                          { class: "form-select form-select-sm" } %>
+            </div>
+          </div>
+
+          <!-- Material Properties -->
+          <div class="mb-4">
+            <h6 class="mb-2">Material Properties</h6>
+            
+            <div class="mb-3">
+              <%= f.label :material_id, "Material", class: "form-label" %>
+              <%= f.select :material_id, 
+                          Material.order(:name).map { |m| [m.name, m.id] }, 
+                          { include_blank: "Select Material" }, 
+                          { class: "form-select form-select-sm",
+                            data: { action: "change->filter-form#updateMaterialGradeOptions" } } %>
+            </div>
+
+            <div class="mb-3">
+              <%= f.label :material_grade_id, "Material Grade", class: "form-label" %>
+              <%= f.select :material_grade_id, 
+                          [], 
+                          { include_blank: "Select Material Grade" }, 
+                          { class: "form-select form-select-sm" } %>
+            </div>
+          </div>
+
+          <!-- Physical Characteristics -->
+          <div class="mb-4">
+            <h6 class="mb-2">Physical Characteristics</h6>
+            
+            <div class="mb-3">
+              <%= f.label :thread_type_id, "Thread Type", class: "form-label" %>
+              <%= f.select :thread_type_id, 
+                          ThreadType.order(:name).map { |t| [t.name, t.id] }, 
+                          { include_blank: "Select Thread Type" }, 
+                          { class: "form-select form-select-sm" } %>
+            </div>
+
+            <div class="mb-3">
+              <%= f.label :head_type_id, "Head Type", class: "form-label" %>
+              <%= f.select :head_type_id, 
+                          HeadType.order(:name).map { |h| [h.name, h.id] }, 
+                          { include_blank: "Select Head Type" }, 
+                          { class: "form-select form-select-sm" } %>
+            </div>
+
+            <div class="mb-3">
+              <%= f.label :point_type_id, "Point Type", class: "form-label" %>
+              <%= f.select :point_type_id, 
+                          PointType.order(:name).map { |p| [p.name, p.id] }, 
+                          { include_blank: "Select Point Type" }, 
+                          { class: "form-select form-select-sm" } %>
+            </div>
+          </div>
+
+          <!-- Additional Properties -->
+          <div class="mb-4">
+            <h6 class="mb-2">Additional Properties</h6>
+            
+            <div class="mb-3">
+              <%= f.label :finish_id, "Finish", class: "form-label" %>
+              <%= f.select :finish_id, 
+                          Finish.order(:name).map { |f| [f.name, f.id] }, 
+                          { include_blank: "Select Finish" }, 
+                          { class: "form-select form-select-sm" } %>
+            </div>
+
+            <div class="mb-3">
+              <%= f.label :drive_type_id, "Drive Type", class: "form-label" %>
+              <%= f.select :drive_type_id, 
+                          DriveType.order(:name).map { |d| [d.name, d.id] }, 
+                          { include_blank: "Select Drive Type" }, 
+                          { class: "form-select form-select-sm" } %>
+            </div>
+          </div>
+
+          <div class="d-grid">
+            <%= f.submit "Apply Filters", class: "btn btn-primary" %>
+            <%= link_to "Clear Filters", catalog_index_path, 
+                class: "btn btn-outline-secondary mt-2", 
+                data: { 
+                  turbo_method: :get,
+                  turbo_frame: "_top"
+                } %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div> 

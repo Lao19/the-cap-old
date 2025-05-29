@@ -3,7 +3,14 @@ Rails.application.routes.draw do
   root "static_pages#home"
 
   # Catalog routes
-  resources :catalog, only: [:index, :show]
+  resources :catalog, only: [:index, :show] do
+    collection do
+      get :length_options
+      get :thread_length_options
+      get :diameter_options
+      get :material_grade_options
+    end
+  end
   get 'product/:id', to: 'catalog#show_product', as: :product
 
   # Cart routes
