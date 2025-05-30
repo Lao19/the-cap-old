@@ -121,7 +121,16 @@ class CatalogController < ApplicationController
                            .order('materials.name, material_grades.name')
     end
     
-    render json: grades.map { |grade| { id: grade.id, name: "#{grade.material.name} - #{grade.name}" } }
+    respond_to do |format|
+      format.json do
+        render json: grades.map { |grade| { id: grade.id, name: grade.name } },
+               content_type: 'application/json',
+               layout: false
+      end
+      format.html do
+        head :no_content
+      end
+    end
   end
 
   private

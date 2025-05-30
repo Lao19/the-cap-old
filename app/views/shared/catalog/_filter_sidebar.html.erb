@@ -17,11 +17,14 @@
                         ], params[:measurement_system]),
                         {},
                         { class: "form-select form-select-sm",
-                          data: { action: "change->filter-form#updateAllMeasurementOptions" } } %>
+                          data: { 
+                            action: "change->filter-form#updateAllMeasurementOptions",
+                            filter_form_target: "measurementSystem"
+                          } } %>
           </div>
 
           <!-- Measurements Section -->
-          <div class="mb-4">
+          <div class="mb-4" data-filter-form-target="measurementsSection" style="display: none;">
             <h6 class="mb-2">Measurements</h6>
             
             <div class="mb-3">
@@ -59,10 +62,13 @@
                           Material.order(:name).map { |m| [m.name, m.id] }, 
                           { include_blank: "Select Material" }, 
                           { class: "form-select form-select-sm",
-                            data: { action: "change->filter-form#updateMaterialGradeOptions" } } %>
+                            data: { 
+                              action: "change->filter-form#updateMaterialGradeOptions",
+                              filter_form_target: "material"
+                            } } %>
             </div>
 
-            <div class="mb-3">
+            <div class="mb-3" data-filter-form-target="materialGradeSection" style="display: none;">
               <%= f.label :material_grade_id, "Material Grade", class: "form-label" %>
               <%= f.select :material_grade_id, 
                           [], 
