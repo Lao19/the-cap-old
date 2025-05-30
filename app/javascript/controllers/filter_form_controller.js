@@ -49,15 +49,19 @@ export default class extends Controller {
       
       if (paramValue) {
         // If the option doesn't exist yet, we need to wait for the options to load
-        if (!select.querySelector(`option[value="${paramValue}"]`)) {
+        const escapedValue = paramValue.replace(/"/g, '\\"')
+        if (!select.querySelector(`option[value="${escapedValue}"]`)) {
           // For measurement-dependent selects, we need to wait for options to load
           if (['length', 'thread_length', 'diameter'].includes(paramName)) {
             const measurementSystem = urlParams.get('measurement_system')
             if (measurementSystem) {
-              this[`update${paramName.charAt(0).toUpperCase() + paramName.slice(1)}Options`](measurementSystem)
-                .then(() => {
-                  select.value = paramValue
-                })
+              const methodName = `update${paramName.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join('')}Options`
+              if (this[methodName]) {
+                this[methodName](measurementSystem)
+                  .then(() => {
+                    select.value = paramValue
+                  })
+              }
             }
           }
           // For material grade, wait for options to load
