@@ -67,12 +67,7 @@
     </nav>
 
     <div class="container mt-4">
-      <% if notice %>
-        <div class="alert alert-success"><%= notice %></div>
-      <% end %>
-      <% if alert %>
-        <div class="alert alert-danger"><%= alert %></div>
-      <% end %>
+      <%= render "shared/flash" %>
 
       <%= yield %>
     </div>

@@ -1,0 +1,22 @@
+<div id="quote_actions_<%= quote.id %>">
+  <% if quote.can_be_approved? || quote.can_be_rejected? %>
+    <div class="mt-4 d-flex gap-2">
+      <% if quote.can_be_approved? %>
+        <%= button_to approve_admin_quote_path(quote), 
+            method: :post, 
+            class: "btn btn-success flex-grow-1", 
+            data: { confirm: "Are you sure you want to approve this quote?" } do %>
+          <i class="bi bi-check-circle me-2"></i>Approve Quote
+        <% end %>
+      <% end %>
+      <% if quote.can_be_rejected? %>
+        <%= button_to reject_admin_quote_path(quote), 
+            method: :post, 
+            class: "btn btn-danger flex-grow-1", 
+            data: { confirm: "Are you sure you want to reject this quote?" } do %>
+          <i class="bi bi-x-circle me-2"></i>Reject Quote
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+</div> 

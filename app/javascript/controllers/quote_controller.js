@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["itemTotal", "quoteTotal"]
+  static targets = ["price", "itemTotal", "quoteTotal"]
 
   connect() {
     this.calculateTotal()
@@ -9,24 +9,30 @@ export default class extends Controller {
 
   calculateTotal() {
     let total = 0
-    const itemTotals = this.element.querySelectorAll('.item-total')
-    
-    itemTotals.forEach(itemTotal => {
-      const price = parseFloat(itemTotal.previousElementSibling.querySelector('input').value) || 0
-      const quantity = parseInt(itemTotal.closest('tr').querySelector('td:nth-child(3)').textContent)
-      const itemTotalValue = price * quantity
+    const priceInputs = this.priceTargets
+    const itemTotals = this.itemTotalTargets
+
+    priceInputs.forEach((input, index) => {
+      const price = parseFloat(input.value) || 0
+      const quantity = parseInt(input.closest('tr').querySelector('td:nth-child(3)').textContent) || 0
+      const itemTotal = price * quantity
       
-      itemTotal.textContent = this.formatCurrency(itemTotalValue)
-      total += itemTotalValue
+      if (itemTotals[index]) {
+        itemTotals[index].textContent = this.formatCurrency(itemTotal)
+      }
+      
+      total += itemTotal
     })
 
-    this.element.querySelector('.quote-total').textContent = this.formatCurrency(total)
+    if (this.hasQuoteTotalTarget) {
+      this.quoteTotalTarget.textContent = this.formatCurrency(total)
+    }
   }
 
-  formatCurrency(value) {
+  formatCurrency(amount) {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: 'USD'
-    }).format(value)
+    }).format(amount)
   }
 } 

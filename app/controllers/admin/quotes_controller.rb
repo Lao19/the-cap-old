@@ -34,7 +34,25 @@ class Admin::QuotesController < Admin::BaseController
     if @quote.update(quote_params)
       respond_to do |format|
         format.html { redirect_to admin_quote_path(@quote), notice: 'Quote was successfully updated.' }
-        format.turbo_stream { render turbo_stream: turbo_stream.replace(@quote, partial: 'admin/quotes/quote', locals: { quote: @quote }) }
+        format.turbo_stream { 
+          flash.now[:notice] = 'Quote was successfully updated.'
+          render turbo_stream: [
+            turbo_stream.replace(
+              "quote_#{@quote.id}", 
+              partial: 'admin/quotes/quote', 
+              locals: { quote: @quote }
+            ),
+            turbo_stream.replace(
+              "quote_actions_#{@quote.id}",
+              partial: 'admin/quotes/actions',
+              locals: { quote: @quote }
+            ),
+            turbo_stream.replace(
+              "flash",
+              partial: "shared/flash"
+            )
+          ]
+        }
       end
     else
       @employees = User.where(role: :employee)

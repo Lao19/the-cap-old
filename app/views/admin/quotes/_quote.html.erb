@@ -17,46 +17,51 @@
           </thead>
           <tbody>
             <% if quote.quote_items.any? %>
-              <%= form.fields_for :quote_items do |item_form| %>
-                <% item = item_form.object %>
-                <tr>
-                  <td>
-                    <% if item.product.present? %>
-                      <%= item.product.sku %>
-                      <small class="text-muted d-block">Product ID: <%= item.product_id %></small>
-                      <small class="text-muted d-block">Quote Item ID: <%= item.id %></small>
-                    <% else %>
-                      <span class="text-danger">Product not found (ID: <%= item.product_id %>)</span>
-                    <% end %>
-                    <%= item_form.hidden_field :id %>
-                  </td>
-                  <td>
-                    <% if item.product.present? %>
-                      <%= item.product.specifications %>
-                    <% else %>
-                      <span class="text-danger">No specifications available</span>
-                    <% end %>
-                  </td>
-                  <td><%= item.quantity %></td>
-                  <td>
-                    <% if quote.under_review? || quote.approved? %>
-                      <%= number_to_currency(item.price) %>
-                    <% else %>
-                      <div class="input-group">
-                        <span class="input-group-text">$</span>
-                        <%= item_form.number_field :price, class: "form-control", step: "0.01", min: "0", 
-                            data: { action: "change->quote#calculateTotal" } %>
-                      </div>
-                    <% end %>
-                  </td>
-                  <td class="item-total">
-                    <% if quote.under_review? || quote.approved? %>
+              <%= form_with(model: [:admin, quote], data: { controller: "quote" }) do |f| %>
+                <%= f.fields_for :quote_items do |item_form| %>
+                  <% item = item_form.object %>
+                  <tr>
+                    <td>
+                      <% if item.product.present? %>
+                        <%= item.product.sku %>
+                        <small class="text-muted d-block">Product ID: <%= item.product_id %></small>
+                        <small class="text-muted d-block">Quote Item ID: <%= item.id %></small>
+                      <% else %>
+                        <span class="text-danger">Product not found (ID: <%= item.product_id %>)</span>
+                      <% end %>
+                      <%= item_form.hidden_field :id %>
+                    </td>
+                    <td>
+                      <% if item.product.present? %>
+                        <%= item.product.specifications %>
+                      <% else %>
+                        <span class="text-danger">No specifications available</span>
+                      <% end %>
+                    </td>
+                    <td><%= item.quantity %></td>
+                    <td>
+                      <% if quote.under_review? || quote.approved? %>
+                        <%= number_to_currency(item.price) %>
+                      <% else %>
+                        <div class="input-group">
+                          <span class="input-group-text">$</span>
+                          <%= item_form.number_field :price, 
+                              class: "form-control", 
+                              step: "0.01", 
+                              min: "0",
+                              value: item.price || 0,
+                              data: { 
+                                action: "change->quote#calculateTotal",
+                                quote_target: "price"
+                              } %>
+                        </div>
+                      <% end %>
+                    </td>
+                    <td class="item-total" data-quote-target="itemTotal">
                       <%= number_to_currency((item.price || 0) * item.quantity) %>
-                    <% else %>
-                      <%= number_to_currency((item.price || 0) * item.quantity) %>
-                    <% end %>
-                  </td>
-                </tr>
+                    </td>
+                  </tr>
+                <% end %>
               <% end %>
             <% else %>
               <tr>
@@ -67,7 +72,9 @@
           <tfoot>
             <tr>
               <td colspan="4" class="text-end"><strong>Quote Total:</strong></td>
-              <td class="quote-total"><strong><%= number_to_currency(quote.total) %></strong></td>
+              <td class="quote-total" data-quote-target="quoteTotal">
+                <strong><%= number_to_currency(quote.total) %></strong>
+              </td>
             </tr>
           </tfoot>
         </table>
