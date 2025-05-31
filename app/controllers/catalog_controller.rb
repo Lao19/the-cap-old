@@ -3,6 +3,16 @@ class CatalogController < ApplicationController
     # Start with all active products for sidebar options
     @products = Product.active
 
+    # Apply search filter if present
+    if params[:search].present?
+      search_term = "%#{params[:search]}%"
+      @products = @products.where("sku LIKE ? OR description LIKE ? OR short_description LIKE ?", 
+                                 search_term, search_term, search_term)
+      @products_by_length = @products.order(:length).page(params[:page]).per(25)
+      @breadcrumb_parents = []
+      return
+    end
+
     # Apply measurement system filter if present
     if params[:measurement_system].present?
       @products = @products.where(measurement_system: params[:measurement_system].to_i)

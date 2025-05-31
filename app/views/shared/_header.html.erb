@@ -40,9 +40,9 @@
             <a class="nav-link" href="#">Contact</a>
           </li>
         </ul>
-        <form class="d-flex me-3">
+        <form class="d-flex me-3" action="<%= catalog_index_path %>" method="get">
           <div class="input-group">
-            <input class="form-control" type="search" placeholder="Search fasteners..." aria-label="Search">
+            <input class="form-control" type="search" name="search" placeholder="Search fasteners..." aria-label="Search" value="<%= params[:search] %>">
             <button class="btn btn-outline-primary" type="submit"><i class="bi bi-search"></i></button>
           </div>
         </form>
