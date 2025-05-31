@@ -5,50 +5,75 @@
         <h5 class="mb-0">Filter Products</h5>
       </div>
       <div class="card-body">
-        <%= form_with url: catalog_index_path, method: :get, data: { controller: "filter-form", action: "change->filter-form#submit" } do |f| %>
+        <div data-controller="filter-form">
           <!-- Measurement System -->
           <div class="mb-4">
             <h6 class="mb-2">Measurement System</h6>
-            <%= f.select :measurement_system,
-                        options_for_select([
-                          ['Select Measurement System', ''],
-                          ['Imperial', 0],
-                          ['Metric', 1]
-                        ], params[:measurement_system]),
-                        {},
-                        { class: "form-select form-select-sm",
-                          data: { 
-                            action: "change->filter-form#updateAllMeasurementOptions",
-                            filter_form_target: "measurementSystem"
-                          } } %>
+            <select name="measurement_system"
+                    class="form-select form-select-sm"
+                    data-action="change->filter-form#updateAllMeasurementOptions"
+                    data-filter-form-target="measurementSystem">
+              <option value="">Select Measurement System</option>
+              <% if @available_options&.dig(:measurement_systems).present? %>
+                <% @available_options[:measurement_systems].each do |system| %>
+                  <option value="<%= system[:id] %>" <%= 'selected' if params[:measurement_system].present? && params[:measurement_system].to_i == system[:id] %>>
+                    <%= system[:name] %>
+                  </option>
+                <% end %>
+              <% end %>
+            </select>
           </div>
 
           <!-- Measurements Section -->
-          <div class="mb-4" data-filter-form-target="measurementsSection" style="display: none;">
+          <div class="mb-4" data-filter-form-target="measurementsSection" style="display: <%= params[:measurement_system].present? ? 'block' : 'none' %>;">
             <h6 class="mb-2">Measurements</h6>
             
             <div class="mb-3">
-              <%= f.label :length, "Length", class: "form-label" %>
-              <%= f.select :length, 
-                          [], 
-                          { include_blank: "Select Length" }, 
-                          { class: "form-select form-select-sm" } %>
+              <label class="form-label">Diameter</label>
+              <select name="diameter" 
+                      class="form-select form-select-sm"
+                      data-action="change->filter-form#updateLengthOptions change->filter-form#updateThreadLengthOptions change->filter-form#updateProductList">
+                <option value="">Select Diameter</option>
+                <% if @available_options&.dig(:diameters).present? %>
+                  <% @available_options[:diameters].each do |diameter| %>
+                    <option value="<%= diameter %>" <%= 'selected' if params[:diameter] == diameter %>>
+                      <%= diameter %>
+                    </option>
+                  <% end %>
+                <% end %>
+              </select>
             </div>
 
             <div class="mb-3">
-              <%= f.label :thread_length, "Thread Length", class: "form-label" %>
-              <%= f.select :thread_length, 
-                          [], 
-                          { include_blank: "Select Thread Length" }, 
-                          { class: "form-select form-select-sm" } %>
+              <label class="form-label">Length</label>
+              <select name="length" 
+                      class="form-select form-select-sm"
+                      data-action="change->filter-form#updateDiameterOptions change->filter-form#updateThreadLengthOptions change->filter-form#updateProductList">
+                <option value="">Select Length</option>
+                <% if @available_options&.dig(:lengths).present? %>
+                  <% @available_options[:lengths].each do |length| %>
+                    <option value="<%= length %>" <%= 'selected' if params[:length] == length %>>
+                      <%= length %>
+                    </option>
+                  <% end %>
+                <% end %>
+              </select>
             </div>
 
             <div class="mb-3">
-              <%= f.label :diameter, "Diameter", class: "form-label" %>
-              <%= f.select :diameter, 
-                          [], 
-                          { include_blank: "Select Diameter" }, 
-                          { class: "form-select form-select-sm" } %>
+              <label class="form-label">Thread Length</label>
+              <select name="thread_length" 
+                      class="form-select form-select-sm"
+                      data-action="change->filter-form#updateLengthOptions change->filter-form#updateDiameterOptions change->filter-form#updateProductList">
+                <option value="">Select Thread Length</option>
+                <% if @available_options&.dig(:thread_lengths).present? %>
+                  <% @available_options[:thread_lengths].each do |thread_length| %>
+                    <option value="<%= thread_length %>" <%= 'selected' if params[:thread_length] == thread_length %>>
+                      <%= thread_length %>
+                    </option>
+                  <% end %>
+                <% end %>
+              </select>
             </div>
           </div>
 
@@ -57,23 +82,36 @@
             <h6 class="mb-2">Material Properties</h6>
             
             <div class="mb-3">
-              <%= f.label :material_id, "Material", class: "form-label" %>
-              <%= f.select :material_id, 
-                          Material.order(:name).map { |m| [m.name, m.id] }, 
-                          { include_blank: "Select Material" }, 
-                          { class: "form-select form-select-sm",
-                            data: { 
-                              action: "change->filter-form#updateMaterialGradeOptions",
-                              filter_form_target: "material"
-                            } } %>
+              <label class="form-label">Material</label>
+              <select name="material_id" 
+                      class="form-select form-select-sm"
+                      data-action="change->filter-form#updateMaterialGradeOptions change->filter-form#updateProductList"
+                      data-filter-form-target="material">
+                <option value="">Select Material</option>
+                <% if @available_options&.dig(:materials).present? %>
+                  <% @available_options[:materials].each do |material| %>
+                    <option value="<%= material.id %>" <%= 'selected' if params[:material_id].to_i == material.id %>>
+                      <%= material.name %>
+                    </option>
+                  <% end %>
+                <% end %>
+              </select>
             </div>
 
-            <div class="mb-3" data-filter-form-target="materialGradeSection" style="display: none;">
-              <%= f.label :material_grade_id, "Material Grade", class: "form-label" %>
-              <%= f.select :material_grade_id, 
-                          [], 
-                          { include_blank: "Select Material Grade" }, 
-                          { class: "form-select form-select-sm" } %>
+            <div class="mb-3" data-filter-form-target="materialGradeSection" style="display: <%= params[:material_id].present? ? 'block' : 'none' %>;">
+              <label class="form-label">Material Grade</label>
+              <select name="material_grade_id" 
+                      class="form-select form-select-sm"
+                      data-action="change->filter-form#updateProductList">
+                <option value="">Select Material Grade</option>
+                <% if @available_options&.dig(:material_grades).present? %>
+                  <% @available_options[:material_grades].each do |grade| %>
+                    <option value="<%= grade.id %>" <%= 'selected' if params[:material_grade_id].to_i == grade.id %>>
+                      <%= grade.name %>
+                    </option>
+                  <% end %>
+                <% end %>
+              </select>
             </div>
           </div>
 
@@ -82,27 +120,51 @@
             <h6 class="mb-2">Physical Characteristics</h6>
             
             <div class="mb-3">
-              <%= f.label :thread_type_id, "Thread Type", class: "form-label" %>
-              <%= f.select :thread_type_id, 
-                          ThreadType.order(:name).map { |t| [t.name, t.id] }, 
-                          { include_blank: "Select Thread Type" }, 
-                          { class: "form-select form-select-sm" } %>
+              <label class="form-label">Thread Type</label>
+              <select name="thread_type_id" 
+                      class="form-select form-select-sm"
+                      data-action="change->filter-form#updateProductList">
+                <option value="">Select Thread Type</option>
+                <% if @available_options&.dig(:thread_types).present? %>
+                  <% @available_options[:thread_types].each do |type| %>
+                    <option value="<%= type.id %>" <%= 'selected' if params[:thread_type_id].to_i == type.id %>>
+                      <%= type.name %>
+                    </option>
+                  <% end %>
+                <% end %>
+              </select>
             </div>
 
             <div class="mb-3">
-              <%= f.label :head_type_id, "Head Type", class: "form-label" %>
-              <%= f.select :head_type_id, 
-                          HeadType.order(:name).map { |h| [h.name, h.id] }, 
-                          { include_blank: "Select Head Type" }, 
-                          { class: "form-select form-select-sm" } %>
+              <label class="form-label">Head Type</label>
+              <select name="head_type_id" 
+                      class="form-select form-select-sm"
+                      data-action="change->filter-form#updateProductList">
+                <option value="">Select Head Type</option>
+                <% if @available_options&.dig(:head_types).present? %>
+                  <% @available_options[:head_types].each do |type| %>
+                    <option value="<%= type.id %>" <%= 'selected' if params[:head_type_id].to_i == type.id %>>
+                      <%= type.name %>
+                    </option>
+                  <% end %>
+                <% end %>
+              </select>
             </div>
 
             <div class="mb-3">
-              <%= f.label :point_type_id, "Point Type", class: "form-label" %>
-              <%= f.select :point_type_id, 
-                          PointType.order(:name).map { |p| [p.name, p.id] }, 
-                          { include_blank: "Select Point Type" }, 
-                          { class: "form-select form-select-sm" } %>
+              <label class="form-label">Point Type</label>
+              <select name="point_type_id" 
+                      class="form-select form-select-sm"
+                      data-action="change->filter-form#updateProductList">
+                <option value="">Select Point Type</option>
+                <% if @available_options&.dig(:point_types).present? %>
+                  <% @available_options[:point_types].each do |type| %>
+                    <option value="<%= type.id %>" <%= 'selected' if params[:point_type_id].to_i == type.id %>>
+                      <%= type.name %>
+                    </option>
+                  <% end %>
+                <% end %>
+              </select>
             </div>
           </div>
 
@@ -111,32 +173,47 @@
             <h6 class="mb-2">Additional Properties</h6>
             
             <div class="mb-3">
-              <%= f.label :finish_id, "Finish", class: "form-label" %>
-              <%= f.select :finish_id, 
-                          Finish.order(:name).map { |f| [f.name, f.id] }, 
-                          { include_blank: "Select Finish" }, 
-                          { class: "form-select form-select-sm" } %>
+              <label class="form-label">Finish</label>
+              <select name="finish_id" 
+                      class="form-select form-select-sm"
+                      data-action="change->filter-form#updateProductList">
+                <option value="">Select Finish</option>
+                <% if @available_options&.dig(:finishes).present? %>
+                  <% @available_options[:finishes].each do |finish| %>
+                    <option value="<%= finish.id %>" <%= 'selected' if params[:finish_id].to_i == finish.id %>>
+                      <%= finish.name %>
+                    </option>
+                  <% end %>
+                <% end %>
+              </select>
             </div>
 
             <div class="mb-3">
-              <%= f.label :drive_type_id, "Drive Type", class: "form-label" %>
-              <%= f.select :drive_type_id, 
-                          DriveType.order(:name).map { |d| [d.name, d.id] }, 
-                          { include_blank: "Select Drive Type" }, 
-                          { class: "form-select form-select-sm" } %>
+              <label class="form-label">Drive Type</label>
+              <select name="drive_type_id" 
+                      class="form-select form-select-sm"
+                      data-action="change->filter-form#updateProductList">
+                <option value="">Select Drive Type</option>
+                <% if @available_options&.dig(:drive_types).present? %>
+                  <% @available_options[:drive_types].each do |type| %>
+                    <option value="<%= type.id %>" <%= 'selected' if params[:drive_type_id].to_i == type.id %>>
+                      <%= type.name %>
+                    </option>
+                  <% end %>
+                <% end %>
+              </select>
             </div>
           </div>
 
           <div class="d-grid">
-            <%= f.submit "Apply Filters", class: "btn btn-primary" %>
             <%= link_to "Clear Filters", catalog_index_path, 
-                class: "btn btn-outline-secondary mt-2", 
+                class: "btn btn-outline-secondary", 
                 data: { 
                   turbo_method: :get,
                   turbo_frame: "_top"
                 } %>
           </div>
-        <% end %>
+        </div>
       </div>
     </div>
   <% end %>

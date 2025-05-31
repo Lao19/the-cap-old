@@ -7,27 +7,78 @@
 
     <!-- Main Content -->
     <div class="col-lg-9">
-      <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="h3 mb-0">Measurement Systems</h2>
-      </div>
+      <%= turbo_frame_tag "product_list" do %>
+        <% if params[:measurement_system].present? || params[:diameter].present? || params[:length].present? || 
+              params[:thread_length].present? || params[:material_id].present? || params[:material_grade_id].present? ||
+              params[:thread_type_id].present? || params[:head_type_id].present? || params[:point_type_id].present? ||
+              params[:finish_id].present? || params[:drive_type_id].present? %>
+          
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="h3 mb-0">Available Products</h2>
+          </div>
 
-      <div class="row row-cols-1 row-cols-md-2 g-4">
-        <% @categories.each do |category| %>
-          <div class="col">
-            <div class="card collection-card border h-100">
-              <img src="<%= asset_path('200.png') %>" class="collection-image" alt="<%= category.name %>">
-              <div class="card-body">
-                <h5 class="card-title"><%= category.name %></h5>
-                <p class="card-text"><%= category.meta_description.presence || "Browse our selection of #{category.name}" %></p>
-                <div class="d-flex justify-content-between align-items-center mt-auto">
-                  <%= link_to "Browse Products", catalog_path(category), 
-                              class: "btn btn-outline-primary" %>
+          <% if @products_by_length.any? %>
+            <div class="table-responsive">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Description</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% @products_by_length.each do |product| %>
+                    <tr>
+                      <td><%= product.description %></td>
+                      <td>
+                        <div class="btn-group btn-group-sm">
+                          <%= link_to "View Details", product_path(product), 
+                              class: "btn btn-sm btn-primary",
+                              data: { turbo_frame: "_top" } %>
+                          <button class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-cart-plus"></i>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="d-flex justify-content-center mt-4">
+              <%= paginate @products_by_length %>
+            </div>
+          <% else %>
+            <div class="alert alert-info">
+              No products found matching the selected criteria. Please try different filters.
+            </div>
+          <% end %>
+        <% else %>
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="h3 mb-0">Measurement Systems</h2>
+          </div>
+
+          <div class="row row-cols-1 row-cols-md-2 g-4">
+            <% @categories.each do |category| %>
+              <div class="col">
+                <div class="card collection-card border h-100">
+                  <img src="<%= asset_path('200.png') %>" class="collection-image" alt="<%= category.name %>">
+                  <div class="card-body">
+                    <h5 class="card-title"><%= category.name %></h5>
+                    <p class="card-text"><%= category.meta_description.presence || "Browse our selection of #{category.name}" %></p>
+                    <div class="d-flex justify-content-between align-items-center mt-auto">
+                      <%= link_to "Browse Products", catalog_path(category), 
+                                  class: "btn btn-outline-primary",
+                                  data: { turbo_frame: "_top" } %>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
+            <% end %>
           </div>
         <% end %>
-      </div>
+      <% end %>
     </div>
   </div>
 </main> 

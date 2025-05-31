@@ -5,10 +5,16 @@ Rails.application.routes.draw do
   # Catalog routes
   resources :catalog, only: [:index, :show] do
     collection do
-      get :length_options
-      get :thread_length_options
-      get :diameter_options
-      get :material_grade_options
+      get 'material_options'
+      get 'material_grade_options'
+      get 'thread_type_options'
+      get 'head_type_options'
+      get 'point_type_options'
+      get 'finish_options'
+      get 'drive_type_options'
+      get 'dependent_length_options'
+      get 'dependent_diameter_options'
+      get 'dependent_thread_length_options'
     end
   end
   get 'product/:id', to: 'catalog#show_product', as: :product
