@@ -6,11 +6,20 @@ class CompanyProfilesController < ApplicationController
   end
 
   def edit
+    # Store the return path if coming from quote creation
+    session[:return_to] = params[:return_to] if params[:return_to].present?
   end
 
   def update
     if @company_profile.update(company_profile_params)
-      redirect_to company_profile_path, notice: 'Company profile was successfully updated.'
+      # Check if we should return to quote creation
+      if session[:return_to].present?
+        return_to = session[:return_to]
+        session.delete(:return_to)
+        redirect_to return_to, notice: 'Company profile was successfully updated.'
+      else
+        redirect_to company_profile_path, notice: 'Company profile was successfully updated.'
+      end
     else
       render :edit, status: :unprocessable_entity
     end

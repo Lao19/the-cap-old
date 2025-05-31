@@ -81,7 +81,7 @@ class QuotesController < ApplicationController
 
   def require_company_profile
     unless current_user.company_profile
-      redirect_to edit_company_profile_path, alert: 'Please complete your company profile before creating a quote.'
+      redirect_to edit_company_profile_path(return_to: new_quote_path), alert: 'Please complete your company profile before creating a quote.'
     end
   end
 
