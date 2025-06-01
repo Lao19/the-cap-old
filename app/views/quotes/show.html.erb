@@ -1,93 +1,121 @@
-<div class="container-fluid">
-  <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-    <h1 class="h2">Quote: <%= @quote.reference_number %></h1>
-    <div class="btn-toolbar mb-2 mb-md-0">
-      <%= link_to quotes_path, class: "btn btn-sm btn-outline-secondary me-2" do %>
-        <i class="bi bi-arrow-left"></i> Back to Quotes
-      <% end %>
-    </div>
-  </div>
+<%= render 'shared/page_banner', 
+  title: "Quote Details",
+  parent_path: quotes_path,
+  parent_title: "My Quotes",
+  hide_catalog: true %>
 
-  <div class="row">
-    <div class="col-md-8">
-      <div class="card mb-4">
-        <div class="card-header">
-          <h5 class="mb-0">Quote Items</h5>
-        </div>
-        <div class="card-body">
-          <div class="table-responsive">
-            <table class="table">
-              <thead>
-                <tr>
-                  <th>Product</th>
-                  <th>Specifications</th>
-                  <th>Quantity</th>
-                  <% if @quote.under_review? || @quote.approved? %>
-                    <th>Unit Price</th>
-                    <th>Total</th>
-                  <% end %>
-                </tr>
-              </thead>
-              <tbody>
-                <% @quote.quote_items.each do |item| %>
-                  <tr>
-                    <td><%= item.product.sku %></td>
-                    <td><%= item.product.specifications %></td>
-                    <td><%= item.quantity %></td>
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-10">
+        <div class="row">
+          <div class="col-md-8">
+            <div class="card mb-4">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">Quote Items</h4>
+                <span class="badge bg-<%= @quote.status_color %>"><%= @quote.status.titleize %></span>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>Product</th>
+                        <th>Specifications</th>
+                        <th>Quantity</th>
+                        <% if @quote.under_review? || @quote.approved? %>
+                          <th>Unit Price</th>
+                          <th>Total</th>
+                        <% end %>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <% @quote.quote_items.each do |item| %>
+                        <tr>
+                          <td><%= item.product.sku %></td>
+                          <td><%= item.product.specifications %></td>
+                          <td><%= item.quantity %></td>
+                          <% if @quote.under_review? || @quote.approved? %>
+                            <td><%= number_to_currency(item.price || 0) %></td>
+                            <td><%= number_to_currency((item.price || 0) * item.quantity) %></td>
+                          <% end %>
+                        </tr>
+                      <% end %>
+                    </tbody>
                     <% if @quote.under_review? || @quote.approved? %>
-                      <td><%= number_to_currency(item.price || 0) %></td>
-                      <td><%= number_to_currency((item.price || 0) * item.quantity) %></td>
+                      <tfoot>
+                        <tr>
+                          <td colspan="4" class="text-end"><strong>Total:</strong></td>
+                          <td><strong><%= number_to_currency(@quote.total) %></strong></td>
+                        </tr>
+                      </tfoot>
                     <% end %>
-                  </tr>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card mb-4">
+              <div class="card-header">
+                <h5 class="mb-0">Quote Details</h5>
+              </div>
+              <div class="card-body">
+                <dl class="row mb-0">
+                  <dt class="col-sm-4">Reference</dt>
+                  <dd class="col-sm-8"><%= @quote.reference_number %></dd>
+
+                  <dt class="col-sm-4">Created</dt>
+                  <dd class="col-sm-8"><%= @quote.created_at.strftime("%B %d, %Y") %></dd>
+
+                  <dt class="col-sm-4">Expires</dt>
+                  <dd class="col-sm-8"><%= @quote.expiration_date.strftime("%B %d, %Y") %></dd>
+                </dl>
+                
+                <% if @quote.under_review? %>
+                  <div class="mt-4">
+                    <%= button_to accept_quote_path(@quote), method: :post, class: "btn btn-success w-100 mb-2", data: { turbo_confirm: "Are you sure you want to accept this quote?" } do %>
+                      <i class="bi bi-check-lg"></i> Accept Quote
+                    <% end %>
+                    <%= button_to decline_quote_path(@quote), method: :post, class: "btn btn-danger w-100", data: { turbo_confirm: "Are you sure you want to decline this quote?" } do %>
+                      <i class="bi bi-x-lg"></i> Decline Quote
+                    <% end %>
+                  </div>
                 <% end %>
-              </tbody>
-              <% if @quote.under_review? || @quote.approved? %>
-                <tfoot>
-                  <tr>
-                    <td colspan="4" class="text-end"><strong>Total:</strong></td>
-                    <td><strong><%= number_to_currency(@quote.total) %></strong></td>
-                  </tr>
-                </tfoot>
-              <% end %>
-            </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h5 class="mb-0">Company Information</h5>
+              </div>
+              <div class="card-body">
+                <dl class="row mb-0">
+                  <dt class="col-sm-4">Company</dt>
+                  <dd class="col-sm-8"><%= @quote.company_profile.company_name %></dd>
+
+                  <dt class="col-sm-4">Contact</dt>
+                  <dd class="col-sm-8"><%= @quote.company_profile.contact_name %></dd>
+
+                  <dt class="col-sm-4">Email</dt>
+                  <dd class="col-sm-8"><%= @quote.company_profile.email %></dd>
+
+                  <dt class="col-sm-4">Phone</dt>
+                  <dd class="col-sm-8"><%= @quote.company_profile.phone %></dd>
+
+                  <dt class="col-sm-4">Address</dt>
+                  <dd class="col-sm-8">
+                    <%= @quote.company_profile.address %><br>
+                    <%= @quote.company_profile.city %>, <%= @quote.company_profile.state %> <%= @quote.company_profile.zip_code %><br>
+                    <%= @quote.company_profile.country %>
+                  </dd>
+                </dl>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-
-    <div class="col-md-4">
-      <div class="card mb-4">
-        <div class="card-header">
-          <h5 class="mb-0">Quote Details</h5>
-        </div>
-        <div class="card-body">
-          <p><strong>Status:</strong> <span class="badge bg-<%= @quote.status_color %>"><%= @quote.status.titleize %></span></p>
-          <p><strong>Created:</strong> <%= @quote.created_at.strftime("%B %d, %Y") %></p>
-          <p><strong>Expires:</strong> <%= @quote.expiration_date.strftime("%B %d, %Y") %></p>
-          
-          <% if @quote.under_review? %>
-            <div class="mt-3">
-              <%= button_to "Accept Quote", accept_quote_path(@quote), method: :post, class: "btn btn-success w-100 mb-2", data: { turbo_confirm: "Are you sure you want to accept this quote?" } %>
-              <%= button_to "Decline Quote", decline_quote_path(@quote), method: :post, class: "btn btn-danger w-100", data: { turbo_confirm: "Are you sure you want to decline this quote?" } %>
-            </div>
-          <% end %>
-        </div>
-      </div>
-
-      <div class="card mb-4">
-        <div class="card-header">
-          <h5 class="mb-0">Company Information</h5>
-        </div>
-        <div class="card-body">
-          <p><strong>Company:</strong> <%= @quote.company_profile.company_name %></p>
-          <p><strong>Contact:</strong> <%= @quote.company_profile.contact_name %></p>
-          <p><strong>Email:</strong> <%= @quote.company_profile.email %></p>
-          <p><strong>Phone:</strong> <%= @quote.company_profile.phone %></p>
-          <p><strong>Address:</strong> <%= @quote.company_profile.address %></p>
-          <p><%= @quote.company_profile.city %>, <%= @quote.company_profile.state %> <%= @quote.company_profile.zip_code %></p>
-          <p><%= @quote.company_profile.country %></p>
-        </div>
-      </div>
-    </div>
   </div>
-</div> 
+</section> 

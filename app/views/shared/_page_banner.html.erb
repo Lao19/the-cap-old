@@ -4,7 +4,6 @@
     <nav aria-label="breadcrumb">
       <ol class="breadcrumb">
         <li class="breadcrumb-item"><a href="<%= root_path %>" class="text-decoration-none">Home</a></li>
-        <li class="breadcrumb-item"><a href="<%= catalog_index_path %>" class="text-decoration-none">Catalog</a></li>
         
         <% if defined?(parents) && parents.is_a?(Array) && parents.any? %>
           <% parents.each do |parent| %>
@@ -16,6 +15,8 @@
           <li class="breadcrumb-item">
             <a href="<%= parent_path %>" class="text-decoration-none"><%= parent_title %></a>
           </li>
+        <% elsif !defined?(hide_catalog) %>
+          <li class="breadcrumb-item"><a href="<%= catalog_index_path %>" class="text-decoration-none">Catalog</a></li>
         <% end %>
         
         <li class="breadcrumb-item active" aria-current="page"><%= title %></li>
