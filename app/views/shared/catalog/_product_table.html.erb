@@ -16,7 +16,7 @@
           <% products.each do |product| %>
             <tr>
               <td>
-                <%= link_to product.sku, product_path(product), class: "text-decoration-none" %>
+                <%= link_to product.sku, product_path(product), class: "text-decoration-none", data: { turbo_frame: "_top" } %>
               </td>
               <td><%= product.description %></td>
               <td>
