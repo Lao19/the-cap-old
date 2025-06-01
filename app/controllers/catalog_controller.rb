@@ -102,6 +102,16 @@ class CatalogController < ApplicationController
     @categories = Category.visible
                          .where(parent_id: nil)
                          .order(display_order: :asc, name: :asc)
+
+    respond_to do |format|
+      format.html
+      format.turbo_stream do
+        render turbo_stream: [
+          turbo_stream.update("flash", partial: "shared/flash"),
+          turbo_stream.update("product_list", partial: "catalog/product_list")
+        ]
+      end
+    end
   end
   
   def show
@@ -125,6 +135,16 @@ class CatalogController < ApplicationController
                       .where(product_categories: { category_id: @category.id })
                       .order(:length)
     @products_by_length = @products.page(params[:page]).per(25)
+
+    respond_to do |format|
+      format.html
+      format.turbo_stream do
+        render turbo_stream: [
+          turbo_stream.update("flash", partial: "shared/flash"),
+          turbo_stream.update("product_table", partial: "shared/catalog/product_table", locals: { products: @products_by_length })
+        ]
+      end
+    end
   end
 
   def show_product

@@ -25,8 +25,11 @@
   <body>
     <%= render 'shared/header' %>
     
-      <%= render 'shared/flash_messages' if flash.any? %>
-      <%= yield %>
+    <%= turbo_frame_tag "flash" do %>
+      <%= render 'shared/flash' %>
+    <% end %>
+    
+    <%= yield %>
     
     <%= render 'shared/footer' %>
   </body>

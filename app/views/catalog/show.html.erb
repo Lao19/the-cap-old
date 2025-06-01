@@ -46,34 +46,7 @@
         <!-- Products Section -->
         <div>
           <h3 class="h4 mb-4">Products in this Category</h3>
-          <div class="table-responsive">
-            <table class="table table-striped">
-              <thead>
-                <tr>
-                  <th>SKU</th>
-                  <th>Description</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                <% @products_by_length.each do |product| %>
-                  <tr>
-                    <td><%= product.sku %></td>
-                    <td><%= product.description %></td>
-                    <td>
-                      <div class="btn-group btn-group-sm">
-                        <%= link_to "View Details", product_path(product), class: "btn btn-sm btn-primary" %>
-                      </div>
-                    </td>
-                  </tr>
-                <% end %>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="d-flex justify-content-center mt-4">
-            <%= paginate @products_by_length %>
-          </div>
+          <%= render 'shared/catalog/product_table', products: @products_by_length %>
         </div>
       <% elsif @subcategories.empty? %>
         <div class="alert alert-info">

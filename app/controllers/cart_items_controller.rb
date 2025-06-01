@@ -4,12 +4,31 @@ class CartItemsController < ApplicationController
   before_action :set_cart_item, only: [:update, :destroy]
 
   def create
-    @cart_item = @cart.cart_items.build(cart_item_params)
-    
-    if @cart_item.save
-      redirect_to cart_path, notice: 'Item was successfully added to cart.'
+    if params[:items].present?
+      # Handle bulk addition
+      @cart_items = []
+      params[:items].each do |item_params|
+        next if item_params[:quantity].blank? || item_params[:quantity].to_i <= 0
+        @cart_items << @cart.cart_items.build(
+          product_id: item_params[:product_id],
+          quantity: item_params[:quantity]
+        )
+      end
+
+      if @cart_items.any? && @cart_items.all?(&:save)
+        redirect_to(request.referer || catalog_index_path, notice: "Successfully added #{@cart_items.size} items to cart.")
+      else
+        redirect_to(request.referer || catalog_index_path, alert: 'No items were added to cart. Please enter quantities for the items you want to add.')
+      end
     else
-      redirect_to product_path(@cart_item.product), alert: 'Failed to add item to cart.'
+      # Handle single item addition
+      @cart_item = @cart.cart_items.build(cart_item_params)
+      
+      if @cart_item.save
+        redirect_to(request.referer || catalog_index_path, notice: "Item was successfully added to cart.")
+      else
+        redirect_to(request.referer || catalog_index_path, alert: 'Failed to add item to cart.')
+      end
     end
   end
 

@@ -1,0 +1,60 @@
+<%= turbo_frame_tag "product_table" do %>
+  <div class="table-responsive" data-controller="bulk-cart">
+    <%= form_with url: cart_items_path, method: :post, class: "d-inline", data: { 
+      turbo: true,
+      action: "submit->bulk-cart#handleSubmit turbo:submit-end->bulk-cart#handleSubmitEnd"
+    } do |f| %>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>SKU</th>
+            <th>Description</th>
+            <th>Quantity</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% products.each do |product| %>
+            <tr>
+              <td>
+                <%= link_to product.sku, product_path(product), class: "text-decoration-none" %>
+              </td>
+              <td><%= product.description %></td>
+              <td>
+                <div class="d-flex gap-2">
+                  <%= f.number_field "items[][quantity]", 
+                      class: "form-control form-control-sm", 
+                      style: "width: 80px;", 
+                      min: 1, 
+                      value: nil,
+                      placeholder: "pieces",
+                      data: { 
+                        bulk_cart_target: "quantity",
+                        action: "change->bulk-cart#quantityChanged input->bulk-cart#quantityChanged"
+                      } %>
+                  <%= f.hidden_field "items[][product_id]", value: product.id %>
+                  <%= button_tag type: 'submit', 
+                      class: "btn btn-sm btn-outline-secondary",
+                      data: { 
+                        action: "click->bulk-cart#addSingleItem",
+                        product_id: product.id
+                      } do %>
+                    Add
+                  <% end %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+
+      <div class="d-flex justify-content-between align-items-center mt-4">
+        <div>
+          <%= paginate products %>
+        </div>
+        <div>
+          <%= f.submit "Add All to Cart", class: "btn btn-outline-primary" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %> 
