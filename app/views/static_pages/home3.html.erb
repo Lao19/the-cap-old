@@ -1,0 +1,116 @@
+<!-- Main Content -->
+<div class="min-vh-100 d-flex flex-column">
+    <!-- Hero Section -->
+    <div class="hero-section flex-grow-1 d-flex align-items-center position-relative">
+        <div class="container py-5 position-relative z-2">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center text-white">
+                    <h1 class="display-3 fw-bold mb-4">Industrial Fasteners</h1>
+                    <p class="lead mb-5">Trusted by professionals since 1985</p>
+                    
+                    <!-- Main Actions -->
+                    <div class="d-grid gap-3 d-sm-flex justify-content-sm-center mb-5">
+                        <%= link_to catalog_index_path, class: "btn btn-light btn-lg px-4 gap-3" do %>
+                            <i class="bi bi-grid-3x3-gap me-2"></i>View Catalog
+                        <% end %>
+                        <%= link_to new_quote_path, class: "btn btn-outline-light btn-lg px-4" do %>
+                            <i class="bi bi-file-earmark-text me-2"></i>Get Quote
+                        <% end %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trust Indicators -->
+    <div class="bg-light py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <div class="h1 mb-3">38+</div>
+                        <p class="text-muted mb-0">Years of Experience</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <div class="h1 mb-3">10k+</div>
+                        <p class="text-muted mb-0">Products Available</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <div class="h1 mb-3">24/7</div>
+                        <p class="text-muted mb-0">Customer Support</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <%= link_to catalog_index_path, class: "text-decoration-none text-dark" do %>
+                        <div class="p-4 border rounded-3 hover-shadow">
+                            <h3 class="h5 mb-2">Browse Products</h3>
+                            <p class="text-muted mb-0">Explore our extensive catalog of industrial fasteners</p>
+                        </div>
+                    <% end %>
+                </div>
+                <div class="col-md-6">
+                    <%= link_to new_quote_path, class: "text-decoration-none text-dark" do %>
+                        <div class="p-4 border rounded-3 hover-shadow">
+                            <h3 class="h5 mb-2">Request Quote</h3>
+                            <p class="text-muted mb-0">Get competitive pricing for your project</p>
+                        </div>
+                    <% end %>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="h4 mb-4">Need Help?</h2>
+                    <p class="mb-4">Our team of experts is ready to assist you</p>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="tel:+1234567890" class="btn btn-outline-light">
+                            <i class="bi bi-telephone me-2"></i>Call Us
+                        </a>
+                        <a href="mailto:support@example.com" class="btn btn-outline-light">
+                            <i class="bi bi-envelope me-2"></i>Email Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<% content_for :styles do %>
+<style>
+    .hero-section {
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1581092921461-39b9d08a9b21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        min-height: 80vh;
+    }
+    .z-2 {
+        z-index: 2;
+    }
+    .hover-shadow {
+        transition: all 0.3s ease;
+    }
+    .hover-shadow:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 .5rem 1rem rgba(0,0,0,.15);
+    }
+</style>
+<% end %> 

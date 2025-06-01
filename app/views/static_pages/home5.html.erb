@@ -1,0 +1,388 @@
+<!-- Main Content -->
+<div class="industrial-design">
+    <!-- Hero Section -->
+    <section class="hero-section bg-light py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-5 fw-bold mb-4">Your Trusted Partner in Industrial Fasteners</h1>
+                    <p class="lead mb-4">With over 35 years of experience, we provide high-quality fasteners and exceptional service to industries worldwide.</p>
+                    <div class="d-flex gap-3">
+                        <%= link_to catalog_index_path, class: "btn btn-primary btn-lg" do %>
+                            <i class="bi bi-grid-3x3-gap me-2"></i>Browse Products
+                        <% end %>
+                        <%= link_to new_quote_path, class: "btn btn-outline-primary btn-lg" do %>
+                            <i class="bi bi-file-earmark-text me-2"></i>Request Quote
+                        <% end %>
+                    </div>
+                </div>
+                <div class="col-lg-6 d-none d-lg-block">
+                    <div class="hero-image-container">
+                        <img src="https://images.unsplash.com/photo-1581092921461-39b9d08a9b21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Industrial Fasteners" class="img-fluid rounded shadow">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <!-- Product Categories -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="h4 mb-4 border-bottom pb-2">Product Categories</h2>
+            </div>
+            <div class="col-md-3">
+                <div class="category-card">
+                    <h3 class="h6 mb-3">Nuts & Bolts</h3>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Hex Nuts</a></li>
+                        <li><a href="#">Carriage Bolts</a></li>
+                        <li><a href="#">Machine Screws</a></li>
+                        <li><a href="#">View All →</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="category-card">
+                    <h3 class="h6 mb-3">Washers & Spacers</h3>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Flat Washers</a></li>
+                        <li><a href="#">Lock Washers</a></li>
+                        <li><a href="#">Spacers</a></li>
+                        <li><a href="#">View All →</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="category-card">
+                    <h3 class="h6 mb-3">Anchors & Fasteners</h3>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Concrete Anchors</a></li>
+                        <li><a href="#">Toggle Bolts</a></li>
+                        <li><a href="#">Molly Bolts</a></li>
+                        <li><a href="#">View All →</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="category-card">
+                    <h3 class="h6 mb-3">Specialty Fasteners</h3>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Security Fasteners</a></li>
+                        <li><a href="#">Threaded Rods</a></li>
+                        <li><a href="#">Custom Orders</a></li>
+                        <li><a href="#">View All →</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quality Assurance -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="quality-banner p-4 bg-light">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h3 class="h5 mb-2">Quality Assured</h3>
+                            <p class="mb-0">All our products meet or exceed industry standards. ISO 9001:2015 certified.</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <%= link_to catalog_index_path, class: "btn btn-primary" do %>
+                                <i class="bi bi-grid-3x3-gap me-2"></i>Browse Catalog
+                            <% end %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="row">
+            <div class="col-md-4">
+                <div class="quick-link-card">
+                    <h3 class="h6 mb-3">Technical Support</h3>
+                    <p class="small text-muted">Need help selecting the right fastener? Our technical team is here to assist.</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm">Contact Support</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="quick-link-card">
+                    <h3 class="h6 mb-3">Bulk Orders</h3>
+                    <p class="small text-muted">Special pricing available for large orders. Request a quote today.</p>
+                    <%= link_to new_quote_path, class: "btn btn-outline-primary btn-sm" do %>
+                        Request Quote
+                    <% end %>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="quick-link-card">
+                    <h3 class="h6 mb-3">Shipping Information</h3>
+                    <p class="small text-muted">Fast shipping options available. Most orders ship same day.</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm">View Details</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials-section py-5">
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h2 class="h4 mb-4 border-bottom pb-2">What Our Customers Say</h2>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <i class="bi bi-quote fs-1 text-primary opacity-25"></i>
+                            <p class="mb-3">"Their technical support team helped us find the perfect fasteners for our specialized equipment. The quality is outstanding."</p>
+                            <div class="testimonial-author">
+                                <strong>John Smith</strong>
+                                <small class="d-block text-muted">Engineering Manager, Manufacturing Co.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <i class="bi bi-quote fs-1 text-primary opacity-25"></i>
+                            <p class="mb-3">"We've been sourcing our fasteners from them for over 10 years. Their reliability and quality control are unmatched."</p>
+                            <div class="testimonial-author">
+                                <strong>Sarah Johnson</strong>
+                                <small class="d-block text-muted">Procurement Director, Industrial Solutions</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <i class="bi bi-quote fs-1 text-primary opacity-25"></i>
+                            <p class="mb-3">"Their bulk ordering system and competitive pricing have helped us streamline our supply chain significantly."</p>
+                            <div class="testimonial-author">
+                                <strong>Michael Brown</strong>
+                                <small class="d-block text-muted">Operations Manager, Construction Corp</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Industry Certifications -->
+        <section class="certifications-section py-5">
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h2 class="h4 mb-4 border-bottom pb-2">Industry Certifications</h2>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-3 col-6">
+                    <div class="certification-card text-center">
+                        <i class="bi bi-award fs-1 text-primary mb-3"></i>
+                        <h5 class="h6">ISO 9001:2015</h5>
+                        <p class="small text-muted mb-0">Quality Management</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="certification-card text-center">
+                        <i class="bi bi-shield-check fs-1 text-primary mb-3"></i>
+                        <h5 class="h6">AS9120B</h5>
+                        <p class="small text-muted mb-0">Aerospace Quality</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="certification-card text-center">
+                        <i class="bi bi-building fs-1 text-primary mb-3"></i>
+                        <h5 class="h6">ITAR Registered</h5>
+                        <p class="small text-muted mb-0">Defense Industry</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="certification-card text-center">
+                        <i class="bi bi-globe fs-1 text-primary mb-3"></i>
+                        <h5 class="h6">RoHS Compliant</h5>
+                        <p class="small text-muted mb-0">Environmental Standards</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h4 class="h6 mb-3">Contact Us</h4>
+                    <p class="small mb-0">
+                        123 Industrial Way<br>
+                        Manufacturing City, ST 12345<br>
+                        Phone: 1-800-FASTENERS<br>
+                        Email: sales@fasteners.com
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <h4 class="h6 mb-3">Quick Links</h4>
+                    <ul class="list-unstyled small">
+                        <li><a href="#" class="text-white-50">About Us</a></li>
+                        <li><a href="#" class="text-white-50">Shipping Policy</a></li>
+                        <li><a href="#" class="text-white-50">Terms & Conditions</a></li>
+                        <li><a href="#" class="text-white-50">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h4 class="h6 mb-3">Certifications</h4>
+                    <p class="small text-white-50 mb-0">
+                        ISO 9001:2015 Certified<br>
+                        AS9120B Certified<br>
+                        ITAR Registered
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<% content_for :styles do %>
+<style>
+    .industrial-design {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .hero-section {
+        background: linear-gradient(to right, #f8f9fa 0%, #ffffff 100%);
+    }
+
+    .hero-image-container {
+        position: relative;
+        padding: 1rem;
+    }
+
+    .hero-image-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border: 2px solid var(--bs-primary);
+        border-radius: 0.5rem;
+        transform: translate(1rem, 1rem);
+        z-index: 0;
+    }
+
+    .hero-image-container img {
+        position: relative;
+        z-index: 1;
+    }
+
+    .category-card {
+        background: #f8f9fa;
+        padding: 1.5rem;
+        border: 1px solid #dee2e6;
+        height: 100%;
+        transition: transform 0.2s ease-in-out;
+    }
+
+    .category-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .category-card h3 {
+        color: #495057;
+        border-bottom: 2px solid #dee2e6;
+        padding-bottom: 0.5rem;
+    }
+
+    .category-card ul li {
+        margin-bottom: 0.5rem;
+    }
+
+    .category-card ul li a {
+        color: #6c757d;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: color 0.2s ease-in-out;
+    }
+
+    .category-card ul li a:hover {
+        color: var(--bs-primary);
+    }
+
+    .quality-banner {
+        border: 1px solid #dee2e6;
+        transition: transform 0.2s ease-in-out;
+    }
+
+    .quality-banner:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .quick-link-card {
+        background: #f8f9fa;
+        padding: 1.5rem;
+        border: 1px solid #dee2e6;
+        height: 100%;
+        transition: transform 0.2s ease-in-out;
+    }
+
+    .quick-link-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .footer {
+        border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer a {
+        text-decoration: none;
+        transition: color 0.2s ease-in-out;
+    }
+
+    .footer a:hover {
+        color: white !important;
+    }
+
+    .testimonial-card {
+        background: #f8f9fa;
+        padding: 2rem;
+        border: 1px solid #dee2e6;
+        height: 100%;
+        transition: transform 0.2s ease-in-out;
+    }
+
+    .testimonial-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .testimonial-content {
+        position: relative;
+    }
+
+    .testimonial-content i {
+        position: absolute;
+        top: -1rem;
+        left: -1rem;
+    }
+
+    .certification-card {
+        background: #f8f9fa;
+        padding: 1.5rem;
+        border: 1px solid #dee2e6;
+        height: 100%;
+        transition: transform 0.2s ease-in-out;
+    }
+
+    .certification-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+</style>
+<% end %> 

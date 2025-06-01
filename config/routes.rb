@@ -1,6 +1,11 @@
 Rails.application.routes.draw do
   devise_for :users
-  root "static_pages#home"
+  get 'home5', to: 'static_pages#home5'
+  get 'home4', to: 'static_pages#home4'
+  get 'home3', to: 'static_pages#home3'
+  get 'home2', to: 'static_pages#home2'
+  get 'home', to: 'static_pages#home'
+  root "static_pages#home6"
 
   # Catalog routes
   resources :catalog, only: [:index, :show] do

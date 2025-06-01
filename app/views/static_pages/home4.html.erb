@@ -1,0 +1,238 @@
+<!-- Main Content -->
+<div class="modern-design">
+    <!-- Hero Section -->
+    <section class="hero-section position-relative overflow-hidden">
+        <div class="hero-content">
+            <div class="container">
+                <div class="row min-vh-100 align-items-center">
+                    <div class="col-lg-6">
+                        <h1 class="display-1 fw-bold text-gradient mb-4">
+                            Industrial<br>
+                            <span class="text-primary">Excellence</span>
+                        </h1>
+                        <p class="lead mb-5 text-white-50">Premium fasteners for demanding applications. Trusted by industry leaders since 1985.</p>
+                        <div class="d-flex gap-4">
+                            <%= link_to catalog_index_path, class: "btn btn-primary btn-lg px-5 py-3 rounded-pill" do %>
+                                <i class="bi bi-grid-3x3-gap me-2"></i>Explore Catalog
+                            <% end %>
+                            <%= link_to new_quote_path, class: "btn btn-outline-light btn-lg px-5 py-3 rounded-pill" do %>
+                                <i class="bi bi-file-earmark-text me-2"></i>Get Quote
+                            <% end %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h3 class="h2 mb-3">Quality<br>Assured</h3>
+                        <p class="text-muted">Every fastener meets or exceeds industry standards with rigorous quality control.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-truck"></i>
+                        </div>
+                        <h3 class="h2 mb-3">Fast<br>Delivery</h3>
+                        <p class="text-muted">Same-day shipping on most orders with real-time tracking.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-headset"></i>
+                        </div>
+                        <h3 class="h2 mb-3">Expert<br>Support</h3>
+                        <p class="text-muted">Technical expertise and personalized service for your needs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">38+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">10k+</div>
+                        <div class="stat-label">Products</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Support</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section py-5">
+        <div class="container">
+            <div class="cta-card">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <h2 class="display-4 fw-bold mb-3">Ready to Get Started?</h2>
+                        <p class="lead mb-0">Our team is here to help you find the perfect fasteners for your project.</p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end">
+                        <%= link_to new_quote_path, class: "btn btn-primary btn-lg px-5 py-3 rounded-pill" do %>
+                            <i class="bi bi-file-earmark-text me-2"></i>Request Quote
+                        <% end %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<% content_for :styles do %>
+<style>
+    .modern-design {
+        background-color: #f8f9fa;
+    }
+
+    .hero-section {
+        background: linear-gradient(45deg, #1a1a1a, #2d2d2d);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-shapes .shape {
+        position: absolute;
+        background: linear-gradient(45deg, var(--bs-primary), #2d2d2d);
+        border-radius: 50%;
+        opacity: 0.1;
+    }
+
+    .shape-1 {
+        width: 300px;
+        height: 300px;
+        top: -150px;
+        right: -150px;
+    }
+
+    .shape-2 {
+        width: 200px;
+        height: 200px;
+        bottom: -100px;
+        left: -100px;
+    }
+
+    .shape-3 {
+        width: 150px;
+        height: 150px;
+        top: 50%;
+        right: 10%;
+    }
+
+    .text-gradient {
+        background: linear-gradient(45deg, #ffffff, #e0e0e0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .feature-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 1rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+    }
+
+    .feature-icon {
+        font-size: 2.5rem;
+        color: var(--bs-primary);
+        margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 1rem;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .stat-number {
+        font-size: 3rem;
+        font-weight: bold;
+        color: var(--bs-primary);
+        line-height: 1;
+    }
+
+    .stat-label {
+        color: #6c757d;
+        font-size: 1.1rem;
+        margin-top: 0.5rem;
+    }
+
+    .cta-card {
+        background: linear-gradient(45deg, var(--bs-primary), #2d2d2d);
+        color: white;
+        padding: 3rem;
+        border-radius: 1rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .btn-primary {
+        background: linear-gradient(45deg, var(--bs-primary), #2d2d2d);
+        border: none;
+        transition: transform 0.3s ease;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .btn-outline-light {
+        transition: transform 0.3s ease;
+    }
+
+    .btn-outline-light:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+</style>
+<% end %> 

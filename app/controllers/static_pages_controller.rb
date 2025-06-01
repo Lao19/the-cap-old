@@ -10,4 +10,19 @@ class StaticPagesController < ApplicationController
                                .order(created_at: :desc)
                                .limit(4)
   end
+
+  def home2
+  end
+
+  def home3
+  end
+
+  def home4
+  end
+
+  def home5
+  end
+
+  def home6
+  end
 end
