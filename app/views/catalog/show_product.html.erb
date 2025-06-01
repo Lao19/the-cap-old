@@ -22,13 +22,13 @@
       <div class="card border-0 shadow-sm mb-4">
         <div class="card-body p-4">
           <div class="row">
-            <div class="col-md-5 mb-4 mb-md-0">
+            <div class="col-md-4 mb-4 mb-md-0">
               <% if @product.images.attached? %>
                 <div id="productCarousel" class="carousel slide" data-bs-ride="carousel">
                   <div class="carousel-inner">
                     <% @product.images.each_with_index do |image, index| %>
                       <div class="carousel-item <%= 'active' if index == 0 %>">
-                        <%= image_tag image.variant(:large), class: "d-block w-100 product-image" %>
+                        <%= image_tag image.variant(:large), class: "d-block w-100 product-image", style: "max-height: 300px; object-fit: contain;" %>
                       </div>
                     <% end %>
                   </div>
@@ -45,23 +45,12 @@
                 </div>
               <% else %>
                 <div class="text-center">
-                  <%= image_tag "500.png", alt: generate_product_title(@product), class: "img-fluid product-image" %>
+                  <%= image_tag "500.png", alt: generate_product_title(@product), class: "img-fluid product-image", style: "max-height: 300px; object-fit: contain;" %>
                 </div>
               <% end %>
-              <div class="d-flex justify-content-center mt-3 gap-2">
-                <button class="btn btn-sm btn-outline-secondary">
-                  <i class="bi bi-zoom-in"></i>
-                </button>
-                <button class="btn btn-sm btn-outline-secondary">
-                  <i class="bi bi-arrows-fullscreen"></i>
-                </button>
-                <button class="btn btn-sm btn-outline-secondary">
-                  <i class="bi bi-download"></i>
-                </button>
-              </div>
             </div>
             
-            <div class="col-md-7">
+            <div class="col-md-8">
               <div class="d-flex align-items-center mb-2">
                 <span class="badge bg-<%= @product.active? ? 'success' : 'danger' %> me-2">
                   <%= @product.active? ? 'In Stock' : 'Out of Stock' %>
@@ -72,113 +61,94 @@
               </div>
               
               <h1 class="h3 fw-bold mb-2"><%= @product.description %></h1>
-              <p class="small text-muted mb-1">SKU: <%= @product.sku %></p>
+              <p class="small text-muted mb-4">SKU: <%= @product.sku %></p>
               
               <div class="mb-4">
-                <h5 class="mb-3">Key Specifications</h5>
-                <div class="row g-2">
-                  <% if @product.material %>
-                    <div class="col-6">
-                      <div class="d-flex align-items-center">
-                        <i class="bi bi-gear-fill text-secondary me-2"></i>
-                        <div>
-                          <small class="text-muted d-block">Material</small>
-                          <span><%= @product.material.name %></span>
-                        </div>
-                      </div>
-                    </div>
-                  <% end %>
-                  
-                  <% if @product.thread_type %>
-                    <div class="col-6">
-                      <div class="d-flex align-items-center">
-                        <i class="bi bi-nut-fill text-secondary me-2"></i>
-                        <div>
-                          <small class="text-muted d-block">Thread</small>
-                          <span><%= @product.thread_type.name %></span>
-                        </div>
-                      </div>
-                    </div>
-                  <% end %>
-                  
-                  <div class="col-6">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-rulers text-secondary me-2"></i>
-                      <div>
-                        <small class="text-muted d-block">Length</small>
-                        <span><%= @product.length_str.presence || '-' %></span>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <% if @product.finish %>
-                    <div class="col-6">
-                      <div class="d-flex align-items-center">
-                        <i class="bi bi-brush text-secondary me-2"></i>
-                        <div>
-                          <small class="text-muted d-block">Finish</small>
-                          <span><%= @product.finish.name %></span>
-                        </div>
-                      </div>
-                    </div>
-                  <% end %>
-                </div>
-              </div>
-              
-              <div class="mb-4">
-                <div class="row g-3">
-                  <!-- Quantity field - full width on small screens, partial width on larger screens -->
-                  <div class="col-12 col-md-4 col-lg-5">
-                    <label for="quantity" class="form-label fw-medium">Quantity</label>
-                    <%= form_with model: CartItem.new, url: cart_items_path, class: "d-flex flex-column" do |f| %>
-                      <div class="input-group input-group-lg">
-                        <%= f.number_field :quantity, class: "form-control", value: 1, min: 1, placeholder: "Enter quantity" %>
-                        <span class="input-group-text">units</span>
-                      </div>
-                      <%= f.hidden_field :product_id, value: @product.id %>
-                      <small class="text-muted">Bulk quantities available</small>
-                      
-                      <!-- Buttons - full width on small screens, partial width on larger screens -->
-                      <div class="col-12 col-md-8 col-lg-7 mt-3">
-                        <div class="d-grid gap-2">
-                          <%= f.submit "Add to Cart", class: "btn btn-primary btn-lg" do %>
-                            <i class="bi bi-cart-plus me-2"></i> Add to Cart
-                          <% end %>
-                          <button class="btn btn-lg text-white custom-orange-btn">
-                            <i class="bi bi-chat-quote me-2"></i> Request Quote
-                          </button>
-                        </div>
-                      </div>
+                <%= form_with model: CartItem.new, url: cart_items_path, class: "d-flex flex-column" do |f| %>
+                  <div class="input-group input-group-lg">
+                    <%= f.number_field :quantity, class: "form-control", value: 1, min: 1, placeholder: "Enter quantity" %>
+                    <span class="input-group-text">units</span>
+                    <%= f.hidden_field :product_id, value: @product.id %>
+                    <%= f.submit "Add to Cart", class: "btn btn-primary" do %>
+                      <i class="bi bi-cart-plus me-2"></i> Add to Cart
                     <% end %>
                   </div>
-                </div>
+                <% end %>
               </div>
-              
-              <div class="d-flex flex-wrap gap-2">
-                <button class="btn btn-sm btn-outline-secondary">
-                  <i class="bi bi-heart me-1"></i> Save
-                </button>
-                <button class="btn btn-sm btn-outline-secondary">
-                  <i class="bi bi-share me-1"></i> Share
-                </button>
-                <button class="btn btn-sm btn-outline-secondary">
-                  <i class="bi bi-file-earmark-pdf me-1"></i> Spec Sheet
-                </button>
+
+              <!-- Technical Specifications -->
+              <div class="card border-0 bg-light mb-4">
+                <div class="card-body p-4">
+                  <h5 class="border-bottom pb-2 mb-3">Technical Specifications</h5>
+                  <div class="row">
+                    <div class="col-md-6">
+                      <table class="table table-sm mb-0 bg-transparent">
+                        <tbody>
+                          <tr class="bg-transparent">
+                            <th class="ps-0 border-0 bg-transparent">SKU</th>
+                            <td class="border-0 bg-transparent"><%= @product.sku %></td>
+                          </tr>
+                          <tr class="bg-transparent">
+                            <th class="ps-0 bg-transparent">Material</th>
+                            <td class="bg-transparent"><%= @product.material&.name || '-' %></td>
+                          </tr>
+                          <tr class="bg-transparent">
+                            <th class="ps-0 bg-transparent">Material Grade</th>
+                            <td class="bg-transparent"><%= @product.material_grade&.name || '-' %></td>
+                          </tr>
+                          <tr class="bg-transparent">
+                            <th class="ps-0 bg-transparent">Thread Type</th>
+                            <td class="bg-transparent"><%= @product.thread_type&.name || '-' %></td>
+                          </tr>
+                          <tr class="bg-transparent">
+                            <th class="ps-0 bg-transparent">Head Type</th>
+                            <td class="bg-transparent"><%= @product.head_type&.name || '-' %></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="col-md-6">
+                      <table class="table table-sm mb-0 bg-transparent">
+                        <tbody>
+                          <tr class="bg-transparent">
+                            <th class="ps-0 border-0 bg-transparent">Point Type</th>
+                            <td class="border-0 bg-transparent"><%= @product.point_type&.name || '-' %></td>
+                          </tr>
+                          <tr class="bg-transparent">
+                            <th class="ps-0 bg-transparent">Finish</th>
+                            <td class="bg-transparent"><%= @product.finish&.name || '-' %></td>
+                          </tr>
+                          <tr class="bg-transparent">
+                            <th class="ps-0 bg-transparent">Drive Type</th>
+                            <td class="bg-transparent"><%= @product.drive_type&.name || '-' %></td>
+                          </tr>
+                          <tr class="bg-transparent">
+                            <th class="ps-0 bg-transparent">Length</th>
+                            <td class="bg-transparent"><%= @product.length_str.presence || '-' %></td>
+                          </tr>
+                          <tr class="bg-transparent">
+                            <th class="ps-0 bg-transparent">Thread Length</th>
+                            <td class="bg-transparent"><%= @product.thread_length_str.presence || '-' %></td>
+                          </tr>
+                          <tr class="bg-transparent">
+                            <th class="ps-0 bg-transparent">Diameter</th>
+                            <td class="bg-transparent"><%= @product.diameter_str.presence || '-' %></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
       
-      <!-- Tabs for Product Information -->
+      <!-- Tabs for Additional Information -->
       <ul class="nav nav-tabs mb-4" id="productTabs" role="tablist">
         <li class="nav-item" role="presentation">
-          <button class="nav-link active" id="specs-tab" data-bs-toggle="tab" data-bs-target="#specs" type="button" role="tab" aria-controls="specs" aria-selected="true">
-            Specifications
-          </button>
-        </li>
-        <li class="nav-item" role="presentation">
-          <button class="nav-link" id="applications-tab" data-bs-toggle="tab" data-bs-target="#applications" type="button" role="tab" aria-controls="applications" aria-selected="false">
+          <button class="nav-link active" id="applications-tab" data-bs-toggle="tab" data-bs-target="#applications" type="button" role="tab" aria-controls="applications" aria-selected="true">
             Applications
           </button>
         </li>
@@ -190,75 +160,8 @@
       </ul>
       
       <div class="tab-content" id="productTabsContent">
-        <!-- Specifications Tab -->
-        <div class="tab-pane fade show active" id="specs" role="tabpanel" aria-labelledby="specs-tab">
-          <div class="card border-0 shadow-sm mb-4">
-            <div class="card-body p-4">
-              <h5 class="border-bottom pb-2 mb-3">Technical Specifications</h5>
-              <div class="row">
-                <div class="col-md-6">
-                  <table class="table">
-                    <tbody>
-                      <tr>
-                        <th class="ps-0 border-0">SKU</th>
-                        <td class="border-0"><%= @product.sku %></td>
-                      </tr>
-                      <tr>
-                        <th class="ps-0">Material</th>
-                        <td><%= @product.material&.name || '-' %></td>
-                      </tr>
-                      <tr>
-                        <th class="ps-0">Material Grade</th>
-                        <td><%= @product.material_grade&.name || '-' %></td>
-                      </tr>
-                      <tr>
-                        <th class="ps-0">Thread Type</th>
-                        <td><%= @product.thread_type&.name || '-' %></td>
-                      </tr>
-                      <tr>
-                        <th class="ps-0">Head Type</th>
-                        <td><%= @product.head_type&.name || '-' %></td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-                <div class="col-md-6">
-                  <table class="table">
-                    <tbody>
-                      <tr>
-                        <th class="ps-0 border-0">Point Type</th>
-                        <td class="border-0"><%= @product.point_type&.name || '-' %></td>
-                      </tr>
-                      <tr>
-                        <th class="ps-0">Finish</th>
-                        <td><%= @product.finish&.name || '-' %></td>
-                      </tr>
-                      <tr>
-                        <th class="ps-0">Drive Type</th>
-                        <td><%= @product.drive_type&.name || '-' %></td>
-                      </tr>
-                      <tr>
-                        <th class="ps-0">Length</th>
-                        <td><%= @product.length_str.presence || '-' %></td>
-                      </tr>
-                      <tr>
-                        <th class="ps-0">Thread Length</th>
-                        <td><%= @product.thread_length_str.presence || '-' %></td>
-                      </tr>
-                      <tr>
-                        <th class="ps-0">Diameter</th>
-                        <td><%= @product.diameter_str.presence || '-' %></td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        
         <!-- Applications Tab -->
-        <div class="tab-pane fade" id="applications" role="tabpanel" aria-labelledby="applications-tab">
+        <div class="tab-pane fade show active" id="applications" role="tabpanel" aria-labelledby="applications-tab">
           <div class="card border-0 shadow-sm mb-4">
             <div class="card-body p-4">
               <h5 class="border-bottom pb-2 mb-3">Common Applications</h5>
@@ -353,11 +256,8 @@
                           </div>
                           <h6 class="mb-1"><%= generate_product_title(product) %></h6>
                           <p class="small text-muted mb-3">SKU: <%= product.sku %></p>
-                          <div class="d-grid gap-2">
+                          <div class="d-grid">
                             <%= link_to "View Details", product_path(product), class: "btn btn-sm btn-outline-primary" %>
-                            <button class="btn btn-sm btn-outline-secondary">
-                              <i class="bi bi-cart-plus"></i> Add to Cart
-                            </button>
                           </div>
                         </div>
                       </div>
