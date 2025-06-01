@@ -1,12 +1,12 @@
-<div class="container py-3">
+<div class="container py-1">
   <!-- Breadcrumb -->
   <nav aria-label="breadcrumb">
-    <ol class="breadcrumb">
-      <li class="breadcrumb-item"><%= link_to "Home", root_path %></li>
-      <li class="breadcrumb-item"><%= link_to "Catalog", catalog_index_path %></li>
+    <ol class="breadcrumb small mb-0 py-1" style="font-size: 0.90rem;">
+      <li class="breadcrumb-item"><%= link_to "Home", root_path, class: "text-decoration-none" %></li>
+      <li class="breadcrumb-item"><%= link_to "Catalog", catalog_index_path, class: "text-decoration-none" %></li>
       <% if @breadcrumb_parents.present? %>
         <% @breadcrumb_parents.each do |parent| %>
-          <li class="breadcrumb-item"><%= link_to parent[:title], parent[:path] %></li>
+          <li class="breadcrumb-item"><%= link_to parent[:title], parent[:path], class: "text-decoration-none" %></li>
         <% end %>
       <% end %>
       <li class="breadcrumb-item active" aria-current="page"><%= @product.sku %></li>
