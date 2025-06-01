@@ -4,12 +4,12 @@
         <h1 class="display-4 fw-bold mb-3">Your Trusted Source for Quality Fasteners</h1>
         <p class="lead mb-4">Supplying premium industrial fasteners to professionals and businesses since 1985.</p>
         <div class="d-flex justify-content-center gap-3 flex-wrap">
-            <a href="#" class="btn btn-primary btn-lg catalog-btn">
+            <%= link_to catalog_index_path, class: "btn btn-primary btn-lg catalog-btn" do %>
                 <i class="bi bi-grid-3x3-gap me-2"></i>Browse Catalog
-            </a>
-            <a href="#" class="btn request-quote-btn btn-lg text-white catalog-btn">
+            <% end %>
+            <%= link_to new_quote_path, class: "btn request-quote-btn btn-lg text-white catalog-btn" do %>
                 <i class="bi bi-file-earmark-text me-2"></i>Request Quote
-            </a>
+            <% end %>
         </div>
     </div>
 </section>
@@ -22,58 +22,23 @@
             <p class="text-muted">Browse our extensive selection of quality fasteners</p>
         </div>
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
-            <!-- Category 1 - Bolts -->
-            <div class="col">
-                <div class="card product-category-card border-0 shadow-sm h-100">
-                    <img src="https://via.placeholder.com/300" class="product-category-img" alt="Bolts">
-                    <div class="card-body">
-                        <h5 class="card-title">Bolts</h5>
-                        <p class="card-text text-muted small">Hex, carriage, flange, eye, U-bolts and more in various materials and finishes.</p>
-                        <a href="#" class="btn btn-outline-primary btn-sm mt-2">View Products</a>
+            <% @categories.each do |category| %>
+                <div class="col">
+                    <div class="card product-category-card border-0 shadow-sm h-100">
+                        <%= image_tag "https://via.placeholder.com/300", class: "product-category-img", alt: category.name %>
+                        <div class="card-body">
+                            <h5 class="card-title"><%= category.name %></h5>
+                            <p class="card-text text-muted small"><%= category.meta_description %></p>
+                            <%= link_to "View Products", catalog_index_path(category: category.id), class: "btn btn-outline-primary btn-sm mt-2" %>
+                        </div>
                     </div>
                 </div>
-            </div>
-            
-            <!-- Category 2 - Nuts -->
-            <div class="col">
-                <div class="card product-category-card border-0 shadow-sm h-100">
-                    <img src="https://via.placeholder.com/300" class="product-category-img" alt="Nuts">
-                    <div class="card-body">
-                        <h5 class="card-title">Nuts</h5>
-                        <p class="card-text text-muted small">Hex, lock, flange, wing, and coupling nuts for all industrial applications.</p>
-                        <a href="#" class="btn btn-outline-primary btn-sm mt-2">View Products</a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Category 3 - Screws -->
-            <div class="col">
-                <div class="card product-category-card border-0 shadow-sm h-100">
-                    <img src="https://via.placeholder.com/300" class="product-category-img" alt="Screws">
-                    <div class="card-body">
-                        <h5 class="card-title">Screws</h5>
-                        <p class="card-text text-muted small">Machine, sheet metal, self-tapping, and wood screws in various head styles.</p>
-                        <a href="#" class="btn btn-outline-primary btn-sm mt-2">View Products</a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Category 4 - Washers -->
-            <div class="col">
-                <div class="card product-category-card border-0 shadow-sm h-100">
-                    <img src="https://via.placeholder.com/300" class="product-category-img" alt="Washers">
-                    <div class="card-body">
-                        <h5 class="card-title">Washers</h5>
-                        <p class="card-text text-muted small">Flat, lock, fender, finishing, and specialty washers for load distribution.</p>
-                        <a href="#" class="btn btn-outline-primary btn-sm mt-2">View Products</a>
-                    </div>
-                </div>
-            </div>
+            <% end %>
         </div>
         <div class="text-center mt-4">
-            <a href="#" class="btn btn-outline-primary">
+            <%= link_to catalog_index_path, class: "btn btn-outline-primary" do %>
                 <i class="bi bi-grid-3x3-gap-fill me-2"></i>View All Categories
-            </a>
+            <% end %>
         </div>
     </div>
 </section>
@@ -133,18 +98,54 @@
     </div>
 </section>
 
+<!-- Featured Products -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Featured Products</h2>
+            <p class="text-muted">Check out our latest additions</p>
+        </div>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+            <% @featured_products.each do |product| %>
+                <div class="col">
+                    <div class="card product-card border-0 shadow-sm h-100">
+                        <% if product.images.attached? %>
+                            <%= image_tag product.images.first.variant(:medium), class: "product-img", alt: product.description %>
+                        <% else %>
+                            <%= image_tag "https://via.placeholder.com/300", class: "product-img", alt: product.description %>
+                        <% end %>
+                        <div class="card-body">
+                            <h5 class="card-title"><%= product.description %></h5>
+                            <p class="card-text text-muted small">
+                                <%= product.material&.name %> <%= product.material_grade&.name %><br>
+                                <%= product.thread_type&.name %> Thread
+                            </p>
+                            <%= link_to "View Details", product_path(product), class: "btn btn-outline-primary btn-sm mt-2" %>
+                        </div>
+                    </div>
+                </div>
+            <% end %>
+        </div>
+        <div class="text-center mt-4">
+            <%= link_to catalog_index_path, class: "btn btn-outline-primary" do %>
+                <i class="bi bi-grid-3x3-gap-fill me-2"></i>View All Products
+            <% end %>
+        </div>
+    </div>
+</section>
+
 <!-- CTA Section -->
 <section class="cta-section">
     <div class="container text-center">
         <h2 class="mb-4">Ready to Place an Order or Request a Quote?</h2>
         <p class="lead mb-5">Our team is standing by to help you find the perfect fasteners for your project.</p>
         <div class="d-flex justify-content-center gap-3 flex-wrap">
-            <a href="#" class="btn btn-primary btn-lg">
+            <%= link_to catalog_index_path, class: "btn btn-primary btn-lg" do %>
                 <i class="bi bi-grid-3x3-gap me-2"></i>Browse Products
-            </a>
-            <a href="#" class="btn request-quote-btn btn-lg text-white">
+            <% end %>
+            <%= link_to new_quote_path, class: "btn request-quote-btn btn-lg text-white" do %>
                 <i class="bi bi-file-earmark-text me-2"></i>Request a Quote
-            </a>
+            <% end %>
         </div>
     </div>
 </section>
