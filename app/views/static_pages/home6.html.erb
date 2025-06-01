@@ -6,8 +6,8 @@
         <div class="container position-relative">
             <div class="row min-vh-75 align-items-center">
                 <div class="col-lg-8 text-white">
-                    <h1 class="display-3 fw-bold mb-4">Your Trusted Partner in Industrial Fasteners</h1>
-                    <p class="lead mb-5">Supplying premium quality fasteners to professionals and businesses since 1985. Experience the difference of working with an industry leader.</p>
+                    <h1 class="display-4 fw-bold mb-4">Wholesale Fasteners Made Easy</h1>
+                    <p class="lead mb-5">Search our extensive catalog, add products, and submit your quote with a few clicks. Built for speed and scale. 20+ Years Supplying Fasteners — Request a Quote</p>
                     <div class="d-flex gap-3 flex-wrap">
                         <%= link_to catalog_index_path, class: "btn btn-light px-4" do %>
                             <i class="bi bi-grid-3x3-gap me-2"></i>Browse Catalog
@@ -271,9 +271,11 @@
     }
 
     .hero-section {
-        background: url('https://images.unsplash.com/photo-1581092921461-39b9d08a9b21?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+        background: url('<%= asset_path("hero2.png") %>') center/cover no-repeat;
         min-height: 75vh;
         position: relative;
+        padding: 7rem 0;
+        color: white;
     }
 
     .hero-overlay {
