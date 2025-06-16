@@ -88,17 +88,11 @@ class CatalogController < ApplicationController
       @available_options[:thread_lengths] = @products.distinct.pluck(:thread_length_str).compact.sort
     end
 
-    # If we have any filters selected, show the product list
-    if params[:measurement_system].present? || params[:diameter].present? || params[:length].present? || 
-       params[:thread_length].present? || params[:material_id].present? || params[:material_grade_id].present? ||
-       params[:thread_type_id].present? || params[:head_type_id].present? || params[:point_type_id].present? ||
-       params[:finish_id].present? || params[:drive_type_id].present?
-      
-      @products_by_length = @products.order(:length).page(params[:page]).per(25)
-      @breadcrumb_parents = []
-    end
+    # Always show products by default
+    @products_by_length = @products.order(:length).page(params[:page]).per(25)
+    @breadcrumb_parents = []
 
-    # Get categories for display when no filters are selected
+    # Get categories for the sidebar
     @categories = Category.visible
                          .where(parent_id: nil)
                          .order(display_order: :asc, name: :asc)

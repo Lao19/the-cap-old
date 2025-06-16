@@ -29,27 +29,14 @@
     </div>
   <% end %>
 <% else %>
-  <!-- Category List -->
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2 class="h3 mb-0">Measurement Systems</h2>
-  </div>
-
-  <div class="row row-cols-1 row-cols-md-2 g-4">
-    <% @categories.each do |category| %>
-      <div class="col">
-        <div class="card collection-card border h-100">
-          <img src="<%= asset_path('200.png') %>" class="collection-image" alt="<%= category.name %>">
-          <div class="card-body">
-            <h5 class="card-title"><%= category.name %></h5>
-            <p class="card-text"><%= category.meta_description.presence || "Browse our selection of #{category.name}" %></p>
-            <div class="d-flex justify-content-between align-items-center mt-auto">
-              <%= link_to "Browse Products", catalog_path(category), 
-                          class: "btn btn-outline-primary",
-                          data: { turbo_frame: "_top" } %>
-            </div>
-          </div>
-        </div>
-      </div>
-    <% end %>
-  </div>
+  <% if @products_by_length.present? %>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="h3 mb-0">All Products</h2>
+    </div>
+    <%= render 'shared/catalog/product_table', products: @products_by_length %>
+  <% else %>
+    <div class="alert alert-info">
+      No products found matching your criteria. Please try adjusting your filters.
+    </div>
+  <% end %>
 <% end %> 
