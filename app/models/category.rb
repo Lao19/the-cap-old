@@ -5,6 +5,12 @@ class Category < ApplicationRecord
   has_many :product_categories, dependent: :destroy
   has_many :products, through: :product_categories
   
+  has_many_attached :images do |attachable|
+    attachable.variant :thumb, resize_to_limit: [160, 120]  # 4:3 ratio for thumbnails
+    attachable.variant :medium, resize_to_limit: [320, 240] # 4:3 ratio for grid display
+    attachable.variant :large, resize_to_limit: [640, 480]  # 4:3 ratio for larger displays
+  end
+  
   validates :name, presence: true
   
   scope :visible, -> { where(is_visible: true) }

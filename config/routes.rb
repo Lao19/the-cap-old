@@ -48,7 +48,9 @@ Rails.application.routes.draw do
 
   namespace :admin do
     get 'dashboard', to: 'dashboard#index', as: :dashboard
-    resources :categories
+    resources :categories do
+      delete 'images/:id', to: 'categories#remove_image', as: :image
+    end
     resources :products do
       delete 'delete_image', on: :member
     end

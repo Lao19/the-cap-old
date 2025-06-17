@@ -23,7 +23,11 @@
                 <%= link_to catalog_path(subcategory), class: "text-decoration-none", data: { turbo_frame: "_top" } do %>
                   <div class="category-item text-center">
                     <div class="category-image mb-2">
-                      <img src="<%= asset_path('200.png') %>" class="img-fluid rounded" alt="<%= subcategory.name %>">
+                      <% if subcategory.images.attached? %>
+                        <%= image_tag subcategory.images.first.variant(:medium), class: "img-fluid rounded", alt: subcategory.name %>
+                      <% else %>
+                        <img src="<%= asset_path('200.png') %>" class="img-fluid rounded" alt="<%= subcategory.name %>">
+                      <% end %>
                     </div>
                     <h5 class="category-name text-dark mb-0"><%= subcategory.name %></h5>
                     <div class="category-count">
@@ -75,6 +79,7 @@
     height: 120px;
     object-fit: cover;
     transition: transform 0.3s ease-in-out;
+    aspect-ratio: 4/3;
   }
 
   .category-item:hover .category-image img {
