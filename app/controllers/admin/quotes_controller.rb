@@ -5,12 +5,30 @@ class Admin::QuotesController < Admin::BaseController
   PER_PAGE = 20
   
   def index
-    @quotes = Quote.all
+    @quotes = Quote.includes(:user, :company_profile, :assigned_employee)
+    
+    # Apply search if present
+    if params[:search].present?
+      search_term = "%#{params[:search].downcase}%"
+      @quotes = @quotes.joins(:user, :company_profile)
+        .where(
+          "LOWER(quotes.reference_number) LIKE ? OR LOWER(company_profiles.company_name) LIKE ? OR LOWER(users.email) LIKE ?",
+          search_term, search_term, search_term
+        )
+    end
     
     # Apply filters if present
     @quotes = @quotes.where(status: params[:status]) if params[:status].present?
     @quotes = @quotes.where(priority: params[:priority]) if params[:priority].present?
     @quotes = @quotes.where(assigned_employee_id: params[:assigned_to]) if params[:assigned_to].present?
+    
+    # Date range filters
+    if params[:date_from].present?
+      @quotes = @quotes.where("quotes.created_at >= ?", params[:date_from])
+    end
+    if params[:date_to].present?
+      @quotes = @quotes.where("quotes.created_at <= ?", params[:date_to])
+    end
     
     # Get total count for pagination
     @total_count = @quotes.count

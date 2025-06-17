@@ -13,6 +13,26 @@
     </div>
   </div>
 
+  <!-- Search Bar -->
+  <div class="row mb-3">
+    <div class="col-12">
+      <%= form_with url: admin_quotes_path, method: :get, class: "d-flex gap-2" do |f| %>
+        <div class="input-group">
+          <%= f.text_field :search, 
+              class: "form-control", 
+              placeholder: "Search by reference number, company name, or customer email...",
+              value: params[:search] %>
+          <button class="btn btn-outline-secondary" type="submit">
+            <i class="bi bi-search"></i>
+          </button>
+        </div>
+        <% if params[:search].present? %>
+          <%= link_to "Clear Search", admin_quotes_path(request.parameters.except(:search)), class: "btn btn-outline-secondary" %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+
   <div class="row">
     <div class="col-12">
       <div class="card">
@@ -171,17 +191,32 @@
         <div class="modal-body">
           <div class="mb-3">
             <%= f.label :status, "Status", class: "form-label" %>
-            <%= f.select :status, Quote.statuses.keys.map { |s| [s.titleize, s] }, { include_blank: "All Statuses" }, class: "form-select" %>
+            <%= f.select :status, Quote.statuses.keys.map { |s| [s.titleize, s] }, { include_blank: "All Statuses", selected: params[:status] }, class: "form-select" %>
           </div>
           
           <div class="mb-3">
             <%= f.label :priority, "Priority", class: "form-label" %>
-            <%= f.select :priority, Quote.priorities.keys.map { |p| [p.titleize, p] }, { include_blank: "All Priorities" }, class: "form-select" %>
+            <%= f.select :priority, Quote.priorities.keys.map { |p| [p.titleize, p] }, { include_blank: "All Priorities", selected: params[:priority] }, class: "form-select" %>
           </div>
           
           <div class="mb-3">
             <%= f.label :assigned_to, "Assigned To", class: "form-label" %>
-            <%= f.collection_select :assigned_to, @employees, :id, :email, { include_blank: "All Employees" }, class: "form-select" %>
+            <%= f.collection_select :assigned_to, @employees, :id, :email, { include_blank: "All Employees", selected: params[:assigned_to] }, class: "form-select" %>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="mb-3">
+                <%= f.label :date_from, "From Date", class: "form-label" %>
+                <%= f.date_field :date_from, value: params[:date_from], class: "form-control" %>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <%= f.label :date_to, "To Date", class: "form-label" %>
+                <%= f.date_field :date_to, value: params[:date_to], class: "form-control" %>
+              </div>
+            </div>
           </div>
         </div>
         <div class="modal-footer">
