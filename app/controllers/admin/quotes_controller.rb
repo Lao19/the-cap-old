@@ -89,6 +89,27 @@ class Admin::QuotesController < Admin::BaseController
     redirect_to edit_admin_quote_path(@quote)
   end
   
+  def new
+    @quote = Quote.new
+    @customers = User.where(role: :customer).includes(:company_profile).select { |u| u.company_profile.present? }
+    @employees = User.where(role: :employee)
+  end
+  
+  def create
+    @quote = Quote.new(quote_params)
+    @quote.status = :draft # Set as draft initially
+    @quote.priority = :medium # Default priority
+
+    if @quote.save
+      redirect_to edit_admin_quote_path(@quote), notice: 'Quote was successfully created. You can now add products.'
+    else
+      @customers = User.where(role: :customer).includes(:company_profile).select { |u| u.company_profile.present? }
+      @employees = User.where(role: :employee)
+      flash.now[:alert] = 'Failed to create quote: ' + @quote.errors.full_messages.join(', ')
+      render :new, status: :unprocessable_entity
+    end
+  end
+  
   private
   
   def set_quote
@@ -97,12 +118,12 @@ class Admin::QuotesController < Admin::BaseController
   
   def quote_params
     params.require(:quote).permit(
+      :user_id,
+      :assigned_employee_id,
       :priority,
-      :status,
       :expiration_date,
       :internal_notes,
-      :assigned_employee_id,
-      quote_items_attributes: [:id, :price, :quantity]
+      quote_items_attributes: [:id, :product_id, :price, :quantity, :_destroy]
     )
   end
 end 

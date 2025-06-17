@@ -5,7 +5,10 @@ class QuotesController < ApplicationController
   before_action :require_company_profile, only: [:new, :create]
 
   def index
-    @quotes = current_user.quotes.includes(:company_profile).order(created_at: :desc)
+    @quotes = current_user.quotes
+                        .includes(:company_profile)
+                        .where.not(status: :draft)
+                        .order(created_at: :desc)
   end
 
   def show
@@ -89,6 +92,9 @@ class QuotesController < ApplicationController
 
   def set_quote
     @quote = current_user.quotes.find(params[:id])
+    if @quote.draft?
+      redirect_to quotes_path, alert: 'This quote is not available for viewing.'
+    end
   end
 
   def require_company_profile

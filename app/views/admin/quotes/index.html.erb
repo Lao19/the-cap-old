@@ -3,6 +3,9 @@
     <h1 class="h2">Quotes</h1>
     <div class="btn-toolbar mb-2 mb-md-0">
       <div class="btn-group me-2">
+        <%= link_to new_admin_quote_path, class: "btn btn-sm btn-primary" do %>
+          <i class="bi bi-plus-lg"></i> New Quote
+        <% end %>
         <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#filterModal">
           <i class="bi bi-funnel"></i> Filter
         </button>

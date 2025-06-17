@@ -29,9 +29,11 @@ class Quote < ApplicationRecord
   validates :status, presence: true
   validates :priority, presence: true
   validates :expiration_date, presence: true
+  validates :company_profile_id, presence: true
   
   before_validation :generate_reference_number, on: :create
   before_validation :set_default_expiration_date, on: :create
+  before_validation :set_company_profile_from_user, on: :create
   
   scope :active, -> { where('expiration_date >= ?', Date.current) }
   scope :expired, -> { where('expiration_date < ?', Date.current) }
@@ -136,5 +138,10 @@ class Quote < ApplicationRecord
   
   def set_default_expiration_date
     self.expiration_date ||= 30.days.from_now.to_date
+  end
+
+  def set_company_profile_from_user
+    return unless user_id.present?
+    self.company_profile_id = user.company_profile&.id
   end
 end 
