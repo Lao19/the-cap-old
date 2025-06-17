@@ -4,6 +4,7 @@ class Quote < ApplicationRecord
   belongs_to :assigned_employee, class_name: 'User', optional: true
   has_many :quote_items, dependent: :destroy
   has_many :products, through: :quote_items
+  has_one :order, dependent: :nullify
   
   accepts_nested_attributes_for :quote_items, allow_destroy: true
   
@@ -12,7 +13,8 @@ class Quote < ApplicationRecord
     submitted: 1,
     under_review: 2,
     approved: 3,
-    rejected: 4
+    rejected: 4,
+    converted_to_order: 5
   }
   
   enum :priority, {
@@ -34,6 +36,7 @@ class Quote < ApplicationRecord
   scope :active, -> { where('expiration_date >= ?', Date.current) }
   scope :expired, -> { where('expiration_date < ?', Date.current) }
   scope :assigned_to, ->(employee_id) { where(assigned_employee_id: employee_id) }
+  scope :not_converted, -> { where.not(status: :converted_to_order) }
   
   def total
     quote_items.sum(&:total)
@@ -46,6 +49,7 @@ class Quote < ApplicationRecord
     when 'under_review' then 'warning'
     when 'approved' then 'success'
     when 'rejected' then 'danger'
+    when 'converted_to_order' then 'info'
     else 'secondary'
     end
   end
@@ -74,6 +78,38 @@ class Quote < ApplicationRecord
   
   def can_be_declined?
     under_review?
+  end
+  
+  def can_be_converted_to_order?
+    approved? && !order.present?
+  end
+  
+  def convert_to_order
+    return false unless can_be_converted_to_order?
+    
+    transaction do
+      # Create the order
+      order = Order.create!(
+        quote: self,
+        user: user,
+        company_profile: company_profile,
+        status: :processing,
+        notes: notes,
+        internal_notes: internal_notes
+      )
+
+      # Create order items from quote items
+      quote_items.each do |quote_item|
+        order.order_items.create!(
+          product: quote_item.product,
+          quantity: quote_item.quantity,
+          price: quote_item.price
+        )
+      end
+
+      # Update quote status
+      update!(status: :converted_to_order)
+    end
   end
   
   def expired?

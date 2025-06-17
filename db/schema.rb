@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_05_31_154524) do
+ActiveRecord::Schema[8.0].define(version: 2025_06_17_155822) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -116,6 +116,32 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_31_154524) do
     t.string "code"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "order_items", force: :cascade do |t|
+    t.integer "order_id", null: false
+    t.integer "product_id", null: false
+    t.integer "quantity"
+    t.decimal "price"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["order_id"], name: "index_order_items_on_order_id"
+    t.index ["product_id"], name: "index_order_items_on_product_id"
+  end
+
+  create_table "orders", force: :cascade do |t|
+    t.integer "quote_id", null: false
+    t.integer "user_id", null: false
+    t.integer "company_profile_id", null: false
+    t.integer "status"
+    t.string "reference_number"
+    t.text "notes"
+    t.text "internal_notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_profile_id"], name: "index_orders_on_company_profile_id"
+    t.index ["quote_id"], name: "index_orders_on_quote_id"
+    t.index ["user_id"], name: "index_orders_on_user_id"
   end
 
   create_table "point_types", force: :cascade do |t|
@@ -239,6 +265,11 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_31_154524) do
   add_foreign_key "categories", "categories", column: "parent_id"
   add_foreign_key "company_profiles", "users"
   add_foreign_key "material_grades", "materials"
+  add_foreign_key "order_items", "orders"
+  add_foreign_key "order_items", "products"
+  add_foreign_key "orders", "company_profiles"
+  add_foreign_key "orders", "quotes"
+  add_foreign_key "orders", "users"
   add_foreign_key "product_categories", "categories"
   add_foreign_key "product_categories", "products"
   add_foreign_key "products", "drive_types"

@@ -36,8 +36,12 @@ Rails.application.routes.draw do
       post :duplicate
       post :accept
       post :decline
+      post :create_order
     end
   end
+  
+  # Order routes
+  resources :orders, only: [:index, :show]
   
   # Company profile routes
   resource :company_profile, only: [:show, :edit, :update]
@@ -61,6 +65,15 @@ Rails.application.routes.draw do
         post :assign
         post :add_product
         post :remove_product
+      end
+    end
+    
+    # Admin orders routes
+    resources :orders do
+      member do
+        post :ship
+        post :deliver
+        post :cancel
       end
     end
     

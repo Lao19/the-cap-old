@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  quote: one
+  user: one
+  company_profile: one
+  status: 1
+  reference_number: MyString
+  notes: MyText
+  internal_notes: MyText
+
+two:
+  quote: two
+  user: two
+  company_profile: two
+  status: 1
+  reference_number: MyString
+  notes: MyText
+  internal_notes: MyText

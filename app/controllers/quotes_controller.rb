@@ -1,7 +1,7 @@
 class QuotesController < ApplicationController
   before_action :authenticate_user!
   before_action :set_cart, only: [:new, :create]
-  before_action :set_quote, only: [:show, :destroy, :accept, :decline]
+  before_action :set_quote, only: [:show, :destroy, :accept, :decline, :create_order]
   before_action :require_company_profile, only: [:new, :create]
 
   def index
@@ -66,6 +66,18 @@ class QuotesController < ApplicationController
       redirect_to @quote, notice: 'Quote has been declined successfully.'
     else
       redirect_to @quote, alert: 'Unable to decline quote.'
+    end
+  end
+
+  def create_order
+    if @quote.can_be_converted_to_order?
+      if @quote.convert_to_order
+        redirect_to order_path(@quote.order), notice: 'Order was successfully created from quote.'
+      else
+        redirect_to @quote, alert: 'Unable to create order from quote.'
+      end
+    else
+      redirect_to @quote, alert: 'Quote cannot be converted to order at this time.'
     end
   end
 
