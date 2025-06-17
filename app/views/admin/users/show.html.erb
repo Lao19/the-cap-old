@@ -41,20 +41,52 @@
 
     <div class="col-md-6">
       <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="card-title mb-0">Company Profile</h5>
+          <% if @user.company_profile %>
+            <%= link_to edit_admin_company_profile_path(@user.company_profile), class: "btn btn-sm btn-outline-primary" do %>
+              <i class="bi bi-pencil"></i> Edit Profile
+            <% end %>
+          <% else %>
+            <%= link_to new_admin_company_profile_path(user_id: @user.id), class: "btn btn-sm btn-outline-primary" do %>
+              <i class="bi bi-plus"></i> Create Profile
+            <% end %>
+          <% end %>
+        </div>
+        <div class="card-body">
+          <% if @user.company_profile %>
+            <dl class="row mb-0">
+              <dt class="col-sm-4">Company Name</dt>
+              <dd class="col-sm-8"><%= @user.company_profile.company_name %></dd>
+
+              <dt class="col-sm-4">Contact Name</dt>
+              <dd class="col-sm-8"><%= @user.company_profile.contact_name %></dd>
+
+              <dt class="col-sm-4">Email</dt>
+              <dd class="col-sm-8"><%= @user.company_profile.email %></dd>
+
+              <dt class="col-sm-4">Phone</dt>
+              <dd class="col-sm-8"><%= @user.company_profile.phone %></dd>
+
+              <dt class="col-sm-4">Address</dt>
+              <dd class="col-sm-8">
+                <%= @user.company_profile.address %><br>
+                <%= @user.company_profile.city %>, <%= @user.company_profile.state %> <%= @user.company_profile.zip_code %><br>
+                <%= @user.company_profile.country %>
+              </dd>
+            </dl>
+          <% else %>
+            <p class="text-muted mb-0">No company profile has been created yet.</p>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="card mb-4">
         <div class="card-header">
           <h5 class="card-title mb-0">Associated Data</h5>
         </div>
         <div class="card-body">
           <dl class="row mb-0">
-            <dt class="col-sm-4">Company Profile</dt>
-            <dd class="col-sm-8">
-              <% if @user.company_profile %>
-                <%= link_to @user.company_profile.company_name, admin_company_profile_path(@user.company_profile) %>
-              <% else %>
-                <span class="text-muted">None</span>
-              <% end %>
-            </dd>
-
             <dt class="col-sm-4">Quotes</dt>
             <dd class="col-sm-8">
               <%= @user.quotes.count %>

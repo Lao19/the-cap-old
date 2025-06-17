@@ -49,6 +49,7 @@ Rails.application.routes.draw do
     end
     resources :users
     resources :product_imports, only: [:index, :new, :create, :show]
+    resources :company_profiles, only: [:new, :create, :edit, :update]
     
     # Admin quotes routes
     resources :quotes do
