@@ -118,6 +118,20 @@
                   <span class="badge bg-<%= @order.status_color %>"><%= @order.status.titleize %></span>
                 </dd>
 
+                <dt class="col-sm-4">Customer</dt>
+                <dd class="col-sm-8">
+                  <%= link_to @order.user.email, admin_user_path(@order.user), class: "text-decoration-none" %>
+                </dd>
+
+                <dt class="col-sm-4">Assigned To</dt>
+                <dd class="col-sm-8">
+                  <% if @order.assigned_employee %>
+                    <%= link_to @order.assigned_employee.email, admin_user_path(@order.assigned_employee), class: "text-decoration-none" %>
+                  <% else %>
+                    <span class="text-muted">Unassigned</span>
+                  <% end %>
+                </dd>
+
                 <dt class="col-sm-4">Created</dt>
                 <dd class="col-sm-8"><%= @order.created_at.strftime("%B %d, %Y %H:%M") %></dd>
 

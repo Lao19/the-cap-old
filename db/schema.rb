@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_06_17_155822) do
+ActiveRecord::Schema[8.0].define(version: 2025_06_17_183505) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -139,6 +139,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_06_17_155822) do
     t.text "internal_notes"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "assigned_employee_id"
+    t.index ["assigned_employee_id"], name: "index_orders_on_assigned_employee_id"
     t.index ["company_profile_id"], name: "index_orders_on_company_profile_id"
     t.index ["quote_id"], name: "index_orders_on_quote_id"
     t.index ["user_id"], name: "index_orders_on_user_id"
@@ -270,6 +272,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_06_17_155822) do
   add_foreign_key "orders", "company_profiles"
   add_foreign_key "orders", "quotes"
   add_foreign_key "orders", "users"
+  add_foreign_key "orders", "users", column: "assigned_employee_id"
   add_foreign_key "product_categories", "categories"
   add_foreign_key "product_categories", "products"
   add_foreign_key "products", "drive_types"

@@ -2,6 +2,7 @@ class Order < ApplicationRecord
   belongs_to :quote
   belongs_to :user
   belongs_to :company_profile
+  belongs_to :assigned_employee, class_name: 'User', optional: true
   has_many :order_items, dependent: :destroy
   has_many :products, through: :order_items
 

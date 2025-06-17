@@ -93,6 +93,7 @@ class Quote < ApplicationRecord
         quote: self,
         user: user,
         company_profile: company_profile,
+        assigned_employee: assigned_employee,
         status: :processing,
         notes: notes,
         internal_notes: internal_notes

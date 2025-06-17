@@ -21,6 +21,7 @@
                   <tr>
                     <th>Reference</th>
                     <th>Company</th>
+                    <th>Customer</th>
                     <th>Status</th>
                     <th>Priority</th>
                     <th>Created</th>
@@ -34,13 +35,16 @@
                     <tr>
                       <td><%= link_to quote.reference_number, admin_quote_path(quote) %></td>
                       <td><%= quote.company_profile.company_name %></td>
+                      <td>
+                        <%= link_to quote.user.email, admin_user_path(quote.user), class: "text-decoration-none" %>
+                      </td>
                       <td><span class="badge bg-<%= quote.status_color %>"><%= quote.status.titleize %></span></td>
                       <td><span class="badge bg-<%= quote.priority_color %>"><%= quote.priority.titleize %></span></td>
                       <td><%= quote.created_at.strftime("%B %d, %Y") %></td>
                       <td><%= quote.expiration_date.strftime("%B %d, %Y") %></td>
                       <td>
                         <% if quote.assigned_employee %>
-                          <%= quote.assigned_employee.email %>
+                          <%= link_to quote.assigned_employee.email, admin_user_path(quote.assigned_employee), class: "text-decoration-none" %>
                         <% else %>
                           <span class="text-muted">Unassigned</span>
                         <% end %>

@@ -21,9 +21,11 @@
                   <tr>
                     <th>Reference</th>
                     <th>Company</th>
+                    <th>Customer</th>
                     <th>Status</th>
                     <th>Created</th>
                     <th>Total</th>
+                    <th>Assigned To</th>
                     <th>Actions</th>
                   </tr>
                 </thead>
@@ -32,9 +34,19 @@
                     <tr>
                       <td><%= link_to order.reference_number, admin_order_path(order) %></td>
                       <td><%= order.company_profile.company_name %></td>
+                      <td>
+                        <%= link_to order.user.email, admin_user_path(order.user), class: "text-decoration-none" %>
+                      </td>
                       <td><span class="badge bg-<%= order.status_color %>"><%= order.status.titleize %></span></td>
                       <td><%= order.created_at.strftime("%B %d, %Y") %></td>
                       <td><%= number_to_currency(order.total) %></td>
+                      <td>
+                        <% if order.assigned_employee %>
+                          <%= link_to order.assigned_employee.email, admin_user_path(order.assigned_employee), class: "text-decoration-none" %>
+                        <% else %>
+                          <span class="text-muted">Unassigned</span>
+                        <% end %>
+                      </td>
                       <td>
                         <div class="btn-group">
                           <%= link_to admin_order_path(order), class: "btn btn-sm btn-outline-primary" do %>

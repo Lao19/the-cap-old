@@ -23,7 +23,7 @@
                         <th>Product</th>
                         <th>Specifications</th>
                         <th>Quantity</th>
-                        <% if @quote.under_review? || @quote.approved? %>
+                        <% if @quote.under_review? || @quote.approved? || @quote.converted_to_order? %>
                           <th>Unit Price</th>
                           <th>Total</th>
                         <% end %>
@@ -35,14 +35,14 @@
                           <td><%= item.product.sku %></td>
                           <td><%= item.product.specifications %></td>
                           <td><%= item.quantity %></td>
-                          <% if @quote.under_review? || @quote.approved? %>
+                          <% if @quote.under_review? || @quote.approved? || @quote.converted_to_order? %>
                             <td><%= number_to_currency(item.price || 0) %></td>
                             <td><%= number_to_currency((item.price || 0) * item.quantity) %></td>
                           <% end %>
                         </tr>
                       <% end %>
                     </tbody>
-                    <% if @quote.under_review? || @quote.approved? %>
+                    <% if @quote.under_review? || @quote.approved? || @quote.converted_to_order? %>
                       <tfoot>
                         <tr>
                           <td colspan="4" class="text-end"><strong>Total:</strong></td>

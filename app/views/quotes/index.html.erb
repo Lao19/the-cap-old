@@ -39,7 +39,7 @@
                         <td><%= quote.created_at.strftime("%B %d, %Y") %></td>
                         <td><%= quote.expiration_date.strftime("%B %d, %Y") %></td>
                         <td>
-                          <% if quote.under_review? || quote.approved? %>
+                          <% if quote.under_review? || quote.approved? || quote.converted_to_order? %>
                             <%= number_to_currency(quote.total) %>
                           <% else %>
                             <span class="text-muted">Pending</span>
