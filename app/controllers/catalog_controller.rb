@@ -1,4 +1,6 @@
 class CatalogController < ApplicationController
+  helper_method :filter_params
+
   def index
     # Start with all active products for sidebar options
     @products = Product.active
@@ -102,7 +104,8 @@ class CatalogController < ApplicationController
       format.turbo_stream do
         render turbo_stream: [
           turbo_stream.update("flash", partial: "shared/flash"),
-          turbo_stream.update("product_list", partial: "catalog/product_list")
+          turbo_stream.update("product_list", partial: "catalog/product_list"),
+          turbo_stream.update("filter_tags", partial: "shared/catalog/filter_tags")
         ]
       end
     end
@@ -305,10 +308,11 @@ class CatalogController < ApplicationController
 
   def filter_params
     params.permit(
+      :search,
       :measurement_system,
+      :diameter,
       :length,
       :thread_length,
-      :diameter,
       :material_id,
       :material_grade_id,
       :thread_type_id,
@@ -316,8 +320,8 @@ class CatalogController < ApplicationController
       :point_type_id,
       :finish_id,
       :drive_type_id,
-      :commit
-    ).reject { |_, v| v.blank? }
+      :page
+    )
   end
 
   def filter_products
