@@ -5,6 +5,7 @@ Rails.application.routes.draw do
   get 'home3', to: 'static_pages#home3'
   get 'home2', to: 'static_pages#home2'
   get 'home', to: 'static_pages#home'
+  get 'help', to: 'static_pages#help'
   root "static_pages#home6"
 
   # Catalog routes
