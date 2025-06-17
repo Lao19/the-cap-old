@@ -54,6 +54,11 @@
                             <span class="visually-hidden">Toggle Dropdown</span>
                           </button>
                           <ul class="dropdown-menu">
+                            <li>
+                              <%= link_to edit_admin_quote_path(quote), class: "dropdown-item" do %>
+                                <i class="bi bi-pencil"></i> Edit
+                              <% end %>
+                            </li>
                             <% if quote.can_be_approved? %>
                               <li>
                                 <%= button_to approve_admin_quote_path(quote), method: :post, class: "dropdown-item text-success" do %>

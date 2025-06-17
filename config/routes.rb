@@ -52,10 +52,13 @@ Rails.application.routes.draw do
     
     # Admin quotes routes
     resources :quotes do
+      resources :quote_items, only: [:update]
       member do
         post :approve
         post :reject
         post :assign
+        post :add_product
+        post :remove_product
       end
     end
     

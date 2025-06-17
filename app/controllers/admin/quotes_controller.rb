@@ -1,5 +1,5 @@
 class Admin::QuotesController < Admin::BaseController
-  before_action :set_quote, only: [:show, :edit, :update, :approve, :reject]
+  before_action :set_quote, only: [:show, :edit, :update, :approve, :reject, :add_product, :remove_product]
   
   # Items per page for pagination
   PER_PAGE = 20
@@ -32,30 +32,11 @@ class Admin::QuotesController < Admin::BaseController
   
   def update
     if @quote.update(quote_params)
-      respond_to do |format|
-        format.html { redirect_to admin_quote_path(@quote), notice: 'Quote was successfully updated.' }
-        format.turbo_stream { 
-          flash.now[:notice] = 'Quote was successfully updated.'
-          render turbo_stream: [
-            turbo_stream.replace(
-              "quote_#{@quote.id}", 
-              partial: 'admin/quotes/quote', 
-              locals: { quote: @quote }
-            ),
-            turbo_stream.replace(
-              "quote_actions_#{@quote.id}",
-              partial: 'admin/quotes/actions',
-              locals: { quote: @quote }
-            ),
-            turbo_stream.replace(
-              "flash",
-              partial: "shared/flash"
-            )
-          ]
-        }
-      end
+      flash[:notice] = 'Quote was successfully updated.'
+      redirect_to admin_quote_path(@quote)
     else
       @employees = User.where(role: :employee)
+      flash.now[:alert] = 'Failed to update quote.'
       render :show, status: :unprocessable_entity
     end
   end
@@ -82,6 +63,32 @@ class Admin::QuotesController < Admin::BaseController
     end
   end
   
+  def add_product
+    sku = params[:sku]
+    quantity = params[:quantity].to_i || 1
+    
+    product = Product.find_by(sku: sku)
+    
+    if product
+      @quote.quote_items.create!(
+        product: product,
+        quantity: quantity
+      )
+      flash[:notice] = "Product added successfully"
+    else
+      flash[:alert] = "Product with SKU #{sku} not found"
+    end
+    
+    redirect_to edit_admin_quote_path(@quote)
+  end
+  
+  def remove_product
+    quote_item = @quote.quote_items.find(params[:quote_item_id])
+    quote_item.destroy
+    flash[:notice] = "Product removed successfully"
+    redirect_to edit_admin_quote_path(@quote)
+  end
+  
   private
   
   def set_quote
@@ -91,6 +98,7 @@ class Admin::QuotesController < Admin::BaseController
   def quote_params
     params.require(:quote).permit(
       :priority,
+      :status,
       :expiration_date,
       :internal_notes,
       :assigned_employee_id,

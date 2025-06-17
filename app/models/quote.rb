@@ -8,10 +8,11 @@ class Quote < ApplicationRecord
   accepts_nested_attributes_for :quote_items, allow_destroy: true
   
   enum :status, {
-    submitted: 0,
-    under_review: 1,
-    approved: 2,
-    rejected: 3
+    draft: 0,
+    submitted: 1,
+    under_review: 2,
+    approved: 3,
+    rejected: 4
   }
   
   enum :priority, {
@@ -34,12 +35,37 @@ class Quote < ApplicationRecord
   scope :expired, -> { where('expiration_date < ?', Date.current) }
   scope :assigned_to, ->(employee_id) { where(assigned_employee_id: employee_id) }
   
+  def total
+    quote_items.sum(&:total)
+  end
+  
+  def status_color
+    case status
+    when 'draft' then 'secondary'
+    when 'submitted' then 'primary'
+    when 'under_review' then 'warning'
+    when 'approved' then 'success'
+    when 'rejected' then 'danger'
+    else 'secondary'
+    end
+  end
+  
+  def priority_color
+    case priority
+    when 'low' then 'secondary'
+    when 'medium' then 'primary'
+    when 'high' then 'warning'
+    when 'urgent' then 'danger'
+    else 'secondary'
+    end
+  end
+  
   def can_be_approved?
-    submitted? && assigned_employee.present?
+    submitted? || under_review?
   end
   
   def can_be_rejected?
-    submitted? && assigned_employee.present?
+    submitted? || under_review?
   end
   
   def can_be_accepted?
@@ -54,45 +80,21 @@ class Quote < ApplicationRecord
     expiration_date < Date.current
   end
   
-  def total
-    quote_items.sum { |item| (item.price || 0) * item.quantity }
+  def all_items_priced?
+    quote_items.all? { |item| item.price.present? && item.price > 0 }
   end
   
-  def status_color
-    case status
-    when 'submitted' then 'info'
-    when 'under_review' then 'warning'
-    when 'approved' then 'success'
-    when 'rejected' then 'danger'
-    else 'secondary'
-    end
-  end
-  
-  def priority_color
-    case priority
-    when 'low' then 'secondary'
-    when 'medium' then 'info'
-    when 'high' then 'warning'
-    when 'urgent' then 'danger'
-    else 'secondary'
-    end
+  def can_be_approved_by_admin?
+    submitted? && assigned_employee.present? && all_items_priced? && company_profile.present?
   end
   
   private
   
   def generate_reference_number
-    return if reference_number.present?
-    
-    year = Time.current.year
-    last_quote = Quote.where('reference_number LIKE ?', "Q-#{year}-%").order(:reference_number).last
-    
-    if last_quote
-      number = last_quote.reference_number.split('-').last.to_i + 1
-    else
-      number = 1
+    loop do
+      self.reference_number = "Q#{Time.current.strftime('%Y%m%d')}#{SecureRandom.hex(3).upcase}"
+      break unless self.class.exists?(reference_number: reference_number)
     end
-    
-    self.reference_number = "Q-#{year}-#{number.to_s.rjust(3, '0')}"
   end
   
   def set_default_expiration_date
