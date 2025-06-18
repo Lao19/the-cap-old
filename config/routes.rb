@@ -30,18 +30,21 @@ Rails.application.routes.draw do
   resources :cart_items, only: [:create, :update, :destroy]
   
   # Quote routes
-  resources :quotes, except: [:edit, :update] do
-    member do
-      post :submit
-      post :duplicate
-      post :accept
-      post :decline
-      post :create_order
-    end
-  end
+  # resources :quotes, except: [:edit, :update] do
+  #   member do
+  #     post :submit
+  #     post :duplicate
+  #     post :accept
+  #     post :decline
+  #     post :create_order
+  #   end
+  # end
+  #
+  # Only allow new/create for quotes (customers can only create quotes, not view them)
+  resources :quotes, only: [:new, :create]
   
   # Order routes
-  resources :orders, only: [:index, :show]
+  # resources :orders, only: [:index, :show]
   
   # Company profile routes
   resource :company_profile, only: [:show, :edit, :update]
