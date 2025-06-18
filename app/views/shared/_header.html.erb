@@ -60,7 +60,7 @@
       <div class="container">
         <div class="d-flex justify-content-between align-items-center">
           <div class="text-white">
-            <span class="fs-5 fw-semibold"><%= current_user.email %></span>
+            <span class="fs-5 fw-semibold"><%= current_user.company_identifier.present? ? current_user.company_identifier : current_user.email %></span>
           </div>
           <div class="d-flex gap-3">
             <a href="<%= quotes_path %>" class="text-white text-decoration-none">

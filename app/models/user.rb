@@ -16,4 +16,5 @@ class User < ApplicationRecord
     has_many :orders, dependent: :destroy
 
     validates :role, presence: true
+    validates :company_identifier, uniqueness: true, allow_blank: true
 end

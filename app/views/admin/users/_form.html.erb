@@ -28,6 +28,11 @@
     <% end %>
   </div>
 
+  <div class="col-md-12">
+    <%= f.label :company_identifier, class: "form-label" %>
+    <%= f.text_field :company_identifier, class: "form-control" %>
+  </div>
+
   <div class="col-12">
     <%= f.submit user.new_record? ? "Create User" : "Update User", class: "btn btn-primary" %>
     <%= link_to "Cancel", admin_users_path, class: "btn btn-outline-secondary" %>

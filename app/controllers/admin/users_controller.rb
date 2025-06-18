@@ -12,6 +12,10 @@ class Admin::UsersController < Admin::BaseController
   end
   
   def update
+    # Remove password param if blank so Devise doesn't require it
+    if params[:user][:password].blank?
+      params[:user].delete(:password)
+    end
     if @user.update(user_params)
       redirect_to admin_user_path(@user), notice: 'User was successfully updated.'
     else
@@ -44,6 +48,6 @@ class Admin::UsersController < Admin::BaseController
   end
   
   def user_params
-    params.require(:user).permit(:email, :role, :password)
+    params.require(:user).permit(:email, :role, :password, :company_identifier)
   end
 end 
