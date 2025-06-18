@@ -59,7 +59,7 @@
                       <td><%= link_to quote.reference_number, admin_quote_path(quote) %></td>
                       <td><%= quote.company_profile.company_name %></td>
                       <td>
-                        <%= link_to quote.user.email, admin_user_path(quote.user), class: "text-decoration-none" %>
+                        <%= link_to (quote.user.company_identifier.present? ? quote.user.company_identifier : quote.user.email), admin_user_path(quote.user), class: "text-decoration-none" %>
                       </td>
                       <td><span class="badge bg-<%= quote.status_color %>"><%= quote.status.titleize %></span></td>
                       <td><span class="badge bg-<%= quote.priority_color %>"><%= quote.priority.titleize %></span></td>

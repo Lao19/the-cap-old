@@ -1,3 +1,5 @@
+require "csv"
+
 class Admin::QuotesController < Admin::BaseController
   before_action :set_quote, only: [:show, :edit, :update, :approve, :reject, :add_product, :remove_product]
   
@@ -12,8 +14,8 @@ class Admin::QuotesController < Admin::BaseController
       search_term = "%#{params[:search].downcase}%"
       @quotes = @quotes.joins(:user, :company_profile)
         .where(
-          "LOWER(quotes.reference_number) LIKE ? OR LOWER(company_profiles.company_name) LIKE ? OR LOWER(users.email) LIKE ?",
-          search_term, search_term, search_term
+          "LOWER(quotes.reference_number) LIKE ? OR LOWER(company_profiles.company_name) LIKE ? OR LOWER(users.email) LIKE ? OR LOWER(users.company_identifier) LIKE ?",
+          search_term, search_term, search_term, search_term
         )
     end
     
@@ -32,6 +34,9 @@ class Admin::QuotesController < Admin::BaseController
     
     # Get total count for pagination
     @total_count = @quotes.count
+    
+    # Sort by created_at ascending (earliest to oldest)
+    @quotes = @quotes.order(created_at: :desc)
     
     # Calculate pagination
     @page = (params[:page] || 1).to_i
@@ -126,6 +131,19 @@ class Admin::QuotesController < Admin::BaseController
       flash.now[:alert] = 'Failed to create quote: ' + @quote.errors.full_messages.join(', ')
       render :new, status: :unprocessable_entity
     end
+  end
+  
+  # Download quote as CSV (customer id, product skus, quantities)
+  def download_csv
+    quote = Quote.includes(:user, quote_items: :product).find(params[:id])
+    customer_id = quote.user.company_identifier.present? ? quote.user.company_identifier : quote.user.email
+    csv_data = CSV.generate(headers: true) do |csv|
+      csv << ["Customer ID", "Product SKU", "Quantity"]
+      quote.quote_items.each do |item|
+        csv << [customer_id, item.product.sku, item.quantity]
+      end
+    end
+    send_data csv_data, filename: "quote_#{quote.reference_number}.csv", type: 'text/csv'
   end
   
   private

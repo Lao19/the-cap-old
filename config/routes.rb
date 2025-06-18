@@ -67,6 +67,7 @@ Rails.application.routes.draw do
         post :assign
         post :add_product
         post :remove_product
+        get :download_csv
       end
     end
     

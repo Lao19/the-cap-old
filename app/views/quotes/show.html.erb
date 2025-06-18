@@ -104,6 +104,10 @@
               </div>
               <div class="card-body">
                 <dl class="row mb-0">
+                  <dt class="col-sm-4">Customer ID</dt>
+                  <dd class="col-sm-8">
+                    <%= @quote.user.company_identifier.present? ? @quote.user.company_identifier : @quote.user.email %>
+                  </dd>
                   <dt class="col-sm-4">Company</dt>
                   <dd class="col-sm-8"><%= @quote.company_profile.company_name %></dd>
 
