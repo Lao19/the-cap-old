@@ -10,7 +10,7 @@ class CatalogController < ApplicationController
       search_term = "%#{params[:search]}%"
       @products = @products.where("sku LIKE ? OR description LIKE ? OR short_description LIKE ?", 
                                  search_term, search_term, search_term)
-      @products_by_length = @products.order(:length).page(params[:page]).per(25)
+      @products_by_length = @products.order(:sku).page(params[:page]).per(25)
       @breadcrumb_parents = []
       return
     end
@@ -91,7 +91,7 @@ class CatalogController < ApplicationController
     end
 
     # Always show products by default
-    @products_by_length = @products.order(:length).page(params[:page]).per(25)
+    @products_by_length = @products.order(:sku).page(params[:page]).per(25)
     @breadcrumb_parents = []
 
     # Get categories for the sidebar
@@ -130,7 +130,7 @@ class CatalogController < ApplicationController
     @products = Product.active
                       .joins(:product_categories)
                       .where(product_categories: { category_id: @category.id })
-                      .order(:length)
+                      .order(:sku)
     @products_by_length = @products.page(params[:page]).per(25)
 
     respond_to do |format|
@@ -175,7 +175,7 @@ class CatalogController < ApplicationController
                                 .where(product_categories: { category_id: @category.id })
                                 .where.not(id: @product.id)
                                 .limit(5)
-                                .order(:length)
+                                .order(:sku)
     else
       @related_products = []
     end
@@ -349,7 +349,7 @@ class CatalogController < ApplicationController
     # Log the SQL query for debugging
     Rails.logger.debug "Filter SQL: #{products.to_sql}"
 
-    products.order(:length)
+    products.order(:sku)
   end
 
   def apply_filters(products)
