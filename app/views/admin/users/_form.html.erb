@@ -1,0 +1,35 @@
+<%= form_with model: [:admin, user], class: "row g-3" do |f| %>
+  <% if user.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(user.errors.count, "error") %> prohibited this user from being saved:</h4>
+      <ul>
+        <% user.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="col-md-12">
+    <%= f.label :email, class: "form-label" %>
+    <%= f.email_field :email, class: "form-control", required: true %>
+  </div>
+
+  <div class="col-md-12">
+    <%= f.label :role, class: "form-label" %>
+    <%= f.select :role, User.roles.keys.map { |r| [r.titleize, r] }, {}, { class: "form-select" } %>
+  </div>
+
+  <div class="col-md-12">
+    <%= f.label :password, class: "form-label" %>
+    <%= f.password_field :password, class: "form-control", required: user.new_record? %>
+    <% if !user.new_record? %>
+      <small class="form-text text-muted">Leave blank to keep current password.</small>
+    <% end %>
+  </div>
+
+  <div class="col-12">
+    <%= f.submit user.new_record? ? "Create User" : "Update User", class: "btn btn-primary" %>
+    <%= link_to "Cancel", admin_users_path, class: "btn btn-outline-secondary" %>
+  </div>
+<% end %> 
