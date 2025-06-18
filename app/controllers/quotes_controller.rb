@@ -42,7 +42,7 @@ class QuotesController < ApplicationController
       # Clear the cart
       @cart.cart_items.destroy_all
 
-      redirect_to quote_path(@quote), notice: "Quote was successfully created."
+      redirect_to root_path, notice: "Your quote was successfully created."
     else
       @company_profile = current_user.company_profile || current_user.build_company_profile
       render :new, status: :unprocessable_entity
