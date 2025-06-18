@@ -62,17 +62,6 @@
             <% end %>
 
             <hr class="my-4">
-
-            <div class="card bg-light">
-              <div class="card-body">
-                <h5 class="card-title text-danger mb-3">Danger Zone</h5>
-                <p class="card-text mb-3">Once you delete your account, there is no going back. Please be certain.</p>
-                <%= button_to "Cancel my account", registration_path(resource_name), 
-                    data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, 
-                    method: :delete, 
-                    class: "btn btn-outline-danger" %>
-              </div>
-            </div>
           </div>
         </div>
       </div>
