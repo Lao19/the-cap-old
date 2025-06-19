@@ -26,6 +26,22 @@
           <% end %>
         </div>
         <div class="card-body">
+          <% if @category.images.attached? %>
+            <div class="mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 class="mb-0">Category Image</h6>
+                <%= button_to admin_category_image_path(@category, @category.images.first), 
+                    method: :delete, 
+                    class: "btn btn-sm btn-danger",
+                    form: { data: { turbo_confirm: "Are you sure you want to remove this image?" } } do %>
+                  <i class="bi bi-trash"></i> Remove Image
+                <% end %>
+              </div>
+              <div class="category-image-preview">
+                <%= image_tag @category.images.first.variant(:medium), class: "img-fluid rounded", alt: @category.name %>
+              </div>
+            </div>
+          <% end %>
           <p><strong>Name:</strong> <%= @category.name %></p>
           <p><strong>Visible:</strong> <%= @category.is_visible ? 'Yes' : 'No' %></p>
           <p><strong>Display Order:</strong> <%= @category.display_order %></p>
@@ -140,4 +156,29 @@
       <% end %>
     </div>
   </div>
-</div> 
+</div>
+
+<% content_for :styles do %>
+<style>
+  .category-image-preview {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  
+  .category-image-preview img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+  }
+
+  .btn-danger {
+    transition: all 0.2s ease-in-out;
+  }
+
+  .btn-danger:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+</style>
+<% end %> 

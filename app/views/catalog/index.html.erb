@@ -9,6 +9,11 @@
 
     <!-- Main Content -->
     <div class="<%= params[:search].present? ? 'col-12' : 'col-lg-9' %>">
+      <% unless params[:search].present? %>
+        <div id="filter_tags">
+          <%= render 'shared/catalog/filter_tags' %>
+        </div>
+      <% end %>
       <%= turbo_frame_tag "product_list" do %>
         <%= render 'product_list' %>
       <% end %>

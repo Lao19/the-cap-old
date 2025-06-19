@@ -5,6 +5,7 @@ Rails.application.routes.draw do
   get 'home3', to: 'static_pages#home3'
   get 'home2', to: 'static_pages#home2'
   get 'home', to: 'static_pages#home'
+  get 'help', to: 'static_pages#help'
   root "static_pages#home6"
 
   # Catalog routes
@@ -29,33 +30,56 @@ Rails.application.routes.draw do
   resources :cart_items, only: [:create, :update, :destroy]
   
   # Quote routes
-  resources :quotes, except: [:edit, :update] do
-    member do
-      post :submit
-      post :duplicate
-      post :accept
-      post :decline
-    end
-  end
+  # resources :quotes, except: [:edit, :update] do
+  #   member do
+  #     post :submit
+  #     post :duplicate
+  #     post :accept
+  #     post :decline
+  #     post :create_order
+  #   end
+  # end
+  #
+  # Only allow new/create for quotes (customers can only create quotes, not view them)
+  resources :quotes, only: [:new, :create]
+  
+  # Order routes
+  # resources :orders, only: [:index, :show]
   
   # Company profile routes
   resource :company_profile, only: [:show, :edit, :update]
 
   namespace :admin do
     get 'dashboard', to: 'dashboard#index', as: :dashboard
-    resources :categories
+    resources :categories do
+      delete 'images/:id', to: 'categories#remove_image', as: :image
+    end
     resources :products do
       delete 'delete_image', on: :member
     end
     resources :users
     resources :product_imports, only: [:index, :new, :create, :show]
+    resources :company_profiles, only: [:new, :create, :edit, :update]
     
     # Admin quotes routes
     resources :quotes do
+      resources :quote_items, only: [:update]
       member do
         post :approve
         post :reject
         post :assign
+        post :add_product
+        post :remove_product
+        get :download_csv
+      end
+    end
+    
+    # Admin orders routes
+    resources :orders do
+      member do
+        post :ship
+        post :deliver
+        post :cancel
       end
     end
     

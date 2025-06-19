@@ -24,5 +24,11 @@ class StaticPagesController < ApplicationController
   end
 
   def home6
+    @categories = Category.visible
+                         .where(parent_id: nil)
+                         .order(display_order: :asc, name: :asc)
+  end
+
+  def help
   end
 end

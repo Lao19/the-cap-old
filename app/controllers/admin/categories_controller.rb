@@ -1,5 +1,6 @@
 class Admin::CategoriesController < Admin::BaseController
   before_action :set_category, only: [:show, :edit, :update, :destroy]
+  before_action :set_category_for_image, only: [:remove_image]
   
   def index
     @categories = Category.root_categories.order(display_order: :asc, name: :asc)
@@ -56,13 +57,27 @@ class Admin::CategoriesController < Admin::BaseController
     end
   end
   
+  def remove_image
+    image = @category.images.find_by(id: params[:id])
+    if image
+      image.purge
+      redirect_to admin_category_path(@category), notice: "Image was successfully removed."
+    else
+      redirect_to admin_category_path(@category), alert: "Image could not be found."
+    end
+  end
+  
   private
   
   def set_category
     @category = Category.find(params[:id])
   end
+
+  def set_category_for_image
+    @category = Category.find(params[:category_id])
+  end
   
   def category_params
-    params.require(:category).permit(:name, :parent_id, :is_visible, :display_order, :meta_title, :meta_description)
+    params.require(:category).permit(:name, :parent_id, :is_visible, :display_order, :meta_title, :meta_description, images: [])
   end
 end 

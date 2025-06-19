@@ -23,7 +23,7 @@
                         <th>Product</th>
                         <th>Specifications</th>
                         <th>Quantity</th>
-                        <% if @quote.under_review? || @quote.approved? %>
+                        <% if @quote.under_review? || @quote.approved? || @quote.converted_to_order? %>
                           <th>Unit Price</th>
                           <th>Total</th>
                         <% end %>
@@ -35,14 +35,14 @@
                           <td><%= item.product.sku %></td>
                           <td><%= item.product.specifications %></td>
                           <td><%= item.quantity %></td>
-                          <% if @quote.under_review? || @quote.approved? %>
+                          <% if @quote.under_review? || @quote.approved? || @quote.converted_to_order? %>
                             <td><%= number_to_currency(item.price || 0) %></td>
                             <td><%= number_to_currency((item.price || 0) * item.quantity) %></td>
                           <% end %>
                         </tr>
                       <% end %>
                     </tbody>
-                    <% if @quote.under_review? || @quote.approved? %>
+                    <% if @quote.under_review? || @quote.approved? || @quote.converted_to_order? %>
                       <tfoot>
                         <tr>
                           <td colspan="4" class="text-end"><strong>Total:</strong></td>
@@ -82,6 +82,18 @@
                       <i class="bi bi-x-lg"></i> Decline Quote
                     <% end %>
                   </div>
+                <% elsif @quote.approved? && !@quote.order.present? %>
+                  <div class="mt-4">
+                    <%= button_to create_order_quote_path(@quote), method: :post, class: "btn btn-primary w-100", data: { turbo_confirm: "Are you sure you want to create an order from this quote?" } do %>
+                      <i class="bi bi-cart-check"></i> Create Order
+                    <% end %>
+                  </div>
+                <% elsif @quote.converted_to_order? %>
+                  <div class="mt-4">
+                    <%= link_to order_path(@quote.order), class: "btn btn-info w-100" do %>
+                      <i class="bi bi-box-seam"></i> View Order
+                    <% end %>
+                  </div>
                 <% end %>
               </div>
             </div>
@@ -92,6 +104,10 @@
               </div>
               <div class="card-body">
                 <dl class="row mb-0">
+                  <dt class="col-sm-4">Customer ID</dt>
+                  <dd class="col-sm-8">
+                    <%= @quote.user.company_identifier.present? ? @quote.user.company_identifier : @quote.user.email %>
+                  </dd>
                   <dt class="col-sm-4">Company</dt>
                   <dd class="col-sm-8"><%= @quote.company_profile.company_name %></dd>
 

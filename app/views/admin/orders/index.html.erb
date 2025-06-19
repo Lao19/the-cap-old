@@ -1,0 +1,192 @@
+<div class="container-fluid">
+  <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Orders</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+      <div class="btn-group me-2">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#filterModal">
+          <i class="bi bi-funnel"></i> Filter
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="row mb-3">
+    <div class="col-12">
+      <%= form_with url: admin_orders_path, method: :get, class: "d-flex gap-2" do |f| %>
+        <div class="input-group">
+          <%= f.text_field :search, 
+              class: "form-control", 
+              placeholder: "Search by reference number, company name, or customer email...",
+              value: params[:search] %>
+          <button class="btn btn-outline-secondary" type="submit">
+            <i class="bi bi-search"></i>
+          </button>
+        </div>
+        <% if params[:search].present? %>
+          <%= link_to "Clear Search", admin_orders_path(request.parameters.except(:search)), class: "btn btn-outline-secondary" %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body">
+          <% if @orders.any? %>
+            <div class="table-responsive">
+              <table class="table table-striped table-hover">
+                <thead>
+                  <tr>
+                    <th>Reference</th>
+                    <th>Company</th>
+                    <th>Customer</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Total</th>
+                    <th>Assigned To</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% @orders.each do |order| %>
+                    <tr>
+                      <td><%= link_to order.reference_number, admin_order_path(order) %></td>
+                      <td><%= order.company_profile.company_name %></td>
+                      <td>
+                        <%= link_to order.user.email, admin_user_path(order.user), class: "text-decoration-none" %>
+                      </td>
+                      <td><span class="badge bg-<%= order.status_color %>"><%= order.status.titleize %></span></td>
+                      <td><%= order.created_at.strftime("%B %d, %Y") %></td>
+                      <td><%= number_to_currency(order.total) %></td>
+                      <td>
+                        <% if order.assigned_employee %>
+                          <%= link_to order.assigned_employee.email, admin_user_path(order.assigned_employee), class: "text-decoration-none" %>
+                        <% else %>
+                          <span class="text-muted">Unassigned</span>
+                        <% end %>
+                      </td>
+                      <td>
+                        <div class="btn-group">
+                          <%= link_to admin_order_path(order), class: "btn btn-sm btn-outline-primary" do %>
+                            <i class="bi bi-eye"></i>
+                          <% end %>
+                          <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown">
+                            <span class="visually-hidden">Toggle Dropdown</span>
+                          </button>
+                          <ul class="dropdown-menu">
+                            <% if order.processing? %>
+                              <li>
+                                <%= button_to ship_admin_order_path(order), method: :post, class: "dropdown-item text-info" do %>
+                                  <i class="bi bi-truck"></i> Mark as Shipped
+                                <% end %>
+                              </li>
+                            <% end %>
+                            <% if order.shipped? %>
+                              <li>
+                                <%= button_to deliver_admin_order_path(order), method: :post, class: "dropdown-item text-success" do %>
+                                  <i class="bi bi-check-circle"></i> Mark as Delivered
+                                <% end %>
+                              </li>
+                            <% end %>
+                            <% if order.can_be_cancelled? %>
+                              <li>
+                                <%= button_to cancel_admin_order_path(order), method: :post, class: "dropdown-item text-danger", data: { turbo_confirm: "Are you sure you want to cancel this order?" } do %>
+                                  <i class="bi bi-x-circle"></i> Cancel Order
+                                <% end %>
+                              </li>
+                            <% end %>
+                          </ul>
+                        </div>
+                      </td>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Custom Pagination -->
+            <% if @total_pages > 1 %>
+              <nav aria-label="Order pagination" class="mt-4">
+                <ul class="pagination justify-content-center">
+                  <li class="page-item <%= @page <= 1 ? 'disabled' : '' %>">
+                    <%= link_to admin_orders_path(request.parameters.merge(page: @page - 1)), class: "page-link", aria: { label: "Previous" } do %>
+                      <span aria-hidden="true">&laquo;</span>
+                    <% end %>
+                  </li>
+                  
+                  <% (1..@total_pages).each do |page_num| %>
+                    <% if page_num == 1 || page_num == @total_pages || (@page - 2..@page + 2).include?(page_num) %>
+                      <li class="page-item <%= page_num == @page ? 'active' : '' %>">
+                        <%= link_to page_num, admin_orders_path(request.parameters.merge(page: page_num)), class: "page-link" %>
+                      </li>
+                    <% elsif page_num == 2 && @page > 4 || page_num == @total_pages - 1 && @page < @total_pages - 3 %>
+                      <li class="page-item disabled">
+                        <span class="page-link">...</span>
+                      </li>
+                    <% end %>
+                  <% end %>
+                  
+                  <li class="page-item <%= @page >= @total_pages ? 'disabled' : '' %>">
+                    <%= link_to admin_orders_path(request.parameters.merge(page: @page + 1)), class: "page-link", aria: { label: "Next" } do %>
+                      <span aria-hidden="true">&raquo;</span>
+                    <% end %>
+                  </li>
+                </ul>
+              </nav>
+            <% end %>
+          <% else %>
+            <div class="alert alert-info">
+              No orders found. <%= link_to "Clear filters", admin_orders_path %> or adjust your search criteria.
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Filter Modal -->
+<div class="modal fade" id="filterModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Filter Orders</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <%= form_with url: admin_orders_path, method: :get do |f| %>
+        <div class="modal-body">
+          <div class="mb-3">
+            <%= f.label :status, "Status", class: "form-label" %>
+            <%= f.select :status, Order.statuses.keys.map { |s| [s.titleize, s] }, { include_blank: "All Statuses", selected: params[:status] }, class: "form-select" %>
+          </div>
+          
+          <div class="mb-3">
+            <%= f.label :assigned_to, "Assigned To", class: "form-label" %>
+            <%= f.collection_select :assigned_to, @employees, :id, :email, { include_blank: "All Employees", selected: params[:assigned_to] }, class: "form-select" %>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="mb-3">
+                <%= f.label :date_from, "From Date", class: "form-label" %>
+                <%= f.date_field :date_from, value: params[:date_from], class: "form-control" %>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <%= f.label :date_to, "To Date", class: "form-label" %>
+                <%= f.date_field :date_to, value: params[:date_to], class: "form-control" %>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <%= link_to "Clear Filters", admin_orders_path, class: "btn btn-secondary" %>
+          <%= f.submit "Apply Filters", class: "btn btn-primary" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div> 

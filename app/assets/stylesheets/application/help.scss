@@ -1,0 +1,25 @@
+.help-page {
+    background-color: #f8f9fa;
+  }
+
+  .accordion-button:not(.collapsed) {
+    background-color: var(--bs-primary);
+    color: white;
+  }
+
+  .accordion-button:focus {
+    box-shadow: none;
+    border-color: rgba(0,0,0,.125);
+  }
+
+  .contact-method {
+    font-size: 1.1rem;
+  }
+
+  .contact-method i {
+    font-size: 1.25rem;
+  }
+
+  .support-hours {
+    border: 1px solid #dee2e6;
+  }

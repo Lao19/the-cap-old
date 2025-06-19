@@ -1,11 +1,14 @@
 class QuotesController < ApplicationController
   before_action :authenticate_user!
   before_action :set_cart, only: [:new, :create]
-  before_action :set_quote, only: [:show, :destroy, :accept, :decline]
+  before_action :set_quote, only: [:show, :destroy, :accept, :decline, :create_order]
   before_action :require_company_profile, only: [:new, :create]
 
   def index
-    @quotes = current_user.quotes.includes(:company_profile).order(created_at: :desc)
+    @quotes = current_user.quotes
+                        .includes(:company_profile)
+                        .where.not(status: :draft)
+                        .order(created_at: :desc)
   end
 
   def show
@@ -39,7 +42,7 @@ class QuotesController < ApplicationController
       # Clear the cart
       @cart.cart_items.destroy_all
 
-      redirect_to quote_path(@quote), notice: "Quote was successfully created."
+      redirect_to root_path, notice: "Your quote was successfully created."
     else
       @company_profile = current_user.company_profile || current_user.build_company_profile
       render :new, status: :unprocessable_entity
@@ -69,6 +72,18 @@ class QuotesController < ApplicationController
     end
   end
 
+  def create_order
+    if @quote.can_be_converted_to_order?
+      if @quote.convert_to_order
+        redirect_to order_path(@quote.order), notice: 'Order was successfully created from quote.'
+      else
+        redirect_to @quote, alert: 'Unable to create order from quote.'
+      end
+    else
+      redirect_to @quote, alert: 'Quote cannot be converted to order at this time.'
+    end
+  end
+
   private
 
   def set_cart
@@ -77,6 +92,9 @@ class QuotesController < ApplicationController
 
   def set_quote
     @quote = current_user.quotes.find(params[:id])
+    if @quote.draft?
+      redirect_to quotes_path, alert: 'This quote is not available for viewing.'
+    end
   end
 
   def require_company_profile

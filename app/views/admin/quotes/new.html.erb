@@ -1,0 +1,62 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">New Quote</h1>
+        <%= link_to admin_quotes_path, class: "btn btn-outline-secondary" do %>
+          <i class="bi bi-arrow-left"></i> Back to Quotes
+        <% end %>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <%= form_with model: [:admin, @quote], local: true do |f| %>
+            <% if @quote.errors.any? %>
+              <div class="alert alert-danger">
+                <h4><%= pluralize(@quote.errors.count, "error") %> prohibited this quote from being saved:</h4>
+                <ul>
+                  <% @quote.errors.full_messages.each do |msg| %>
+                    <li><%= msg %></li>
+                  <% end %>
+                </ul>
+              </div>
+            <% end %>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <%= f.label :user_id, "Customer", class: "form-label" %>
+                  <%= f.collection_select :user_id, @customers, :id, :email, { prompt: "Select a customer" }, class: "form-select", required: true %>
+                </div>
+
+                <div class="mb-3">
+                  <%= f.label :assigned_employee_id, "Assigned Employee", class: "form-label" %>
+                  <%= f.collection_select :assigned_employee_id, @employees, :id, :email, { prompt: "Select an employee" }, class: "form-select", required: true %>
+                </div>
+
+                <div class="mb-3">
+                  <%= f.label :priority, "Priority", class: "form-label" %>
+                  <%= f.select :priority, Quote.priorities.keys.map { |p| [p.titleize, p] }, {}, class: "form-select" %>
+                </div>
+
+                <div class="mb-3">
+                  <%= f.label :expiration_date, "Expiration Date", class: "form-label" %>
+                  <%= f.date_field :expiration_date, class: "form-control", required: true %>
+                </div>
+
+                <div class="mb-3">
+                  <%= f.label :internal_notes, "Internal Notes", class: "form-label" %>
+                  <%= f.text_area :internal_notes, class: "form-control", rows: 3 %>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <%= f.submit "Create Quote", class: "btn btn-primary" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

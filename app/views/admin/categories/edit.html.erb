@@ -51,6 +51,24 @@
               <%= form.text_area :meta_description, class: "form-control", rows: 3 %>
             </div>
 
+            <div class="mb-3">
+              <%= form.label :images, class: "form-label" %>
+              <%= form.file_field :images, multiple: true, class: "form-control", accept: "image/*" %>
+              <% if @category.images.attached? %>
+                <div class="mt-2">
+                  <% @category.images.each do |image| %>
+                    <div class="d-inline-block me-2 mb-2">
+                      <%= image_tag image.variant(:thumb), class: "img-thumbnail" %>
+                      <%= link_to "Remove", admin_category_image_path(@category, image), 
+                          method: :delete, 
+                          class: "btn btn-sm btn-danger position-absolute top-0 end-0 m-1",
+                          data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+                    </div>
+                  <% end %>
+                </div>
+              <% end %>
+            </div>
+
             <div class="d-grid">
               <%= form.submit "Update Category", class: "btn btn-primary" %>
             </div>

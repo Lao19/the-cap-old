@@ -1,4 +1,6 @@
 class CatalogController < ApplicationController
+  helper_method :filter_params
+
   def index
     # Start with all active products for sidebar options
     @products = Product.active
@@ -8,7 +10,7 @@ class CatalogController < ApplicationController
       search_term = "%#{params[:search]}%"
       @products = @products.where("sku LIKE ? OR description LIKE ? OR short_description LIKE ?", 
                                  search_term, search_term, search_term)
-      @products_by_length = @products.order(:length).page(params[:page]).per(25)
+      @products_by_length = @products.order(:sku).page(params[:page]).per(25)
       @breadcrumb_parents = []
       return
     end
@@ -88,17 +90,11 @@ class CatalogController < ApplicationController
       @available_options[:thread_lengths] = @products.distinct.pluck(:thread_length_str).compact.sort
     end
 
-    # If we have any filters selected, show the product list
-    if params[:measurement_system].present? || params[:diameter].present? || params[:length].present? || 
-       params[:thread_length].present? || params[:material_id].present? || params[:material_grade_id].present? ||
-       params[:thread_type_id].present? || params[:head_type_id].present? || params[:point_type_id].present? ||
-       params[:finish_id].present? || params[:drive_type_id].present?
-      
-      @products_by_length = @products.order(:length).page(params[:page]).per(25)
-      @breadcrumb_parents = []
-    end
+    # Always show products by default
+    @products_by_length = @products.order(:sku).page(params[:page]).per(25)
+    @breadcrumb_parents = []
 
-    # Get categories for display when no filters are selected
+    # Get categories for the sidebar
     @categories = Category.visible
                          .where(parent_id: nil)
                          .order(display_order: :asc, name: :asc)
@@ -108,7 +104,8 @@ class CatalogController < ApplicationController
       format.turbo_stream do
         render turbo_stream: [
           turbo_stream.update("flash", partial: "shared/flash"),
-          turbo_stream.update("product_list", partial: "catalog/product_list")
+          turbo_stream.update("product_list", partial: "catalog/product_list"),
+          turbo_stream.update("filter_tags", partial: "shared/catalog/filter_tags")
         ]
       end
     end
@@ -133,7 +130,7 @@ class CatalogController < ApplicationController
     @products = Product.active
                       .joins(:product_categories)
                       .where(product_categories: { category_id: @category.id })
-                      .order(:length)
+                      .order(:sku)
     @products_by_length = @products.page(params[:page]).per(25)
 
     respond_to do |format|
@@ -178,7 +175,7 @@ class CatalogController < ApplicationController
                                 .where(product_categories: { category_id: @category.id })
                                 .where.not(id: @product.id)
                                 .limit(5)
-                                .order(:length)
+                                .order(:sku)
     else
       @related_products = []
     end
@@ -311,10 +308,11 @@ class CatalogController < ApplicationController
 
   def filter_params
     params.permit(
+      :search,
       :measurement_system,
+      :diameter,
       :length,
       :thread_length,
-      :diameter,
       :material_id,
       :material_grade_id,
       :thread_type_id,
@@ -322,8 +320,8 @@ class CatalogController < ApplicationController
       :point_type_id,
       :finish_id,
       :drive_type_id,
-      :commit
-    ).reject { |_, v| v.blank? }
+      :page
+    )
   end
 
   def filter_products
@@ -351,7 +349,7 @@ class CatalogController < ApplicationController
     # Log the SQL query for debugging
     Rails.logger.debug "Filter SQL: #{products.to_sql}"
 
-    products.order(:length)
+    products.order(:sku)
   end
 
   def apply_filters(products)

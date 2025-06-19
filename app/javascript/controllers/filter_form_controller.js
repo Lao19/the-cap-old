@@ -78,10 +78,9 @@ export default class extends Controller {
     const url = `/catalog?${params.toString()}`
     console.log('Navigating to URL:', url)
     
-    // Use Turbo.visit with a frame target
+    // Use Turbo.visit without a frame target to update the entire page
     Turbo.visit(url, { 
-      action: "replace",
-      frame: "product_list"
+      action: "replace"
     })
 
     // Update all filter options after a short delay to ensure the product list is updated
