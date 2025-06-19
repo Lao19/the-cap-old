@@ -1,6 +1,70 @@
-.banner {
-  background-color: #f8f9fa;
-  padding: 2rem 0;
-  margin-bottom: 2rem;
-  border-bottom: 1px solid #e9ecef;
-} 
+.banner-container {
+  font-family: $font-family-base;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  margin-top: $spacing-sm; // 0.7rem -> 0.75rem ($spacing-sm)
+  margin-bottom: $spacing-md; // 1rem -> 1rem ($spacing-md)
+  padding: 0 $spacing-xl; // 20px -> 20px ($spacing-xl)
+  width: fit-content;
+  max-width: 100%;
+}
+
+.breadcrumbs {
+  border: $border-width-sm solid $color-gray-300;
+  border-radius: $border-radius-sm;
+  display: inline-flex;
+  overflow: hidden;
+  flex-wrap: wrap;
+}
+
+.breadcrumbs__item {
+  // Incluye el mixin para los estilos base del ítem
+  @include breadcrumb-item-base;
+
+  &:hover,
+  &:focus {
+    background: $color-gray-300; // #edf1f5 -> un gris claro de tu paleta
+    color: $color-brand-secondary;
+  }
+
+  &.is-active {
+    background: $color-gray-300; // #edf1f5
+    pointer-events: none;
+  }
+
+  // Pseudo-elementos para las flechas
+  &:after {
+    // Incluye el mixin para la flecha, pasando el color de fondo y offset
+    @include breadcrumb-arrow($color-white, 0);
+  }
+
+  &:before {
+    // Incluye el mixin para la flecha, pasando el color del borde y offset
+    @include breadcrumb-arrow($color-gray-500, $border-width-sm); // Usamos $border-width-sm para el 1px de offset
+    z-index: 0; // Asegura que la sombra del borde esté debajo de la flecha principal
+  }
+
+  // Ocultar las flechas en el último elemento
+  &:last-child {
+    &:after,
+    &:before {
+      display: none;
+    }
+  }
+}
+
+/* Responsive text y padding para los ítems del breadcrumb */
+@media all and (max-width: 1000px) {
+  .breadcrumbs__item {
+    font-size: 12px;
+    padding: $spacing-xs $spacing-md; // 0.5em -> 0.5rem ($spacing-xs), 1em -> 1rem ($spacing-md)
+  }
+}
+
+@media all and (max-width: 710px) {
+  .breadcrumbs__item {
+    font-size: 10px;
+    padding: $spacing-xxs $spacing-sm; // 0.4em -> 0.25rem ($spacing-xxs), 0.8em -> 0.75rem ($spacing-sm)
+  }
+}
