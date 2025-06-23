@@ -1,8 +1,58 @@
 // Styles for the header component 
-.navbar-brand {
-    font-weight: bold;
+header {
+  font-family: $font-family-base;
+  position: sticky;
+  top: 0;
+  font-size: 6;
+  font-weight: 600;
+  z-index: 1030;
+} 
+
+.navbar-toggler {
+  color: $color-brand-primary;
+  border: none;
 }
 
-.navbar-brand .text-primary {
-    color: #0d6efd !important;
-} 
+.logo-img {
+  width: 120px;
+  height: auto;
+  transition: transform var(--transition-speed) ease;
+}
+
+.nav-link {
+  color: $color-brand-primary;
+  padding: $spacing-sm $spacing-lg;
+  @include nav-link-underline-hover-effect($color-brand-primary, $border-width-md);
+}
+
+.nav-user {
+  background-color: $color-brand-primary;
+}
+.nav-link-user {
+  padding: $spacing-sm $spacing-lg;
+  @include nav-link-underline-hover-effect($color-white, $border-width-md);
+}
+
+
+.offcanvas {
+  background-color: $color-gray-soft;
+}
+.offcanvas-header {
+  background-color: $color-brand-primary;
+}
+.offcanvas-title {
+  color: $color-white;
+  font-weight: bold;
+}
+.offcanvas-welcome {
+  color: $color-brand-primary;
+  font-weight: bold;
+}
+.offcanvas-cart {
+  position: relative;
+  right: 1;
+}
+
+
+
+

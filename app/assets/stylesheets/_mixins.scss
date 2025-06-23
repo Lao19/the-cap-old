@@ -3,13 +3,12 @@
 // Mixin para estilos base de los ítems del breadcrumb
 @mixin breadcrumb-item-base {
   background: $color-white;
-  color: $color-brand-secondary;
-  padding: $spacing-sm $spacing-md;
+  color: $color-brand-primary;
+  padding: $spacing-sm;
   position: relative;
   text-decoration: none;
   transition: background $transition-speed-base linear, color $transition-speed-base linear;
-  font-size: 14px;
-  font-weight: lighter;
+  font-size: 0.75rem;
   display: flex;
   align-items: center;
 }
@@ -41,3 +40,110 @@
   }
 }
 
+// Mixin para estilos base de botón
+@mixin button-base {
+  display: inline-flex; 
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-xs $spacing-md;
+  border-radius: 50px; 
+  font-family: $font-family-base;
+  font-size: 1rem; 
+  font-weight: 500; 
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all $transition-speed-base $transition-timing-function;
+  border: $border-width-md solid transparent;
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 $border-width-sm rgba($color-brand-primary, 0.5);
+  }
+}
+
+// Mixin para generar variantes de botón (colores y estados)
+@mixin button-variant($bg-color, $text-color, $border-color: $bg-color) {
+  background-color: $bg-color;
+  color: $text-color;
+  border-color: $border-color;
+
+  &:hover,
+  &:focus {
+    background-color: lighten($bg-color, 5%); 
+    color: $text-color;
+    transform: translateY(-2px);
+    border-color: darken($border-color, 10%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  // Si quieres un estado activo/click
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    background-color: darken($bg-color, 5%);
+    border-color: darken($border-color, 15%);
+  }
+
+  // Estado deshabilitado
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+// Mixin para tamaños de botón
+@mixin button-size($padding-y, $padding-x, $font-size) {
+  padding: $padding-y $padding-x;
+  font-size: $font-size;
+}
+
+// Mixin para efecto de subrayado en hover para elementos de navegación (nav-link)
+@mixin nav-link-underline-hover-effect(
+  $line-color: $color-gray-soft, 
+  $line-height: 5px,
+  $text-hover-color: $color-black,
+  $text-active-color: $text-hover-color,
+  $transform-y: 0px,
+  ) {
+    position: relative;
+    text-decoration: none;
+    transition: color $transition-speed-base $transition-timing-function;
+
+  // Estilos del subrayado
+  &::before {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: $line-height;
+    bottom: 0;
+    left: 50%;
+    background-color: $line-color;
+    transition: all $transition-speed-base $transition-timing-function;
+  }
+
+  // Efecto de hover: la línea se expande y el texto cambia de color
+  &:hover,
+  &:focus {
+    color: $text-hover-color;
+    outline: none;
+  }
+
+  &:hover::before {
+    width: 100%;
+    left: 0;
+  }
+
+  // Estado activo del hover
+  &.active {
+    color: $text-active-color;
+
+    &::before {
+      width: 100%;
+      left: 0;
+    }
+  }
+
+}

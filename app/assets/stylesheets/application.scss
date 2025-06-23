@@ -1,3 +1,12 @@
+// Tamaños de containers
+$container-max-widths: (
+  sm: 800px, // Cambia el ancho para pantallas pequeñas
+  md: 1000px, // Cambia el ancho para pantallas medianas
+  lg: 1200px, // Cambia el ancho para pantallas grandes
+  xl: 1400px, // Cambia el ancho para pantallas extra grandes
+  xxl: 1600px // Cambia el ancho para pantallas muy grandes
+);
+
 // Bootstrap and icons
 @import "bootstrap/scss/bootstrap";
 @import "bootstrap-icons/font/bootstrap-icons";
@@ -14,6 +23,8 @@
 @import "shared/footer";
 @import "shared/banner";
 @import "shared/flash";
+@import "shared/searchbar";
+@import "button";
 
 // Application-specific components
 @import "application/layout";
