@@ -3,20 +3,68 @@ header {
   font-family: $font-family-base;
   position: sticky;
   top: 0;
-  font-size: 6;
   font-weight: 600;
   z-index: 1030;
-} 
+  background-color: $color-white;
+  transition: all $transition-speed-base $transition-timing-function;
+  box-shadow: 0 2px 10px rgba($color-black, 0.1);
+
+  // Estilos cuando el usuario hace scroll
+  &.scrolled {
+    .navbar {
+      padding-top: $spacing-xs;
+      padding-bottom: $spacing-xs;
+    }
+
+    .logo-img {
+      width: 250px;
+      @media (max-width: 991.98px) {
+        width: 220px;
+      }
+      @media (max-width: 767.98px) {
+        width: 200px;
+      }
+      @media (max-width: 575.98px) {
+        width: 180px;
+      }
+    }
+  }
+}
 
 .navbar-toggler {
   color: $color-brand-primary;
   border: none;
 }
 
+.navbar-brand {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  margin-right: auto !important;
+  padding-left: $spacing-xs;
+}
+
 .logo-img {
-  width: 120px;
+  position: relative;
   height: auto;
-  transition: transform var(--transition-speed) ease;
+  transition: width $transition-speed-base $transition-timing-function;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  margin-right: 0;
+  /* Tamaño por defecto para pantallas grandes (desktop) */
+  width: 450px;
+  /* Reducir el tamaño en pantallas medianas (ej. tablets, laptops pequeñas) */
+  @media (max-width: 991.98px) {
+    width: 300px;
+    padding: 0.25rem !important;
+  }
+  /* Reducir aún más en pantallas más pequeñas (ej. móviles grandes y medianos) */
+  @media (max-width: 767.98px) {
+    width: 280px;
+  }
+  /* Reducir para pantallas de móviles muy pequeñas */
+  @media (max-width: 575.98px) {
+    width: 200px;
+  }
 }
 
 .nav-link {
@@ -27,6 +75,7 @@ header {
 
 .nav-user {
   background-color: $color-brand-primary;
+  box-shadow: 3;
 }
 .nav-link-user {
   padding: $spacing-sm $spacing-lg;

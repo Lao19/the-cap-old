@@ -8,7 +8,7 @@
   background-color: $color-brand-primary;
   color: $color-white;
   padding: $spacing-xs $spacing-lg; 
-  border-radius: 50px;
+  border-radius: 0px;
   font-size: small;
   font-weight: 600;
 }
@@ -23,7 +23,7 @@
 .btn-cart {
   @extend .btn;
   @include button-variant($color-brand-primary, $color-white);
-  border-radius: 20px;
+  border-radius: 0px;
   padding: $spacing-xxs $spacing-sm; 
 }
 
@@ -32,8 +32,16 @@
   @include button-variant($color-danger, $color-white, $color-danger);
   color: $color-white;
   padding: $spacing-xs $spacing-lg; 
-  border-radius: 50px;
+  border-radius: 0px;
   font-size: small;
+  font-weight: 600;
+}
+
+.btn-hero {
+  @extend .btn;
+  @include button-variant($color-gray-dark, $color-white, $color-white);
+  color: $color-white;
+  padding: $spacing-xs $spacing-lg; 
   font-weight: 600;
 }
 
