@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bienvenido a The Cap</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .header {
+      background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+      color: white;
+      padding: 30px;
+      text-align: center;
+      border-radius: 8px 8px 0 0;
+    }
+    .content {
+      background: #f8f9fa;
+      padding: 30px;
+      border-radius: 0 0 8px 8px;
+    }
+    .credentials {
+      background: white;
+      border: 2px solid #007bff;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    .btn {
+      display: inline-block;
+      background: #007bff;
+      color: white;
+      padding: 12px 24px;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+    .btn:hover {
+      background: #0056b3;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #6c757d;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>¡Bienvenido a The Cap!</h1>
+    <p>Tu cuenta ha sido aprobada</p>
+  </div>
+  
+  <div class="content">
+    <h2>Hola <%= @user.company_profile&.contact_name || @user.email %>,</h2>
+    
+    <p>¡Excelentes noticias! Tu solicitud de acceso al catálogo de tornillos de The Cap ha sido aprobada. Tu cuenta ha sido creada y ahora puedes acceder a nuestro extenso catálogo de productos y sistema de cotizaciones.</p>
+    
+    <div class="credentials">
+      <h3>Tus Credenciales de Acceso:</h3>
+      <p><strong>Correo Electrónico:</strong> <%= @user.email %></p>
+      <p><strong>Contraseña Temporal:</strong> <%= @temp_password %></p>
+      
+      <p><em>Por favor cambia tu contraseña después de tu primer inicio de sesión por seguridad.</em></p>
+    </div>
+    
+    <p>Ahora puedes:</p>
+    <ul>
+      <li>Explorar nuestro extenso catálogo de tornillos y hardware</li>
+      <li>Agregar productos a tu carrito</li>
+      <li>Enviar solicitudes de cotización para pedidos al por mayor</li>
+      <li>Gestionar el perfil de tu empresa</li>
+    </ul>
+    
+    <div style="text-align: center; margin: 30px 0;">
+      <a href="<%= root_url %>" class="btn">Iniciar Sesión en Tu Cuenta</a>
+    </div>
+    
+    <p>Si tienes alguna pregunta o necesitas ayuda, no dudes en contactar a nuestro equipo de soporte.</p>
+    
+    <p>Saludos cordiales,<br>
+    El Equipo de The Cap</p>
+  </div>
+  
+  <div class="footer">
+    <p>Este correo fue enviado a <%= @user.email %></p>
+    <p>© <%= Date.current.year %> The Cap. Todos los derechos reservados.</p>
+  </div>
+</body>
+</html> 

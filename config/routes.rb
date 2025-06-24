@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  get "applications/new"
+  get "applications/create"
   devise_for :users
   get 'home5', to: 'static_pages#home5'
   get 'home4', to: 'static_pages#home4'
@@ -7,6 +9,9 @@ Rails.application.routes.draw do
   get 'home', to: 'static_pages#home'
   get 'help', to: 'static_pages#help'
   root "static_pages#home6"
+
+  # Application routes
+  resources :applications, only: [:new, :create]
 
   # Catalog routes
   resources :catalog, only: [:index, :show] do
@@ -50,6 +55,8 @@ Rails.application.routes.draw do
   resource :company_profile, only: [:show, :edit, :update]
 
   namespace :admin do
+    get "applications/index"
+    get "applications/show"
     get 'dashboard', to: 'dashboard#index', as: :dashboard
     resources :categories do
       delete 'images/:id', to: 'categories#remove_image', as: :image
@@ -60,6 +67,14 @@ Rails.application.routes.draw do
     resources :users
     resources :product_imports, only: [:index, :new, :create, :show]
     resources :company_profiles, only: [:new, :create, :edit, :update]
+    
+    # Admin applications routes
+    resources :applications, only: [:index, :show] do
+      member do
+        post :approve
+        post :reject
+      end
+    end
     
     # Admin quotes routes
     resources :quotes do

@@ -9,11 +9,20 @@
                     <h1 class="display-4 fw-bold mb-4">Tu proveedor confiable de tornillos</h1>
                     <p class="lead mb-5">Busca en nuestro extenso catálogo, agrega productos y envía tu cotización con unos pocos clics. Hecho para velocidad y escala. Más de 20 años suministrando fijaciones — Solicita una cotización</p>
                     <div class="d-flex gap-3 flex-wrap">
-                        <%= link_to catalog_index_path, class: "btn btn-light px-4" do %>
-                            <i class="bi bi-grid-3x3-gap me-2"></i>Ver Catálogo
-                        <% end %>
-                        <%= link_to new_quote_path, class: "btn btn-outline-light px-4" do %>
-                            <i class="bi bi-file-earmark-text me-2"></i>Solicitar Cotización
+                        <% if user_signed_in? %>
+                            <%= link_to catalog_index_path, class: "btn btn-light px-4" do %>
+                                <i class="bi bi-grid-3x3-gap me-2"></i>Ver Catálogo
+                            <% end %>
+                            <%= link_to new_quote_path, class: "btn btn-outline-light px-4" do %>
+                                <i class="bi bi-file-earmark-text me-2"></i>Solicitar Cotización
+                            <% end %>
+                        <% else %>
+                            <%= link_to new_application_path, class: "btn btn-light px-4" do %>
+                                <i class="bi bi-person-plus me-2"></i>Solicitar Cuenta
+                            <% end %>
+                            <%= link_to catalog_index_path, class: "btn btn-outline-light px-4" do %>
+                                <i class="bi bi-grid-3x3-gap me-2"></i>Ver Catálogo
+                            <% end %>
                         <% end %>
                     </div>
                 </div>
