@@ -48,6 +48,6 @@ class Admin::UsersController < Admin::BaseController
   end
   
   def user_params
-    params.require(:user).permit(:email, :role, :password, :company_identifier)
+    params.require(:user).permit(:email, :role, :password, :company_identifier, :assigned_seller)
   end
 end 

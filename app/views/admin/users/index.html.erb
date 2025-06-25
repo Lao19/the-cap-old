@@ -13,6 +13,7 @@
               <th>Email</th>
               <th>Role</th>
               <th>Company Identifier</th>
+              <th>Assigned Seller</th>
               <th>Created</th>
               <th>Actions</th>
             </tr>
@@ -27,6 +28,7 @@
                   </span>
                 </td>
                 <td><%= user.company_identifier.presence || '-' %></td>
+                <td><%= user.assigned_seller.presence || '-' %></td>
                 <td><%= user.created_at.strftime("%b %d, %Y") %></td>
                 <td>
                   <div class="btn-group">
