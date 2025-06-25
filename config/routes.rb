@@ -58,7 +58,6 @@ Rails.application.routes.draw do
     get "applications/index"
     get "applications/show"
     get "dashboard", to: "dashboard#index", as: :dashboard
-
     resources :categories do
       delete "images/:id", to: "categories#remove_image", as: :image
     end
@@ -66,7 +65,6 @@ Rails.application.routes.draw do
       delete "delete_image", on: :member
     end
     resources :users
-
     resources :product_imports, only: [ :index, :new, :create, :show ]
     resources :company_profiles, only: [ :new, :create, :edit, :update ]
 

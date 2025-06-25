@@ -1,4 +1,5 @@
 class CatalogController < ApplicationController
+  before_action :authenticate_user!
   helper_method :filter_params
 
   def index

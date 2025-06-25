@@ -1,0 +1,29 @@
+¡Bienvenido a The Cap!
+Tu cuenta ha sido aprobada
+
+Hola <%= @user.company_profile&.contact_name || @user.email %>,
+
+¡Excelentes noticias! Tu solicitud de acceso al catálogo de tornillos de The Cap ha sido aprobada. Tu cuenta ha sido creada y ahora puedes acceder a nuestro extenso catálogo de productos y sistema de cotizaciones.
+
+Tus Credenciales de Acceso:
+Correo Electrónico: <%= @user.email %>
+Contraseña Temporal: <%= @temp_password %>
+
+Por favor cambia tu contraseña después de tu primer inicio de sesión por seguridad.
+
+Ahora puedes:
+- Explorar nuestro extenso catálogo de tornillos y hardware
+- Agregar productos a tu carrito
+- Enviar solicitudes de cotización para pedidos al por mayor
+- Gestionar el perfil de tu empresa
+
+Iniciar sesión en tu cuenta: <%= root_url %>
+
+Si tienes alguna pregunta o necesitas ayuda, no dudes en contactar a nuestro equipo de soporte.
+
+Saludos cordiales,
+El Equipo de The Cap
+
+---
+Este correo fue enviado a <%= @user.email %>
+© <%= Date.current.year %> The Cap. Todos los derechos reservados. 
