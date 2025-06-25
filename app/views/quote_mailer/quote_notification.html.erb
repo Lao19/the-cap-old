@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .header {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+        border-radius: 8px 8px 0 0;
+      }
+      .content {
+        background: #f8f9fa;
+        padding: 30px;
+        border-radius: 0 0 8px 8px;
+      }
+      .quote-details {
+        background: white;
+        border: 2px solid #28a745;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+      }
+      .customer-info {
+        background: #e9ecef;
+        border-radius: 8px;
+        padding: 15px;
+        margin: 15px 0;
+      }
+      .items-list {
+        background: white;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 15px;
+        margin: 15px 0;
+      }
+      .footer {
+        text-align: center;
+        margin-top: 30px;
+        color: #6c757d;
+        font-size: 14px;
+      }
+      .btn {
+        display: inline-block;
+        background: #28a745;
+        color: white;
+        padding: 12px 24px;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: bold;
+        margin: 10px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>Nueva Solicitud de Cotización</h1>
+      <p>Acción Requerida - Revisión de Cotización del Cliente</p>
+    </div>
+    
+    <div class="content">
+      <h2>Nueva Solicitud de Cotización Recibida</h2>
+      
+      <div class="quote-details">
+        <h3>Detalles de la Cotización</h3>
+        <p><strong>Número de Referencia:</strong> <%= @quote.reference_number %></p>
+        <p><strong>Fecha de Envío:</strong> <%= @quote.created_at.strftime("%d de %B de %Y a las %I:%M %p") %></p>
+        <p><strong>Estado:</strong> <span style="color: #007bff; font-weight: bold;">Enviada</span></p>
+        <p><strong>Número de Artículos:</strong> <%= @quote.quote_items.count %></p>
+      </div>
+      
+      <div class="customer-info">
+        <h3>Información del Cliente</h3>
+        <p><strong>Empresa:</strong> <%= @company.company_name %></p>
+        <p><strong>Contacto:</strong> <%= @company.contact_name %></p>
+        <p><strong>Correo Electrónico:</strong> <%= @customer.email %></p>
+        <p><strong>Teléfono:</strong> <%= @company.phone %></p>
+        <p><strong>Dirección:</strong> <%= @company.address %>, <%= @company.city %>, <%= @company.state %> <%= @company.zip_code %></p>
+      </div>
+      
+      <div class="items-list">
+        <h3>Artículos Solicitados</h3>
+        <table style="width: 100%; border-collapse: collapse;">
+          <thead>
+            <tr style="background: #f8f9fa;">
+              <th style="padding: 8px; text-align: left; border-bottom: 1px solid #dee2e6;">Producto</th>
+              <th style="padding: 8px; text-align: left; border-bottom: 1px solid #dee2e6;">SKU</th>
+              <th style="padding: 8px; text-align: center; border-bottom: 1px solid #dee2e6;">Cantidad</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @quote.quote_items.each do |item| %>
+              <tr>
+                <td style="padding: 8px; border-bottom: 1px solid #dee2e6;"><%= item.product.short_description || item.product.description %></td>
+                <td style="padding: 8px; border-bottom: 1px solid #dee2e6;"><%= item.product.sku %></td>
+                <td style="padding: 8px; text-align: center; border-bottom: 1px solid #dee2e6;"><%= item.quantity %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      
+      <p><strong>Notas del Cliente:</strong></p>
+      <p style="background: #f8f9fa; padding: 15px; border-radius: 6px; border-left: 4px solid #28a745;">
+        <%= @quote.notes.presence || "No se proporcionaron notas adicionales." %>
+      </p>
+      
+      <p>Se ha adjuntado un archivo CSV con los detalles de la cotización para tu conveniencia.</p>
+      
+      <p style="text-align: center;">
+        <a href="#" class="btn">Revisar Cotización en Panel de Administración</a>
+      </p>
+      
+      <p><strong>Próximos Pasos:</strong></p>
+      <ul>
+        <li>Revisar los requisitos del cliente</li>
+        <li>Verificar disponibilidad y precios de productos</li>
+        <li>Preparar una cotización competitiva</li>
+        <li>Contactar al cliente si se necesita información adicional</li>
+        <li>Actualizar el estado de la cotización en el panel de administración</li>
+      </ul>
+      
+      <p>Por favor responde a esta solicitud de cotización dentro de 24-48 horas para mantener nuestros altos estándares de servicio.</p>
+      
+      <p>Saludos cordiales,<br>
+      El Sistema de The Cap</p>
+    </div>
+    
+    <div class="footer">
+      <p>Esta notificación fue enviada a <%= @seller_email %></p>
+      <p>© <%= Date.current.year %> The Cap. Todos los derechos reservados.</p>
+    </div>
+  </body>
+</html> 
