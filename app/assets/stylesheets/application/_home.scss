@@ -14,6 +14,70 @@
     font-weight: 800;
 }
 
+.trust-stat-number {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 800;
+  color: $color-brand-primary;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+
+  @media (max-width: 767.98px) {
+    font-size: clamp(1.5rem, 8vw, 2.5rem);
+  }
+
+  @media (max-width: 575.98px) {
+    font-size: clamp(1.2rem, 9vw, 2rem);
+  }
+}
+
+.trust-stat-label {
+  // Tamaño de fuente base
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #495057;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+
+  // Reducir la etiqueta en pantallas más pequeñas si es necesario
+  @media (max-width: 767.98px) {
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 575.98px) {
+    font-size: 0.7rem;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     .category-card {

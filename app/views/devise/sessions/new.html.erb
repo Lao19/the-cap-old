@@ -1,15 +1,18 @@
-<%= render 'shared/page_banner', title: "Log In" %>
+<%= render 'shared/page_banner', title: "Iniciar sesión" %>
 
 <!-- Login Form Section -->
-<section class="py-5">
+<section class="pt-5 pb-0 login-section">
   <div class="container">
     <div class="login-container">
       <div class="card mb-4">
-        <div class="card-body p-4">
-          <h4 class="mb-4">Log in to your account</h4>
+        <div class="card-body pb-0">
+          <div class="login-text">
+            <h4 class="mb-4 login-title">¡Bienvenido!</h4>
+            <p class="login-subtitle">Ingresa con tu cuenta</p>
+          </div>
           
           <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-            <div class="mb-3">
+            <div class="mb-3 input-data">
               <%= f.label :email, class: "form-label" %>
               <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-envelope"></i></span>
