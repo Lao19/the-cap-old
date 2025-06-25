@@ -35,13 +35,23 @@
                             Desde tornillos en acero inoxidable hasta tuercas en bronce, tenemos todo para tus proyectos.
                         </p>
                         <div class="d-flex gap-3 flex-wrap">
-                            <%= link_to catalog_index_path, class: "btn btn-hero px-4" do %>
-                                <i class="bi bi-grid-3x3-gap me-2"></i>CATÁLOGO
-                            <% end %>
-                            <%= link_to new_quote_path, class: "btn btn-hero px-4" do %>
-                                <i class="bi bi-file-earmark-text me-2"></i>COTIZACIÓN
-                            <% end %>
+                            <% if user_signed_in? %>
+                              <%= link_to catalog_index_path, class: "btn btn-hero px-4" do %>
+                                  <i class="bi bi-grid-3x3-gap me-2"></i>Ver Catálogo
+                              <% end %>
+                              <%= link_to new_quote_path, class: "btn btn-hero px-4" do %>
+                                  <i class="bi bi-file-earmark-text me-2"></i>Solicitar Cotización
+                              <% end %>
+                          <% else %>
+                              <%= link_to new_application_path, class: "btn btn-hero px-4" do %>
+                                  <i class="bi bi-person-plus me-2"></i>Solicitar Cuenta
+                              <% end %>
+                              <%= link_to catalog_index_path, class: "btn btn-hero px-4" do %>
+                                  <i class="bi bi-grid-3x3-gap me-2"></i>Ver Catálogo
+                              <% end %>
+                          <% end %>
                         </div>
+
                     </div>
                 </div>
             </div>
