@@ -8,8 +8,8 @@ class CatalogController < ApplicationController
 
     # Apply search filter if present
     if params[:search].present?
-      search_term = "%#{params[:search]}%"
-      @products = @products.where("sku LIKE ? OR description LIKE ? OR short_description LIKE ?", 
+      search_term = "%#{params[:search].downcase}%"
+      @products = @products.where("LOWER(sku) LIKE ? OR LOWER(description) LIKE ? OR LOWER(short_description) LIKE ?", 
                                  search_term, search_term, search_term)
       @products_by_length = @products.order(:sku).page(params[:page]).per(25)
       @breadcrumb_parents = []
