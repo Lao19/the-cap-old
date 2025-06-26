@@ -8,7 +8,7 @@
       <div class="col-md-8">
         <div class="card">
           <div class="card-body p-4">
-            <h4 class="mb-4">Edit Account Information</h4>
+            <h4 class="mb-4">Account Settings</h4>
             
             <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
               <%= render "devise/shared/error_messages", resource: resource %>
@@ -17,15 +17,10 @@
                 <%= f.label :email, class: "form-label" %>
                 <div class="input-group">
                   <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-                  <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control" %>
+                  <%= f.email_field :email, value: resource.email, disabled: true, class: "form-control" %>
                 </div>
+                <small class="text-muted">Email address cannot be changed</small>
               </div>
-
-              <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-                <div class="alert alert-info">
-                  Currently waiting confirmation for: <%= resource.unconfirmed_email %>
-                </div>
-              <% end %>
 
               <div class="mb-3">
                 <%= f.label :password, class: "form-label" %>
@@ -57,7 +52,7 @@
               </div>
 
               <div class="d-grid">
-                <%= f.submit "Update Account", class: "btn btn-primary py-2" %>
+                <%= f.submit "Update Password", class: "btn btn-primary py-2" %>
               </div>
             <% end %>
 

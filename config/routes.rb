@@ -1,12 +1,12 @@
 Rails.application.routes.draw do
   get "applications/new"
   get "applications/create"
-  devise_for :users
-  # get 'home5', to: 'static_pages#home5'
-  # get 'home4', to: 'static_pages#home4'
-  # get 'home3', to: 'static_pages#home3'
-  # get 'home2', to: 'static_pages#home2'
-  # get 'home', to: 'static_pages#home'
+  devise_for :users, controllers: { registrations: "users/registrations" }
+  get "home5", to: "static_pages#home5"
+  get "home4", to: "static_pages#home4"
+  get "home3", to: "static_pages#home3"
+  get "home2", to: "static_pages#home2"
+  get "home", to: "static_pages#home"
   get "help", to: "static_pages#help"
   root "static_pages#home6"
 

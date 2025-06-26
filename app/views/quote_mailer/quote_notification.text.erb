@@ -1,0 +1,43 @@
+Nueva Solicitud de Cotización - The Cap
+========================================
+
+Nueva Solicitud de Cotización Recibida
+
+Detalles de la Cotización:
+- Número de Referencia: <%= @quote.reference_number %>
+- Fecha de Envío: <%= @quote.created_at.strftime("%d de %B de %Y a las %I:%M %p") %>
+- Estado: Enviada
+- Número de Artículos: <%= @quote.quote_items.count %>
+
+Información del Cliente:
+- Empresa: <%= @company.company_name %>
+- Contacto: <%= @company.contact_name %>
+- Correo Electrónico: <%= @customer.email %>
+- Teléfono: <%= @company.phone %>
+- Dirección: <%= @company.address %>, <%= @company.city %>, <%= @company.state %> <%= @company.zip_code %>
+
+Artículos Solicitados:
+<% @quote.quote_items.each do |item| %>
+- <%= item.product.short_description || item.product.description %> (SKU: <%= item.product.sku %>) - Cantidad: <%= item.quantity %>
+<% end %>
+
+Notas del Cliente:
+<%= @quote.notes.presence || "No se proporcionaron notas adicionales." %>
+
+Se ha adjuntado un archivo CSV con los detalles de la cotización para tu conveniencia.
+
+Próximos Pasos:
+- Revisar los requisitos del cliente
+- Verificar disponibilidad y precios de productos
+- Preparar una cotización competitiva
+- Contactar al cliente si se necesita información adicional
+- Actualizar el estado de la cotización en el panel de administración
+
+Por favor responde a esta solicitud de cotización dentro de 24-48 horas para mantener nuestros altos estándares de servicio.
+
+Saludos cordiales,
+El Sistema de The Cap
+
+---
+Esta notificación fue enviada a <%= @seller_email %>
+© <%= Date.current.year %> The Cap. Todos los derechos reservados. 

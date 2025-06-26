@@ -88,52 +88,72 @@
                             <th class="ps-0 border-0 bg-transparent">SKU</th>
                             <td class="border-0 bg-transparent"><%= @product.sku %></td>
                           </tr>
+                          <% if @product.material&.name.present? %>
                           <tr class="bg-transparent">
                             <th class="ps-0 bg-transparent">Material</th>
-                            <td class="bg-transparent"><%= @product.material&.name || '-' %></td>
+                            <td class="bg-transparent"><%= @product.material.name %></td>
                           </tr>
+                          <% end %>
+                          <% if @product.material_grade&.name.present? %>
                           <tr class="bg-transparent">
                             <th class="ps-0 bg-transparent">Material Grade</th>
-                            <td class="bg-transparent"><%= @product.material_grade&.name || '-' %></td>
+                            <td class="bg-transparent"><%= @product.material_grade.name %></td>
                           </tr>
+                          <% end %>
+                          <% if @product.thread_type&.name.present? %>
                           <tr class="bg-transparent">
                             <th class="ps-0 bg-transparent">Thread Type</th>
-                            <td class="bg-transparent"><%= @product.thread_type&.name || '-' %></td>
+                            <td class="bg-transparent"><%= @product.thread_type.name %></td>
                           </tr>
+                          <% end %>
+                          <% if @product.head_type&.name.present? %>
                           <tr class="bg-transparent">
                             <th class="ps-0 bg-transparent">Head Type</th>
-                            <td class="bg-transparent"><%= @product.head_type&.name || '-' %></td>
+                            <td class="bg-transparent"><%= @product.head_type.name %></td>
                           </tr>
+                          <% end %>
                         </tbody>
                       </table>
                     </div>
                     <div class="col-md-6">
                       <table class="table table-sm mb-0 bg-transparent">
                         <tbody>
+                          <% if @product.point_type&.name.present? %>
                           <tr class="bg-transparent">
                             <th class="ps-0 border-0 bg-transparent">Point Type</th>
-                            <td class="border-0 bg-transparent"><%= @product.point_type&.name || '-' %></td>
+                            <td class="border-0 bg-transparent"><%= @product.point_type.name %></td>
                           </tr>
+                          <% end %>
+                          <% if @product.finish&.name.present? %>
                           <tr class="bg-transparent">
                             <th class="ps-0 bg-transparent">Finish</th>
-                            <td class="bg-transparent"><%= @product.finish&.name || '-' %></td>
+                            <td class="bg-transparent"><%= @product.finish.name %></td>
                           </tr>
+                          <% end %>
+                          <% if @product.drive_type&.name.present? %>
                           <tr class="bg-transparent">
                             <th class="ps-0 bg-transparent">Drive Type</th>
-                            <td class="bg-transparent"><%= @product.drive_type&.name || '-' %></td>
+                            <td class="bg-transparent"><%= @product.drive_type.name %></td>
                           </tr>
+                          <% end %>
+                          <% if @product.length_str.present? %>
                           <tr class="bg-transparent">
                             <th class="ps-0 bg-transparent">Length</th>
-                            <td class="bg-transparent"><%= @product.length_str.presence || '-' %></td>
+                            <td class="bg-transparent"><%= @product.length_str %></td>
                           </tr>
+                          <% end %>
+                          <% if @product.thread_length_str.present? %>
                           <tr class="bg-transparent">
                             <th class="ps-0 bg-transparent">Thread Length</th>
-                            <td class="bg-transparent"><%= @product.thread_length_str.presence || '-' %></td>
+                            <td class="bg-transparent"><%= @product.thread_length_str %></td>
                           </tr>
+                          <% end %>
+                          <% if @product.diameter_str.present? %>
                           <tr class="bg-transparent">
                             <th class="ps-0 bg-transparent">Diameter</th>
-                            <td class="bg-transparent"><%= @product.diameter_str.presence || '-' %></td>
+                            <td class="bg-transparent"><%= @product.diameter_str %></td>
                           </tr>
+                          <% end %>
                         </tbody>
                       </table>
                     </div>

@@ -1,0 +1,29 @@
+Solicitud de Cotización Recibida - The Cap
+============================================
+
+Hola <%= @company.contact_name %>,
+
+Hemos recibido exitosamente tu solicitud de cotización <%= @quote.reference_number %> y nuestro equipo la está revisando actualmente.
+
+Resumen de la Cotización:
+- Número de Referencia: <%= @quote.reference_number %>
+- Fecha de Envío: <%= @quote.created_at.strftime("%d de %B de %Y") %>
+- Número de Artículos: <%= @quote.quote_items.count %>
+- Empresa: <%= @company.company_name %>
+
+¿Qué sigue?
+- Nuestro equipo de ventas revisará tu solicitud en 24-48 horas
+- Te proporcionaremos precios competitivos para todos los artículos
+- Recibirás una cotización detallada con precios y opciones de entrega
+- Nuestro equipo puede contactarte si necesitamos información adicional
+
+Si tienes alguna pregunta sobre tu solicitud de cotización, no dudes en contactarnos.
+
+¡Gracias por elegir The Cap para tus necesidades de hardware!
+
+Saludos cordiales,
+El Equipo de Ventas de The Cap
+
+---
+Este correo fue enviado a <%= @customer.email %>
+© <%= Date.current.year %> The Cap. Todos los derechos reservados. 

@@ -4,20 +4,20 @@
     <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
   </head>
   <body>
-    <h1>Your Quote has been Approved</h1>
+    <h1>Tu Cotización ha sido Aprobada</h1>
     
-    <p>Dear <%= @company.contact_name %>,</p>
+    <p>Estimado/a <%= @company.contact_name %>,</p>
     
-    <p>We are pleased to inform you that your quote request <%= @quote.reference_number %> has been approved.</p>
+    <p>Nos complace informarte que tu solicitud de cotización <%= @quote.reference_number %> ha sido aprobada.</p>
     
-    <h2>Quote Summary</h2>
+    <h2>Resumen de la Cotización</h2>
     <table>
       <thead>
         <tr>
-          <th>Product</th>
-          <th>Specifications</th>
-          <th>Quantity</th>
-          <th>Unit Price</th>
+          <th>Producto</th>
+          <th>Especificaciones</th>
+          <th>Cantidad</th>
+          <th>Precio Unitario</th>
           <th>Total</th>
         </tr>
       </thead>
@@ -40,14 +40,14 @@
       </tfoot>
     </table>
     
-    <p>This quote is valid until <%= @quote.expiration_date.strftime("%B %d, %Y") %>.</p>
+    <p>Esta cotización es válida hasta el <%= @quote.expiration_date.strftime("%d de %B de %Y") %>.</p>
     
-    <p>To proceed with your order, please visit the following link:</p>
-    <p><%= link_to "View Quote", quote_url(@quote) %></p>
+    <p>Para proceder con tu pedido, por favor visita el siguiente enlace:</p>
+    <p><%= link_to "Ver Cotización", quote_url(@quote) %></p>
     
-    <p>If you have any questions, please don't hesitate to contact us.</p>
+    <p>Si tienes alguna pregunta, no dudes en contactarnos.</p>
     
-    <p>Best regards,<br>
-    The Cap Team</p>
+    <p>Saludos cordiales,<br>
+    El Equipo de The Cap</p>
   </body>
 </html> 

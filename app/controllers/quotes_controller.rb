@@ -42,6 +42,9 @@ class QuotesController < ApplicationController
       # Clear the cart
       @cart.cart_items.destroy_all
 
+      # Send emails with error handling
+      send_quote_emails(@quote)
+
       redirect_to root_path, notice: "Your quote was successfully created."
     else
       @company_profile = current_user.company_profile || current_user.build_company_profile
@@ -100,6 +103,24 @@ class QuotesController < ApplicationController
   def require_company_profile
     unless current_user.company_profile
       redirect_to edit_company_profile_path(return_to: new_quote_path), alert: 'Please complete your company profile before creating a quote.'
+    end
+  end
+
+  def send_quote_emails(quote)
+    # Send confirmation email to customer
+    begin
+      QuoteMailer.quote_received(quote).deliver_later
+    rescue => e
+      Rails.logger.error "Failed to send quote received email for quote #{quote.reference_number}: #{e.message}"
+    end
+
+    # Send notification email to assigned seller (if assigned)
+    if current_user.assigned_seller.present?
+      begin
+        QuoteMailer.quote_notification(quote).deliver_later
+      rescue => e
+        Rails.logger.error "Failed to send quote notification email for quote #{quote.reference_number}: #{e.message}"
+      end
     end
   end
 
