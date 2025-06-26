@@ -12,37 +12,37 @@
           </div>
           
           <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+            <div class="mb-5 input-data">
+              <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control", required: true %>
+              <div class="underline"></div>
+              <%= f.label :email,"Correo electrónico", class: "form-label" %>
+            </div>
+
             <div class="mb-3 input-data">
-              <%= f.label :email, class: "form-label" %>
-              <div class="input-group">
-                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-                <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control", placeholder: "email@company.com" %>
-              </div>
+              <%= f.password_field :password, autocomplete: "current-password", class: "form-control", required: true %>
+              <div class="underline"></div>
+              <%= f.label :password, "Contraseña", class: "form-label" %>
             </div>
-            
-            <div class="mb-3">
-              <div class="d-flex justify-content-between">
-                <%= f.label :password, class: "form-label" %>
-                <% if devise_mapping.recoverable? %>
-                  <%= link_to "Forgot password?", new_password_path(resource_name), class: "text-decoration-none small" %>
-                <% end %>
-              </div>
-              <div class="input-group">
-                <span class="input-group-text"><i class="bi bi-lock"></i></span>
-                <%= f.password_field :password, autocomplete: "current-password", class: "form-control", placeholder: "Enter your password" %>
-              </div>
+
+            <div>
+              <% if devise_mapping.rememberable? %>
+                <div class="form-check mb-5">
+                  <%= f.check_box :remember_me, class: "form-check-input" %>
+                  <%= f.label :remember_me, "Recuérdame", class: "form-check-label" %>
+                </div>
+              <% end %>
             </div>
-            
-            <% if devise_mapping.rememberable? %>
-              <div class="form-check mb-3">
-                <%= f.check_box :remember_me, class: "form-check-input" %>
-                <%= f.label :remember_me, class: "form-check-label" %>
-              </div>
-            <% end %>
-            
-            <div class="d-grid">
-              <%= f.submit "Log In", class: "btn btn-primary py-2" %>
+
+            <div class="d-flex justify-content-center">
+              <%= f.submit "Iniciar sesión", class: "btn-auth align-items-center py-2 px-3" %>  
             </div>
+
+            <div class="d-flex justify-content-center mt-5 mb-3">
+              <%= f.label :password, class: "form-label  text-decoration-none", style: "display: none;" %>
+              <% if devise_mapping.recoverable? %>
+                <%= link_to "¿Olvidaste tu contraseña?", new_password_path(resource_name), class: "text text-decoration-none" %>
+              <% end %>
+            </div> 
           <% end %>
         </div>
       </div>
