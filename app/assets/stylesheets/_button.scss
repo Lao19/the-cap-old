@@ -45,3 +45,13 @@
   font-weight: 600;
 }
 
+.btn-session {
+  @extend .btn;
+  @include button-variant($color-brand-primary, $color-white);
+  background-color: $color-brand-primary;
+  color: $color-white;
+  padding: $spacing-xs $spacing-lg; 
+  border-radius: 0px;
+  font-size: medium;
+  font-weight: 600;
+}
