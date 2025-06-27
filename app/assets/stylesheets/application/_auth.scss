@@ -1,14 +1,27 @@
-.login-container {
-  max-width: 450px;
+.auth-section {
+  font-family: $font-family-base;
+  margin-bottom: 2rem;
+}
+
+.login-container, .application-container {
+  max-width: 550px;
   margin: 0 auto;
 }
 
+
 .card {
-  border-radius: 10px;
+  border-color: transparent;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 0px;
 }
 
 .form-control:focus {
   box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
-  border-color: #86b7fe;
+  border-color: $color-brand-primary;
 } 
+
+.recover:hover {
+  color: $color-brand-primary;
+  transition: all var($transition-speed-base) ease;
+  transform: translateY(-5px);
+}

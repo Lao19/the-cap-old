@@ -1,6 +1,76 @@
-.banner {
-  background-color: #f8f9fa;
-  padding: 2rem 0;
-  margin-bottom: 2rem;
-  border-bottom: 1px solid #e9ecef;
-} 
+.banner-container {
+  font-family: $font-family-base;
+  font-weight: 700;
+  flex-direction: column;
+  margin-top: $spacing-sm; 
+  margin-bottom: $spacing-md; 
+  width: fit-content;
+  max-width: 100%;
+  color: $color-brand-primary;
+}
+
+.breadcrumbs {
+  border: $border-width-sm solid $color-gray-soft; 
+  border-radius: $border-radius-sm;
+  display: inline-flex;
+  overflow: hidden;
+  flex-wrap: wrap;
+}
+
+.breadcrumbs__item {
+  @include breadcrumb-item-base;
+
+  &:hover,
+  &:focus {
+    background: $color-gray-soft; 
+    color: $color-brand-primary;
+
+    &:after {
+      background: $color-gray-soft; 
+    }
+
+    &:before {
+      background: $color-gray-soft; 
+    }
+  }
+
+  &.is-active {
+    background: $color-gray-soft;  
+    pointer-events: none;
+
+    &:after {
+      background: $color-gray-soft;
+    }
+
+    &:before {
+      background: $color-gray-soft;
+    }
+  }
+
+  // Pseudo-elementos iniciales
+  &:after {
+    @include breadcrumb-arrow($color-white, 0); 
+  }
+
+  &:before {
+    @include breadcrumb-arrow($color-gray-soft, $border-width-sm); 
+    z-index: 0; 
+  }
+
+  &:last-child {
+    &:after,
+    &:before {
+      display: none;
+    }
+  }
+
+  @media all and (max-width: 1000px) {
+    font-size: 12px;
+
+  }
+
+  @media all and (max-width: 710px) {
+    font-size: 10px;
+
+  }
+}

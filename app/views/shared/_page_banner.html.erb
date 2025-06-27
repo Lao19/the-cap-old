@@ -1,26 +1,17 @@
-<div class="banner">
-  <div class="container">
-    <h1 class="fw-bold mb-2"><%= title %></h1>
-    <nav aria-label="breadcrumb">
-      <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a href="<%= root_path %>" class="text-decoration-none">Home</a></li>
-        
-        <% if defined?(parents) && parents.is_a?(Array) && parents.any? %>
-          <% parents.each do |parent| %>
-            <li class="breadcrumb-item">
-              <a href="<%= parent[:path] %>" class="text-decoration-none"><%= parent[:title] %></a>
-            </li>
-          <% end %>
-        <% elsif defined?(parent_path) && defined?(parent_title) %>
-          <li class="breadcrumb-item">
-            <a href="<%= parent_path %>" class="text-decoration-none"><%= parent_title %></a>
-          </li>
-        <% elsif !defined?(hide_catalog) %>
-          <li class="breadcrumb-item"><a href="<%= catalog_index_path %>" class="text-decoration-none">Catalog</a></li>
+<div class="banner container">
+  <div class="banner-container align-items-left">
+    <nav aria-label="breadcrumb" class="breadcrumbs ">
+      <a href="<%= root_path %>" class="breadcrumbs__item">Inicio</a>
+
+      <% if defined?(parents) && parents.is_a?(Array) && parents.any? %>
+        <% parents.each do |parent| %>
+          <a href="<%= parent[:path] %>" class="breadcrumbs__item"><%= parent[:title] %></a>
         <% end %>
-        
-        <li class="breadcrumb-item active" aria-current="page"><%= title %></li>
-      </ol>
+      <% elsif defined?(parent_path) && defined?(parent_title) %>
+        <a href="<%= parent_path %>" class="breadcrumbs__item"><%= parent_title %></a>
+      <% end %>
+
+      <span class="breadcrumbs__item is-active"><%= title %></span>
     </nav>
   </div>
-</div> 
+</div>

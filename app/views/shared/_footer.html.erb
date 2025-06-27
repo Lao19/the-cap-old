@@ -2,13 +2,14 @@
     <div class="container">
         <div class="row align-items-center">
             <div class="col-md-6 mb-3 mb-md-0">
-                <h5 class="mb-2">
-                    <span class="text-primary fw-bold" style="font-size: 1.5rem;">Captain</span><span style="font-size: 1.5rem;">Fasteners</span>
-                </h5>
+                <%#+ Logo %>
+                <a class="navbar-brand" href="<%= root_path %>">
+                    <%= image_tag "logo5.png", class: "logo-footer", alt: "Tornillos El Capitan" %>
+                </a>
             </div>
             <div class="col-md-6 text-md-end">
                 <div class="text-light">
-                    <small><i class="bi bi-envelope me-1"></i>info@captainfasteners.com</small>
+                    <small><i class="bi bi-envelope me-1"></i>info@tornilloselcapitan.com</small>
                     <span class="mx-2">|</span>
                     <small><i class="bi bi-telephone me-1"></i>(123) 456-7890</small>
                 </div>
@@ -17,11 +18,11 @@
         <hr class="my-3 border-secondary">
         <div class="row align-items-center">
             <div class="col-md-6 text-center text-md-start">
-                <p class="mb-0 text-light">&copy; <%= Date.current.year %> CaptainFasteners. All rights reserved.</p>
+                <p class="mb-0 text-light">&copy; <%= Date.current.year %> Tornillos El Capitán. Todos los derechos reservados.</p>
             </div>
             <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
-                <a href="#" class="text-decoration-none text-light me-3">Privacy Policy</a>
-                <a href="#" class="text-decoration-none text-light">Terms of Service</a>
+                <a href="#" class="text-decoration-none text-light me-3">Políticas de privacidad</a>
+                <a href="#" class="text-decoration-none text-light">Términos de servicio</a>
             </div>
         </div>
     </div>

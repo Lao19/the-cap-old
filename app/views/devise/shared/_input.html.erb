@@ -1,0 +1,9 @@
+<div class="input-data <%= 'textarea' if input_type == 'textarea' %>">
+  <% if input_type == 'textarea' %>
+    <%= text_area_tag name, value, class: 'form-control', required: required, rows: rows, cols: cols, **input_html %>
+  <% else %>
+    <%= text_field_tag name, value, class: 'form-control', type: input_type, required: required, **input_html %>
+  <% end %>
+  <div class="underline"></div>
+  <%= label_tag name, label %>
+</div>

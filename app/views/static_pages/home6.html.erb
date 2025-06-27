@@ -2,72 +2,101 @@
 <div class="trusted-design">
     <!-- Hero Section -->
     <section class="hero-section position-relative">
-        <div class="hero-overlay"></div>
-        <div class="container position-relative">
-            <div class="row min-vh-75 align-items-center">
-                <div class="col-lg-8 text-white">
-                    <h1 class="display-4 fw-bold mb-4">Tu proveedor confiable de tornillos</h1>
-                    <p class="lead mb-5">Busca en nuestro extenso catálogo, agrega productos y envía tu cotización con unos pocos clics. Hecho para velocidad y escala. Más de 20 años suministrando fijaciones — Solicita una cotización</p>
-                    <div class="d-flex gap-3 flex-wrap">
-                        <% if user_signed_in? %>
-                            <%= link_to catalog_index_path, class: "btn btn-light px-4" do %>
-                                <i class="bi bi-grid-3x3-gap me-2"></i>Ver Catálogo
-                            <% end %>
-                            <%= link_to new_quote_path, class: "btn btn-outline-light px-4" do %>
-                                <i class="bi bi-file-earmark-text me-2"></i>Solicitar Cotización
-                            <% end %>
-                        <% else %>
-                            <%= link_to new_application_path, class: "btn btn-light px-4" do %>
-                                <i class="bi bi-person-plus me-2"></i>Solicitar Cuenta
-                            <% end %>
-                            <%= link_to catalog_index_path, class: "btn btn-outline-light px-4" do %>
-                                <i class="bi bi-grid-3x3-gap me-2"></i>Ver Catálogo
-                            <% end %>
-                        <% end %>
+
+        <%# + Esta es una solución momentánea, mientras encuentro como mover los estilos a su hoja de estilos correspondientes %>
+        <style>
+            .hero-section {
+                background: url('<%= asset_path("hero.png") %>') center/cover no-repeat;
+                min-height: 75vh;
+                position: relative;
+                padding: 7rem 0;
+                color: white;
+            }
+            .hero-overlay {
+                position: absolute;
+                left: 0;
+                right: 0;
+                height: 60%;
+                top: 50%;
+                transform: translateY(-50%);
+                background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.5) 100%);
+            }
+        </style>
+
+
+        <%# + HERO SECTION %>
+        <div class="hero-overlay ">
+            <div class="container overlay-hero-content position-relative">
+                <div class="row min-vh-75 align-items-center ">
+                    <div class="col-lg-8 text-white ">
+                        <h1 class="hero-title display-1 mb-4 ">SOMOS MAYORISTAS</h1>
+                        <p class="mb-5 fw-medium">
+                            Explora nuestra amplia gama de tornillos, tuercas y complementos de alta calidad. 
+                            Desde tornillos en acero inoxidable hasta tuercas en bronce, tenemos todo para tus proyectos.
+                        </p>
+                        <div class="d-flex gap-3 flex-wrap">
+                            <% if user_signed_in? %>
+                              <%= link_to catalog_index_path, class: "btn btn-hero px-4" do %>
+                                  <i class="bi bi-grid-3x3-gap me-2"></i>Ver Catálogo
+                              <% end %>
+                              <%= link_to new_quote_path, class: "btn btn-hero px-4" do %>
+                                  <i class="bi bi-file-earmark-text me-2"></i>Solicitar Cotización
+                              <% end %>
+                          <% else %>
+                              <%= link_to new_application_path, class: "btn btn-hero px-4" do %>
+                                  <i class="bi bi-person-plus me-2"></i>Solicitar Cuenta
+                              <% end %>
+                              <%= link_to catalog_index_path, class: "btn btn-hero px-4" do %>
+                                  <i class="bi bi-grid-3x3-gap me-2"></i>Ver Catálogo
+                              <% end %>
+                          <% end %>
+                        </div>
+
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Trust Indicators -->
+
+    <%# + TRUST SECTION %>
     <section class="py-4 mb-4 bg-light">
         <div class="container">
             <div class="trust-indicators p-3 rounded">
-                <div class="row align-items-center g-3">
-                    <div class="col-md-3 col-6 text-center">
+                <div class="row align-items-center g-3 flex-nowrap">
+                    <div class="col-md-3 col-auto text-center">
                         <div class="trust-stat">
-                            <div class="trust-stat-number" style="font-size: 3rem !important; font-weight: 800 !important; color: var(--bs-primary); line-height: 1; margin-bottom: 0.5rem; letter-spacing: -0.02em; text-shadow: 1px 1px 2px rgba(0,0,0,0.1);">38+</div>
-                            <div class="trust-stat-label" style="font-size: 0.95rem !important; font-weight: 600 !important; color: #495057; text-transform: uppercase; letter-spacing: 0.02em;">Años de Excelencia</div>
+                            <div class="trust-stat-number">38+</div>
+                            <div class="trust-stat-label">Años de Excelencia</div>
                         </div>
                     </div>
-                    <div class="col-md-3 col-6 text-center">
+                    <div class="col-md-3 col-auto text-center">
                         <div class="trust-stat">
-                            <div class="trust-stat-number" style="font-size: 3rem !important; font-weight: 800 !important; color: var(--bs-primary); line-height: 1; margin-bottom: 0.5rem; letter-spacing: -0.02em; text-shadow: 1px 1px 2px rgba(0,0,0,0.1);">15K+</div>
-                            <div class="trust-stat-label" style="font-size: 0.95rem !important; font-weight: 600 !important; color: #495057; text-transform: uppercase; letter-spacing: 0.02em;">Productos en Stock</div>
+                            <div class="trust-stat-number">15K+</div>
+                            <div class="trust-stat-label">Productos en Stock</div>
                         </div>
                     </div>
-                    <div class="col-md-3 col-6 text-center">
+                    <div class="col-md-3 col-auto text-center">
                         <div class="trust-stat">
-                            <div class="trust-stat-number" style="font-size: 3rem !important; font-weight: 800 !important; color: var(--bs-primary); line-height: 1; margin-bottom: 0.5rem; letter-spacing: -0.02em; text-shadow: 1px 1px 2px rgba(0,0,0,0.1);">5K+</div>
-                            <div class="trust-stat-label" style="font-size: 0.95rem !important; font-weight: 600 !important; color: #495057; text-transform: uppercase; letter-spacing: 0.02em;">Clientes Satisfechos</div>
+                            <div class="trust-stat-number">5K+</div>
+                            <div class="trust-stat-label">Clientes Satisfechos</div>
                         </div>
                     </div>
-                    <div class="col-md-3 col-6 text-center">
+                    <div class="col-md-3 col-auto text-center">
                         <div class="trust-stat">
-                            <div class="trust-stat-number" style="font-size: 3rem !important; font-weight: 800 !important; color: var(--bs-primary); line-height: 1; margin-bottom: 0.5rem; letter-spacing: -0.02em; text-shadow: 1px 1px 2px rgba(0,0,0,0.1);">99.9%</div>
-                            <div class="trust-stat-label" style="font-size: 0.95rem !important; font-weight: 600 !important; color: #495057; text-transform: uppercase; letter-spacing: 0.02em;">Entregas a Tiempo</div>
+                            <div class="trust-stat-number">99.9%</div>
+                            <div class="trust-stat-label">Entregas a Tiempo</div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
     </section>
 
     <!-- Main Content -->
     <div class="container">
         <!-- Popular Categories -->
         <section class="py-5 mb-5">
+            <h2>Explora nuestro amplio catálogo</h2>
             <div class="row row-cols-2 row-cols-md-4 g-3">
                 <% @categories.each do |category| %>
                     <div class="col">
@@ -126,157 +155,3 @@
         </section>
     </div>
 </div>
-
-<% content_for :styles do %>
-<style>
-    .trusted-design {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    }
-
-    .hero-section {
-        background: url('<%= asset_path("hero2.png") %>') center/cover no-repeat;
-        min-height: 75vh;
-        position: relative;
-        padding: 7rem 0;
-        color: white;
-    }
-
-    .hero-overlay {
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.6) 100%);
-    }
-
-    .category-card {
-        background: #fff;
-        padding: 2rem;
-        border: 1px solid #dee2e6;
-        border-radius: 0.5rem;
-        height: 100%;
-        transition: all 0.3s ease-in-out;
-        margin-bottom: 1rem;
-    }
-
-    .category-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    }
-
-    .category-card h3 {
-        font-size: 1.5rem !important;
-        color: #495057;
-        border-bottom: 1px solid #dee2e6;
-        padding-bottom: 1rem;
-        margin-bottom: 1.5rem;
-    }
-
-    .category-card ul li a {
-        color: #6c757d;
-        text-decoration: none;
-        font-size: 0.875rem;
-        transition: all 0.2s ease-in-out;
-    }
-
-    .category-card ul li a:hover {
-        color: var(--bs-primary);
-        padding-left: 0.25rem;
-    }
-
-    .contact-card, .quote-card {
-        background: #fff;
-        padding: 2rem;
-        border: 1px solid #dee2e6;
-        border-radius: 0.5rem;
-        height: 100%;
-        transition: all 0.3s ease-in-out;
-        margin-bottom: 1rem;
-    }
-
-    .contact-card:hover, .quote-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    }
-
-    .contact-card h3, .quote-card h3 {
-        font-size: 1.5rem !important;
-        margin-bottom: 1.5rem;
-    }
-
-    .contact-method {
-        color: #6c757d;
-        display: flex;
-        align-items: center;
-        font-size: 1.1rem;
-    }
-
-    .contact-method i {
-        color: var(--bs-primary);
-        font-size: 1.25rem;
-    }
-
-    .contact-method a {
-        color: var(--bs-primary);
-        transition: all 0.2s ease-in-out;
-    }
-
-    .contact-method a:hover {
-        color: #0056b3;
-        text-decoration: none !important;
-    }
-
-    .bg-light {
-        background-color: #f8f9fa !important;
-        width: 100%;
-        margin-left: 0;
-        margin-right: 0;
-    }
-
-    @media (max-width: 768px) {
-        .hero-section {
-            min-height: 60vh;
-            text-align: center;
-        }
-        
-        .category-card, .contact-card, .quote-card {
-            margin-bottom: 1rem;
-        }
-    }
-
-    .category-item {
-        transition: all 0.3s ease-in-out;
-        padding: 0.5rem;
-        border-radius: 0.5rem;
-    }
-
-    .category-item:hover {
-        background-color: #f8f9fa;
-        transform: translateY(-2px);
-    }
-
-    .category-image {
-        overflow: hidden;
-        border-radius: 0.5rem;
-    }
-
-    .category-image img {
-        width: 100%;
-        height: 120px;
-        object-fit: cover;
-        transition: transform 0.3s ease-in-out;
-        aspect-ratio: 4/3;
-    }
-
-    .category-item:hover .category-image img {
-        transform: scale(1.05);
-    }
-
-    .category-name {
-        font-size: 0.9rem;
-        font-weight: 600;
-        margin-top: 0.5rem;
-    }
-</style>
-<% end %> 

@@ -1,0 +1,126 @@
+.search-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  margin-left: 1rem;
+  position: relative;
+  overflow: hidden; 
+  transition: width $transition-speed-base $transition-timing-function;
+  font-size: 6;
+
+
+  .input-group {
+    display: flex;
+    width: auto;
+    position: relative;
+
+    .search-input {
+      width: 40px;
+      min-width: 40px; 
+      opacity: 0;
+      padding: $spacing-sm $spacing-lg;
+      border: $border-width-md solid transparent;
+      background: $color-white;
+      transition: width $transition-speed-base $transition-timing-function, 
+                  opacity ($transition-speed-base * 1.5) $transition-timing-function,
+                  padding $transition-speed-base $transition-timing-function,
+                  border-color $transition-speed-base $transition-timing-function;
+      z-index: 1;
+      box-sizing: border-box; 
+      border-radius: 0px;
+      cursor: pointer;
+
+      &:focus {
+        width: 350px; 
+        opacity: 1;
+        padding-right: $spacing-xxl;
+        outline: none;
+        border-color: $color-brand-primary; 
+        cursor: text; // Vuelve a ser cursor de texto cuando está enfocado
+      }
+    }
+
+    .search-btn {
+      @include button-base;
+      @include button-size($spacing-xs, $spacing-xs, 1rem);
+      background-color: transparent;
+      color: $color-brand-primary;
+      border: none;
+      border-radius: 0px;
+      position: relative; 
+      z-index: 2;
+      width: 40px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color $transition-speed-base $transition-timing-function, 
+                  color $transition-speed-base $transition-timing-function,
+                  transform $transition-speed-base $transition-timing-function,
+                  box-shadow $transition-speed-base $transition-timing-function;
+
+      .bi {
+        transition: transform $transition-speed-base $transition-timing-function;
+      }
+      &:hover {
+        background-color: $color-brand-primary;
+        color: $color-white;
+        box-shadow: 0 0 0 $border-width-md $color-white; 
+        .bi {
+          transform: scale(1.05); 
+        }
+      }
+    }
+  }
+}
+
+/* Comportamiento de búsqueda al hacer hover en el contenedor o enfocar el input */
+.search-form:hover .search-input {
+  width: 350px; 
+  opacity: 1; 
+  padding-right: $spacing-xxl; 
+}
+
+.search-form:hover .search-btn {
+  background-color: $color-brand-primary;
+  color: $color-white;
+  transform: none; 
+  box-shadow: none; 
+}
+
+/* Ajustes para móvil */
+@media (max-width: 991.98px) {
+  .search-form {
+    width: 100%;
+    margin-top: $spacing-md;
+    margin-right: 0;
+
+    .input-group {
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%; 
+      opacity: 1; 
+      position: static; 
+      margin-left: 0; 
+      border-radius: 0px; 
+    }
+
+    .search-btn {
+      border-radius: 0px; 
+      width: auto; 
+      padding: $spacing-sm $spacing-lg;
+      background-color: $color-brand-primary;
+      color: $color-white;
+      transform: none;
+      box-shadow: none;
+
+      &:hover {
+        transform: none;
+        background-color: lighten($color-brand-primary, 5%);
+      }
+    }
+  }
+}

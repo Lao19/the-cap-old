@@ -1,5 +1,7 @@
-<header>
-  <div class="bg-light border-bottom py-1">
+<header data-controller="scroll" data-scroll-threshold-value="100">
+
+  <%#+ Navbar de contacto (en dehuso por los momentos) %>
+  <%# <div class="bg-light border-bottom py-1 nav-contact">
     <div class="container">
       <div class="d-flex justify-content-end gap-3">
         <a href="tel:+1234567890" class="text-decoration-none text-dark small">
@@ -12,39 +14,49 @@
         </a>
       </div>
     </div>
-  </div>
-  <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+  </div> %>
+
+
+  <%#+ Navbar principal %>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom py-0">
     <div class="container">
+
+      <%#+ Logo %>
       <a class="navbar-brand" href="<%= root_path %>">
-        <span class="text-primary fw-bold" style="font-size: 1.5rem;">Captain</span><span style="font-size: 1.5rem;">Fasteners</span>
+        <%= image_tag "logo7.png", class: "logo-img", alt: "Tornillos El Capitan" %>
       </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
-        <span class="navbar-toggler-icon"></span>
+
+      <%#+ Boton de despliegue del offcanvas %>
+      <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+        <i class="bi bi-chevron-double-left fs-2"></i>
       </button>
 
-      <div class="collapse navbar-collapse" id="navbarContent">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+      <%#+ Elementos del navbar principal (en pantallas grandes) %>
+      <div class="d-none d-lg-flex align-items-center ">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-5">
           <li class="nav-item">
-            <a class="nav-link active" href="<%= root_path %>">Inicio</a>
+            <a class="nav-link <%= active_class(root_path) %>" href="<%= root_path %>">INICIO</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="<%= catalog_index_path %>">Catálogo</a>
+            <a class="nav-link <%= active_class(catalog_index_path) %>" href="<%= catalog_index_path %>">CATÁLOGO</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="<%= help_path %>">Ayuda</a>
+            <a class="nav-link <%= active_class(help_path) %>" href="<%= help_path %>">AYUDA</a>
           </li>
         </ul>
-        <form class="d-flex me-3" action="<%= catalog_index_path %>" method="get">
+        <%# + Barra de busqueda (pantallas grandes) %>
+        <form class="search-form" action="<%= catalog_index_path %>" method="get">
           <div class="input-group">
-            <input class="form-control" type="search" name="search" placeholder="Buscar tornillos..." aria-label="Buscar" value="<%= params[:search] %>">
-            <button class="btn btn-outline-primary" type="submit"><i class="bi bi-search"></i></button>
+            <input class="search-input" type="search" name="search" placeholder="Buscar tornillos..." aria-label="Buscar" value="<%= params[:search] %>">
+            <button class="search-btn" type="submit"><i class="bi bi-search"></i></button>
           </div>
         </form>
-        <div class="d-flex align-items-center">
+
+        <div class="d-flex align-items-center ms-3">
           <% unless user_signed_in? %>
-            <a href="<%= new_user_session_path %>" class="text-dark me-3">Iniciar Sesión</a>
+            <a href="<%= new_user_session_path %>" role="button" class="btn-auth me-3">INICIAR SESIÓN</a>
           <% end %>
-          <a href="<%= cart_path %>" class="position-relative text-dark">
+          <a href="<%= cart_path %>" class="position-relative btn-cart">
             <i class="bi bi-cart3 fs-5"></i>
             <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
               <%= cart_product_count %>
@@ -55,21 +67,95 @@
       </div>
     </div>
   </nav>
+
+<%# + Offcanvas responsive %>
+  <div class="offcanvas offcanvas-end offcanvas-lg" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menú</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <ul class="navbar-nav justify-content-start pe-3">
+
+        <% if user_signed_in? %>
+          <div class="d-flex flex-column gap-2 mb-3">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span class="fs-4 offcanvas-welcome">¡BIENVENIDO!</span>
+
+              <a href="<%= cart_path %>" class="position-relative offcanvas-cart btn-cart">
+                <i class="bi bi-cart3 fs-5"></i>
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                  <%= cart_product_count %>
+                  <span class="visually-hidden">artículos en el carrito</span>
+                </span>
+              </a>
+            </div>
+            
+            <span class="fs-6 fw-semibold"><%= current_user.company_identifier.present? ? current_user.company_identifier : current_user.email %></span>
+          </div>
+
+          <div class=" d-flex flex-row gap-2 ">
+            <a href="<%= company_profile_path %>" class="btn btn-auth">PERFIL EMPRESARIAL</a>
+            <a href="<%= edit_user_registration_path %>" class="btn btn-auth">CONFIGURACIÓN</a>
+          </div>
+
+          <hr class="justify-content-start mt-5 mb-3"> 
+        <% end %>
+
+        <li class="nav-item mb-3">
+          <form class="search-form d-flex" action="<%= catalog_index_path %>" method="get">
+            <div class="input-group">
+              <input class="form-control" type="search" name="search" placeholder="Buscar tornillos..." aria-label="Buscar" value="<%= params[:search] %>">
+              <button class="btn search-btn" type="submit"><i class="bi bi-search"></i></button>
+            </div>
+          </form>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fs-6 <%= active_class(root_path) %>" aria-current="page" href="<%= root_path %>">INICIO</a>
+        </li>
+        <li class="nav-item ">
+          <a class="nav-link fs-6 <%= active_class(catalog_index_path) %>" href="<%= catalog_index_path %>">CATÁLOGO</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fs-6 <%= active_class(help_path) %>" href="<%= help_path %>">AYUDA</a>
+        </li>
+        <li class="nav-item d-flex justify-content-center align-items-center mt-5">
+          <% unless user_signed_in? %>
+            <a href="<%= new_user_session_path %>" role="button" class="btn btn-auth">INICIAR SESIÓN</a>
+          <% end %>
+        </li>
+      </ul>
+      <% if user_signed_in? %>
+        <%= button_to "CERRAR SESIÓN", destroy_user_session_path, method: :delete, class: "btn btn-exit justify-content-end mt-auto text-center" %>
+      <% end %>
+    </div>
+  </div>
+  
+  <%# + Navbar de acceso rapido %>
   <% if user_signed_in? %>
-    <div class="bg-primary text-white py-2">
+    <div class="text-white py-0 nav-user d-none d-lg-block">
       <div class="container">
         <div class="d-flex justify-content-between align-items-center">
           <div class="text-white">
-            <span class="fs-5 fw-semibold"><%= current_user.company_identifier.present? ? current_user.company_identifier : current_user.email %></span>
+            <span class="fw-semibold">Bienvenido, <%= current_user.company_identifier.present? ? current_user.company_identifier : current_user.email %></span>
           </div>
-          <div class="d-flex gap-3">
-            <a href="<%= edit_user_registration_path %>" class="text-white text-decoration-none">
-              Configuración
+          <div class="d-flex gap-5">
+            <a href="<%= company_profile_path %>" class="<%= active_class(company_profile_path) %> nav-link-user text-white text-decoration-none">
+              PERFIL EMPRESARIAL
             </a>
-            <%= button_to "Cerrar Sesión", destroy_user_session_path, method: :delete, class: "btn btn-link text-white text-decoration-none p-0" %>
+            <a href="<%= edit_user_registration_path %>" class="<%= active_class(edit_user_registration_path) %> nav-link-user text-white text-decoration-none">
+              CONFIGURACIÓN
+            </a>
+            <%# Verificar si el usuario está logueado Y tiene el rol de administrador %>
+            <% if user_signed_in? && current_user.admin? %>
+              <a href="<%= admin_root_path %>" class="<%= active_class(admin_root_path) %> nav-link-user text-white text-decoration-none">
+                ADMINISTRADOR
+              </a>
+            <% end %>
+            <%# <%= button_to "CERRAR SESION", destroy_user_session_path, method: :delete, class: "btn btn-exit" %>
           </div>
         </div>
       </div>
     </div>
   <% end %>
-</header> 
+</header>
