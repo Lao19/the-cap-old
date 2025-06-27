@@ -146,6 +146,12 @@
             <a href="<%= edit_user_registration_path %>" class="<%= active_class(edit_user_registration_path) %> nav-link-user text-white text-decoration-none">
               CONFIGURACIÓN
             </a>
+            <%# Verificar si el usuario está logueado Y tiene el rol de administrador %>
+            <% if user_signed_in? && current_user.admin? %>
+              <a href="<%= admin_root_path %>" class="<%= active_class(admin_root_path) %> nav-link-user text-white text-decoration-none">
+                ADMINISTRADOR
+              </a>
+            <% end %>
             <%# <%= button_to "CERRAR SESION", destroy_user_session_path, method: :delete, class: "btn btn-exit" %>
           </div>
         </div>

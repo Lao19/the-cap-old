@@ -1,18 +1,20 @@
-<div class="container py-5">
+<%= render 'shared/page_banner', title: "Solicitud de cuenta" %>
+
+<%# + application section %>
+<div class="container pt-5 pb-0 auth-section">
   <div class="row justify-content-center">
-    <div class="col-md-8 col-lg-6">
-      <div class="card shadow">
-        <div class="card-header bg-primary text-white">
-          <h3 class="card-title mb-0">
-            <i class="bi bi-person-plus me-2"></i>
-            Solicitar Acceso a Cuenta
-          </h3>
-        </div>
+    <div class="application container col-md-8 col-lg-6">
+      <div class="card auth-card mb-5 shadow">
         <div class="card-body p-4">
-          <p class="text-muted mb-4">
-            Complete este formulario para solicitar acceso a nuestro catálogo de tornillos y sistema de cotizaciones. 
-            Revisaremos su solicitud y nos pondremos en contacto con usted en 24-48 horas.
-          </p>
+          <div class="login-text mb-5">
+            <h4 class="mb-4 auth-title fw-bold display-6">
+              Aplica para ser cliente
+            </h4>
+            <p class="auth-subtitle display-7 fw-light">
+              Complete este formulario para solicitar acceso a nuestro catálogo de tornillos y sistema de cotizaciones. 
+              Revisaremos su solicitud y nos pondremos en contacto con usted en breve.
+            </p>
+          </div>
 
           <%= form_with model: @application, local: true, class: "needs-validation" do |f| %>
             <% if @application.errors.any? %>
@@ -28,72 +30,87 @@
 
             <div class="row">
               <div class="col-md-6 mb-3">
-                <%= f.label :first_name, class: "form-label" do %>
-                  Nombre <span class="text-danger">*</span>
-                <% end %>
-                <%= f.text_field :first_name, class: "form-control #{'is-invalid' if @application.errors[:first_name].any?}", required: true %>
-                <% if @application.errors[:first_name].any? %>
-                  <div class="invalid-feedback">
-                    <%= @application.errors[:first_name].join(', ') %>
-                  </div>
-                <% end %>
+                <div class="mb-5 input-data">
+                  <%= f.text_field :first_name, autofocus: true, autocomplete: "first_name", class: "form-control #{'is-invalid' if @application.errors[:first_name].any?}", required: true, placeholder: "" %>
+                  <div class="underline"></div>
+                  <%= f.label :first_name,"Nombre", class: "form-label" %>
+                  <% if @application.errors[:first_name].any? %>
+                    <div class="invalid-feedback">
+                      <%= @application.errors[:first_name].join(', ') %>
+                    </div>
+                  <% end %>
+                </div>
               </div>
 
               <div class="col-md-6 mb-3">
-                <%= f.label :last_name, class: "form-label" do %>
-                  Apellido <span class="text-danger">*</span>
-                <% end %>
-                <%= f.text_field :last_name, class: "form-control #{'is-invalid' if @application.errors[:last_name].any?}", required: true %>
-                <% if @application.errors[:last_name].any? %>
+                <div class="mb-5 input-data">
+                  <%= f.text_field :last_name, autofocus: true, autocomplete: "last_name", class: "form-control #{'is-invalid' if @application.errors[:last_name].any?}", required: true, placeholder: "" %>
+                  <div class="underline"></div>
+                  <%= f.label :last_name,"Apellido", class: "form-label" %>
+                  <% if @application.errors[:last_name].any? %>
+                    <div class="invalid-feedback">
+                      <%= @application.errors[:last_name].join(', ') %>
+                    </div>
+                  <% end %>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="mb-5">
+              <div class="mb-5 input-data">
+                <%= f.text_field :company_name, autofocus: true, autocomplete: "company_name", class: "form-control #{'is-invalid' if @application.errors[:company_name].any?}", required: true, placeholder: "" %>
+                <div class="underline"></div>
+                <%= f.label :company_name,"Nombre de la empresa", class: "form-label" %>
+                <% if @application.errors[:company_name].any? %>
                   <div class="invalid-feedback">
-                    <%= @application.errors[:last_name].join(', ') %>
+                    <%= @application.errors[:company_name].join(', ') %>
                   </div>
                 <% end %>
               </div>
             </div>
 
-            <div class="mb-3">
-              <%= f.label :company_name, class: "form-label" do %>
-                Nombre de la Empresa <span class="text-danger">*</span>
-              <% end %>
-              <%= f.text_field :company_name, class: "form-control #{'is-invalid' if @application.errors[:company_name].any?}", required: true %>
-              <% if @application.errors[:company_name].any? %>
-                <div class="invalid-feedback">
-                  <%= @application.errors[:company_name].join(', ') %>
-                </div>
-              <% end %>
-            </div>
-
-            <div class="mb-3">
-              <%= f.label :email, class: "form-label" do %>
-                Correo Electrónico <span class="text-danger">*</span>
-              <% end %>
-              <%= f.email_field :email, class: "form-control #{'is-invalid' if @application.errors[:email].any?}", required: true %>
-              <% if @application.errors[:email].any? %>
-                <div class="invalid-feedback">
-                  <%= @application.errors[:email].join(', ') %>
-                </div>
-              <% end %>
+            <div class="mb-5">
+              <div class="mb-1 input-data">
+                <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control #{'is-invalid' if @application.errors[:email].any?}", required: true, placeholder: "" %>
+                <div class="underline"></div>
+                <%= f.label :email,"Correo Electrónico", class: "form-label" %>
+                <% if @application.errors[:email].any? %>
+                  <div class="invalid-feedback">
+                    <%= @application.errors[:email].join(', ') %>
+                  </div>
+                <% end %>
+              </div>
               <small class="form-text text-muted">Este será su correo de acceso si es aprobado.</small>
             </div>
 
-            <div class="mb-4">
-              <%= f.label :phone, class: "form-label" do %>
-                Número de Teléfono <span class="text-danger">*</span>
-              <% end %>
-              <%= f.telephone_field :phone, class: "form-control #{'is-invalid' if @application.errors[:phone].any?}", required: true %>
-              <% if @application.errors[:phone].any? %>
-                <div class="invalid-feedback">
-                  <%= @application.errors[:phone].join(', ') %>
-                </div>
-              <% end %>
+            <div class="mb-5">
+              <div class="mb-1 input-data">
+                <%= f.phone_field :phone, autofocus: true, autocomplete: "phone", class: "form-control #{'is-invalid' if @application.errors[:phone].any?}", required: true, placeholder: "" %>
+                <div class="underline"></div>
+                <%= f.label :phone,"Número de Teléfono", class: "form-label" %>
+                <% if @application.errors[:phone].any? %>
+                  <div class="invalid-feedback">
+                    <%= @application.errors[:phone].join(', ') %>
+                  </div>
+                <% end %>
+              </div>
             </div>
 
-            <div class="d-grid gap-2">
-              <%= f.submit "Enviar Solicitud", class: "btn btn-primary btn-lg" %>
-              <%= link_to "Cancelar", root_path, class: "btn btn-outline-secondary" %>
+            <div class="d-flex justify-content-center">
+              <%= f.submit "Enviar Solicitud", class: "btn btn-session" %>
             </div>
           <% end %>
+        </div>
+      </div>
+
+      <%# + Application card  %>
+      <div class="card auth-card pt-3 pb-3 mb-4 ">
+        <div class="card-body pb-4 d-flex flex-column align-items-center">
+          <p class="mb-2 text">¿Ya tienes una cuenta?</p>
+          <div class="d-flex justify-content-center">
+            <a href="<%= new_user_session_path %>" role="button" class="btn-session px-4">Iniciar Sesión</a>
+          </div>
         </div>
       </div>
     </div>
