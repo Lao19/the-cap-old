@@ -60,10 +60,10 @@
 
 
     <%# + TRUST SECTION %>
-    <section class="py-4 mb-4 bg-light">
+    <section class="py-4 px-5 mb-4 bg-light">
         <div class="container">
             <div class="trust-indicators p-3 rounded">
-                <div class="row align-items-center g-3 flex-nowrap justify-content-center">
+                <div class="row align-items-center g-3 px-5 flex-nowrap justify-content-center">
                     <div class="col-md-3 col-auto text-center">
                         <div class="trust-stat">
                             <div class="trust-stat-number">38+</div>
@@ -91,7 +91,7 @@
         <!-- Popular Categories -->
         <section class="py-5 mb-5">
             <h2>Explora nuestro amplio catálogo</h2>
-            <div class="row row-cols-2 row-cols-md-4 g-3">
+            <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 row-cols-sm-2   g-3">
                 <% @categories.each do |category| %>
                     <div class="col">
                         <%= link_to catalog_path(category), class: "text-decoration-none", data: { turbo_frame: "_top" } do %>
