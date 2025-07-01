@@ -8,8 +8,8 @@
         <thead>
           <tr>
             <th>SKU</th>
-            <th>Description</th>
-            <th>Quantity</th>
+            <th>Descripción</th>
+            <th>Cantidad</th>
           </tr>
         </thead>
         <tbody>
@@ -26,7 +26,7 @@
                       style: "width: 80px;", 
                       min: 1, 
                       value: nil,
-                      placeholder: "pieces",
+                      placeholder: "pcs",
                       data: { 
                         bulk_cart_target: "quantity",
                         action: "change->bulk-cart#quantityChanged input->bulk-cart#quantityChanged"
@@ -38,7 +38,7 @@
                         action: "click->bulk-cart#addSingleItem",
                         product_id: product.id
                       } do %>
-                    Add
+                    Agregar
                   <% end %>
                 </div>
               </td>
@@ -52,7 +52,7 @@
           <%= paginate products %>
         </div>
         <div>
-          <%= f.submit "Add All to Cart", class: "btn btn-outline-primary" %>
+          <%= f.submit "Añadir todo", class: "btn btn-session" %>
         </div>
       </div>
     <% end %>

@@ -1,19 +1,18 @@
-<div class="col-lg-3 mb-4">
+<div class="col-12 col-lg-3 mb-4 filter-sidebar"> 
   <%= turbo_frame_tag "filter_sidebar" do %>
-    <div class="card border mb-4">
-      <div class="card-header bg-light">
-        <h5 class="mb-0">Filter Products</h5>
+    <div class="card mb-4">
+      <div class="card-header filter-header">
+        <h5 class="mb-0 fs-5 fs-md-4 fs-lg-5">Filtrar por:</h5> 
       </div>
       <div class="card-body">
         <div data-controller="filter-form">
-          <!-- Measurement System -->
           <div class="mb-4">
-            <h6 class="mb-2">Measurement System</h6>
+            <h6 class="mb-2 fs-6 fs-md-5">Sistema de medida:</h6>
             <select name="measurement_system"
-                    class="form-select form-select-sm"
+                    class="form-select form-select-sm" {# form-select-sm ya ayuda con el tamaño #}
                     data-action="change->filter-form#updateAllMeasurementOptions"
                     data-filter-form-target="measurementSystem">
-              <option value="">Select Measurement System</option>
+              <option value="">Selecciona el tipo de medida</option>
               <% if @available_options&.dig(:measurement_systems).present? %>
                 <% @available_options[:measurement_systems].each do |system| %>
                   <option value="<%= system[:id] %>" <%= 'selected' if params[:measurement_system].present? && params[:measurement_system].to_i == system[:id] %>>
@@ -24,16 +23,15 @@
             </select>
           </div>
 
-          <!-- Measurements Section -->
           <div class="mb-4" data-filter-form-target="measurementsSection" style="display: <%= params[:measurement_system].present? ? 'block' : 'none' %>;">
-            <h6 class="mb-2">Measurements</h6>
+            <h6 class="mb-2 fs-6 fs-md-5">Medidas:</h6> 
             
             <div class="mb-3">
-              <label class="form-label">Diameter</label>
+              <label class="form-label fs-6 fs-md-6">Diámetro</label>
               <select name="diameter" 
                       class="form-select form-select-sm"
                       data-action="change->filter-form#updateLengthOptions change->filter-form#updateThreadLengthOptions change->filter-form#updateProductList">
-                <option value="">Select Diameter</option>
+                <option value="">Selecciona el diámetro</option>
                 <% if @available_options&.dig(:diameters).present? %>
                   <% @available_options[:diameters].each do |diameter| %>
                     <option value="<%= diameter %>" <%= 'selected' if params[:diameter] == diameter %>>
@@ -45,11 +43,11 @@
             </div>
 
             <div class="mb-3">
-              <label class="form-label">Length</label>
+              <label class="form-label fs-6 fs-md-6">Largo:</label>
               <select name="length" 
                       class="form-select form-select-sm"
                       data-action="change->filter-form#updateDiameterOptions change->filter-form#updateThreadLengthOptions change->filter-form#updateProductList">
-                <option value="">Select Length</option>
+                <option value="">Selecciona el largo</option>
                 <% if @available_options&.dig(:lengths).present? %>
                   <% @available_options[:lengths].each do |length| %>
                     <option value="<%= length %>" <%= 'selected' if params[:length] == length %>>
@@ -61,11 +59,11 @@
             </div>
 
             <div class="mb-3">
-              <label class="form-label">Thread Length</label>
+              <label class="form-label fs-6 fs-md-6">Largo de rosca:</label>
               <select name="thread_length" 
                       class="form-select form-select-sm"
                       data-action="change->filter-form#updateLengthOptions change->filter-form#updateDiameterOptions change->filter-form#updateProductList">
-                <option value="">Select Thread Length</option>
+                <option value="">Selecciona el largo de rooption>
                 <% if @available_options&.dig(:thread_lengths).present? %>
                   <% @available_options[:thread_lengths].each do |thread_length| %>
                     <option value="<%= thread_length %>" <%= 'selected' if params[:thread_length] == thread_length %>>
@@ -77,17 +75,16 @@
             </div>
           </div>
 
-          <!-- Material Properties -->
           <div class="mb-4">
-            <h6 class="mb-2">Material Properties</h6>
+            <h6 class="mb-2 fs-6 fs-md-5">Material:</h6>
             
             <div class="mb-3">
-              <label class="form-label">Material</label>
+              <label class="form-label fs-6 fs-md-6">Material</label>
               <select name="material_id" 
                       class="form-select form-select-sm"
                       data-action="change->filter-form#updateMaterialGradeOptions change->filter-form#updateProductList"
                       data-filter-form-target="material">
-                <option value="">Select Material</option>
+                <option value="">Selecciona el tipo de material</option>
                 <% if @available_options&.dig(:materials).present? %>
                   <% @available_options[:materials].each do |material| %>
                     <option value="<%= material.id %>" <%= 'selected' if params[:material_id].to_i == material.id %>>
@@ -99,11 +96,11 @@
             </div>
 
             <div class="mb-3" data-filter-form-target="materialGradeSection" style="display: <%= params[:material_id].present? ? 'block' : 'none' %>;">
-              <label class="form-label">Material Grade</label>
+              <label class="form-label fs-6 fs-md-6">Grado del material</label> 
               <select name="material_grade_id" 
                       class="form-select form-select-sm"
                       data-action="change->filter-form#updateProductList">
-                <option value="">Select Material Grade</option>
+                <option value="">Selecciona el grado del material</option>
                 <% if @available_options&.dig(:material_grades).present? %>
                   <% @available_options[:material_grades].each do |grade| %>
                     <option value="<%= grade.id %>" <%= 'selected' if params[:material_grade_id].to_i == grade.id %>>
@@ -115,16 +112,15 @@
             </div>
           </div>
 
-          <!-- Physical Characteristics -->
           <div class="mb-4">
-            <h6 class="mb-2">Physical Characteristics</h6>
+            <h6 class="mb-2 fs-6 fs-md-5">Características físicas:</h6>
             
             <div class="mb-3">
-              <label class="form-label">Thread Type</label>
+              <label class="form-label fs-6 fs-md-6">Tipo de rosca</label>
               <select name="thread_type_id" 
                       class="form-select form-select-sm"
                       data-action="change->filter-form#updateProductList">
-                <option value="">Select Thread Type</option>
+                <option value="">Selecciona el tipo de rosca</option>
                 <% if @available_options&.dig(:thread_types).present? %>
                   <% @available_options[:thread_types].each do |type| %>
                     <option value="<%= type.id %>" <%= 'selected' if params[:thread_type_id].to_i == type.id %>>
@@ -136,11 +132,11 @@
             </div>
 
             <div class="mb-3">
-              <label class="form-label">Head Type</label>
+              <label class="form-label fs-6 fs-md-6">Cabeza</label>
               <select name="head_type_id" 
                       class="form-select form-select-sm"
                       data-action="change->filter-form#updateProductList">
-                <option value="">Select Head Type</option>
+                <option value="">Selecciona el tipo de cabeza</option>
                 <% if @available_options&.dig(:head_types).present? %>
                   <% @available_options[:head_types].each do |type| %>
                     <option value="<%= type.id %>" <%= 'selected' if params[:head_type_id].to_i == type.id %>>
@@ -152,11 +148,11 @@
             </div>
 
             <div class="mb-3">
-              <label class="form-label">Point Type</label>
+              <label class="form-label fs-6 fs-md-6">Punta</label> 
               <select name="point_type_id" 
                       class="form-select form-select-sm"
                       data-action="change->filter-form#updateProductList">
-                <option value="">Select Point Type</option>
+                <option value="">Selecciona el tipo de punta</option>
                 <% if @available_options&.dig(:point_types).present? %>
                   <% @available_options[:point_types].each do |type| %>
                     <option value="<%= type.id %>" <%= 'selected' if params[:point_type_id].to_i == type.id %>>
@@ -168,16 +164,15 @@
             </div>
           </div>
 
-          <!-- Additional Properties -->
           <div class="mb-4">
-            <h6 class="mb-2">Additional Properties</h6>
+            <h6 class="mb-2 fs-6 fs-md-5">Propiedades adicionales:</h6> 
             
             <div class="mb-3">
-              <label class="form-label">Finish</label>
+              <label class="form-label fs-6 fs-md-6">Acabado</label> 
               <select name="finish_id" 
                       class="form-select form-select-sm"
                       data-action="change->filter-form#updateProductList">
-                <option value="">Select Finish</option>
+                <option value="">Selecciona el acabado</option>
                 <% if @available_options&.dig(:finishes).present? %>
                   <% @available_options[:finishes].each do |finish| %>
                     <option value="<%= finish.id %>" <%= 'selected' if params[:finish_id].to_i == finish.id %>>
@@ -189,11 +184,11 @@
             </div>
 
             <div class="mb-3">
-              <label class="form-label">Drive Type</label>
+              <label class="form-label fs-6 fs-md-6">Drive</label>
               <select name="drive_type_id" 
                       class="form-select form-select-sm"
                       data-action="change->filter-form#updateProductList">
-                <option value="">Select Drive Type</option>
+                <option value="">Selecciona el tipo de drive</option>
                 <% if @available_options&.dig(:drive_types).present? %>
                   <% @available_options[:drive_types].each do |type| %>
                     <option value="<%= type.id %>" <%= 'selected' if params[:drive_type_id].to_i == type.id %>>
@@ -208,4 +203,4 @@
       </div>
     </div>
   <% end %>
-</div> 
+</div>

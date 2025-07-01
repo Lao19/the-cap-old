@@ -1,5 +1,5 @@
 <!-- Main Content -->
-<div class="trusted-design">
+<div class="trusted-design ">
     <!-- Hero Section -->
     <section class="hero-section position-relative">
 
@@ -26,30 +26,30 @@
 
         <%# + HERO SECTION %>
         <div class="hero-overlay ">
-            <div class="container overlay-hero-content position-relative">
-                <div class="row min-vh-75 align-items-center ">
-                    <div class="col-lg-8 text-white ">
-                        <h1 class="hero-title display-1 mb-4 ">SOMOS MAYORISTAS</h1>
-                        <p class="mb-5 fw-medium">
+            <div class="container-fluid container-lg overlay-hero-content position-relative">
+                <div class="row align-items-center  ">
+                    <div class="col-lg-8 text-white text-center text-lg-start">
+                        <h1 class="hero-title display-3 display-md-2 display-lg-1 mb-4 ">SOMOS MAYORISTAS</h1>
+                        <p class="mb-5 fw-medium fs-6 fs-md-5">
                             Explora nuestra amplia gama de tornillos, tuercas y complementos de alta calidad. 
                             Desde tornillos en acero inoxidable hasta tuercas en bronce, tenemos todo para tus proyectos.
                         </p>
-                        <div class="d-flex gap-3 flex-wrap">
+                        <div class="d-flex gap-3 flex-wrap justify-content-center justify-content-lg-start">
                             <% if user_signed_in? %>
-                              <%= link_to catalog_index_path, class: "btn btn-hero px-4" do %>
-                                  <i class="bi bi-grid-3x3-gap me-2"></i>Ver Catálogo
-                              <% end %>
-                              <%= link_to new_quote_path, class: "btn btn-hero px-4" do %>
-                                  <i class="bi bi-file-earmark-text me-2"></i>Solicitar Cotización
-                              <% end %>
-                          <% else %>
-                              <%= link_to new_application_path, class: "btn btn-hero px-4" do %>
-                                  <i class="bi bi-person-plus me-2"></i>Solicitar Cuenta
-                              <% end %>
-                              <%= link_to catalog_index_path, class: "btn btn-hero px-4" do %>
-                                  <i class="bi bi-grid-3x3-gap me-2"></i>Ver Catálogo
-                              <% end %>
-                          <% end %>
+                            <%= link_to catalog_index_path, class: "btn btn-hero px-3 btn-sm" do %>
+                                <i class="bi bi-grid-3x3-gap me-1"></i>Ver Catálogo
+                            <% end %>
+                            <%= link_to new_quote_path, class: "btn btn-hero px-3 btn-sm" do %> 
+                                <i class="bi bi-file-earmark-text me-1"></i>Solicitar Cotización
+                            <% end %>
+                        <% else %>
+                            <%= link_to new_application_path, class: "btn btn-hero px-3 btn-sm" do %>
+                                <i class="bi bi-person-plus me-1"></i>Solicitar Cuenta
+                            <% end %>
+                            <%= link_to catalog_index_path, class: "btn btn-hero px-3 btn-sm" do %>
+                                <i class="bi bi-grid-3x3-gap me-1"></i>Ver Catálogo
+                            <% end %>
+                        <% end %>
                         </div>
 
                     </div>
@@ -60,9 +60,9 @@
 
 
     <%# + TRUST SECTION %>
-    <section class="py-4 px-5 mb-4 bg-light">
-        <div class="container">
-            <div class="trust-indicators p-3 rounded">
+    <section class="py-1 px-5 mb-4 bg-light">
+        <div class="container-fluid container-lg">
+            <div class="trust-indicators p-2 rounded">
                 <div class="row align-items-center g-3 px-5 flex-nowrap justify-content-center">
                     <div class="col-md-3 col-auto text-center">
                         <div class="trust-stat">
@@ -86,33 +86,31 @@
             </div>
     </section>
 
-    <!-- Main Content -->
-    <div class="container">
-        <!-- Popular Categories -->
-        <section class="py-5 mb-5">
-            <h2>Explora nuestro amplio catálogo</h2>
-            <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 row-cols-sm-2   g-3">
-                <% @categories.each do |category| %>
-                    <div class="col">
-                        <%= link_to catalog_path(category), class: "text-decoration-none", data: { turbo_frame: "_top" } do %>
-                            <div class="category-item text-center">
-                                <div class="category-image mb-2">
-                                    <% if category.images.attached? %>
-                                        <%= image_tag category.images.first.variant(:medium), class: "img-fluid rounded", alt: category.name %>
-                                    <% else %>
-                                        <img src="<%= asset_path('200.png') %>" class="img-fluid rounded" alt="<%= category.name %>">
-                                    <% end %>
-                                </div>
-                                <h5 class="category-name text-dark mb-0"><%= category.name %></h5>
+<%# + Contenido principal de categorias %>
+<div class="container-fluid container-lg">
+    <section class="py-5 mb-5 category-sec">
+        <h2>Explora nuestro amplio catálogo</h2>
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+            <% @categories.each do |category| %>
+                <div class="col">
+                    <%= link_to catalog_path(category), class: "text-decoration-none", data: { turbo_frame: "_top" } do %>
+                        <div class="category-item text-center">
+                            <div class="category-image mb-2">
+                                <% if category.images.attached? %>
+                                    <%= image_tag category.images.first, class: "img-fluid rounded category-img", alt: category.name %>
+                                <% else %>
+                                    <img src="<%= asset_path('200.png') %>" class="img-fluid rounded" alt="<%= category.name %>">
+                                <% end %>
                             </div>
-                        <% end %>
-                    </div>
-                <% end %>
-            </div>
-        </section>
-    </div>
-
-    <div class="container">
+                            <h5 class="category-name text-dark mb-0"><%= category.name %></h5>
+                        </div>
+                    <% end %>
+                </div>
+            <% end %>
+        </div>
+    </section>
+</div>
+    <div class="container-fluid container-lg">
         <!-- Contact Section -->
         <section class="py-5">
             <div class="row g-3">

@@ -1,25 +1,7 @@
 <header data-controller="scroll" data-scroll-threshold-value="100">
-
-  <%#+ Navbar de contacto (en dehuso por los momentos) %>
-  <%# <div class="bg-light border-bottom py-1 nav-contact">
-    <div class="container">
-      <div class="d-flex justify-content-end gap-3">
-        <a href="tel:+1234567890" class="text-decoration-none text-dark small">
-          <i class="bi bi-telephone me-1"></i>
-          (123) 456-7890
-        </a>
-        <a href="mailto:sales@captainfasteners.com" class="text-decoration-none text-dark small">
-          <i class="bi bi-envelope me-1"></i>
-          sales@captainfasteners.com
-        </a>
-      </div>
-    </div>
-  </div> %>
-
-
   <%#+ Navbar principal %>
-  <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom py-0">
-    <div class="container">
+  <nav class="navbar navbar-expand-xxl navbar-light bg-light border-bottom py-0">
+    <div class="container-fluid container-lg ">
 
       <%#+ Logo %>
       <a class="navbar-brand" href="<%= root_path %>">
@@ -27,13 +9,13 @@
       </a>
 
       <%#+ Boton de despliegue del offcanvas %>
-      <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+      <button class="navbar-toggler d-xxl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
         <i class="bi bi-chevron-double-left fs-2"></i>
       </button>
 
       <%#+ Elementos del navbar principal (en pantallas grandes) %>
-      <div class="d-none d-lg-flex align-items-center ">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-5">
+      <div class="d-none d-xxl-flex align-items-center  ">
+        <ul class="navbar-nav me-auto mb-2 mb-xxl-0 gap-5">
           <li class="nav-item">
             <a class="nav-link <%= active_class(root_path) %>" href="<%= root_path %>">INICIO</a>
           </li>
@@ -69,7 +51,7 @@
   </nav>
 
 <%# + Offcanvas responsive %>
-  <div class="offcanvas offcanvas-end offcanvas-xl" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+  <div class="offcanvas offcanvas-end offcanvas-xxl" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
     <div class="offcanvas-header">
       <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menú</h5>
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
@@ -138,8 +120,8 @@
   
   <%# + Navbar de acceso rapido %>
   <% if user_signed_in? %>
-    <div class="text-white py-0 nav-user d-none d-lg-block">
-      <div class="container">
+    <div class="text-white py-0 nav-user d-none d-xxl-block">
+      <div class="container-fluid container-lg">
         <div class="d-flex justify-content-between align-items-center">
           <div class="text-white">
             <span class="fw-semibold">Bienvenido, <%= current_user.company_identifier.present? ? current_user.company_identifier : current_user.email %></span>
