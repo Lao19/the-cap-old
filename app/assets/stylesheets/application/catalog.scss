@@ -1,4 +1,10 @@
 // Catalog page styles
+.catalog-cotainer{
+  font-family: $font-family-base;
+
+}
+
+
 .category-item {
   transition: all 0.3s ease-in-out;
   padding: 0.5rem;
@@ -38,10 +44,23 @@
   color: #6c757d;
 }
 
+.filter-sidebar {
+  font-family: $font-family-base;
+  border-radius: 0px;
+}
+
+.filter-header {
+  color: $color-white;
+  background-color: $color-brand-primary;
+}
+
+
+
+
 // Filter Tags Styles
 .filter-tags {
   padding: 1rem;
-  border-radius: 0.5rem;
+  border-radius: 0px;
 }
 
 .filter-tag {
@@ -51,6 +70,7 @@
   font-size: 1rem;
   font-weight: 500;
   transition: all 0.2s ease-in-out;
+  background-color: $color-brand-primary;
 
   &:hover {
     opacity: 0.9;
@@ -74,3 +94,7 @@
     }
   }
 } 
+
+.clear {
+  border-radius: 0.5rem !important;
+}

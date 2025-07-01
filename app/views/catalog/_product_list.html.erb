@@ -1,7 +1,7 @@
 <% if params[:search].present? %>
   <!-- Search Results -->
   <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2 class="h3 mb-0">Search Results for "<%= params[:search] %>"</h2>
+    <h2 class="h3 mb-0">Resultados para "<%= params[:search] %>"</h2>
     <%= link_to "Clear Search", catalog_index_path, class: "btn btn-outline-secondary btn-sm", data: { turbo_frame: "_top" } %>
   </div>
 
@@ -9,7 +9,7 @@
     <%= render 'shared/catalog/product_table', products: @products_by_length %>
   <% else %>
     <div class="alert alert-info">
-      No products found matching your search criteria. Please try different keywords.
+      No hay productos que coincidan con la búsqueda. Intenta con palabras clave.
     </div>
   <% end %>
 <% elsif params[:measurement_system].present? || params[:diameter].present? || params[:length].present? || 
@@ -22,7 +22,7 @@
     <%= render 'shared/catalog/product_table', products: @products_by_length %>
   <% else %>
     <div class="alert alert-info">
-      No products found matching the selected criteria. Please try different filters.
+      No hay productos que coincidan con la búsqueda. Intenta con palabras clave.
     </div>
   <% end %>
 <% else %>
@@ -30,7 +30,7 @@
     <%= render 'shared/catalog/product_table', products: @products_by_length %>
   <% else %>
     <div class="alert alert-info">
-      No products found matching your criteria. Please try adjusting your filters.
+      No hay productos que coincidan con la búsqueda. Intenta con palabras clave.
     </div>
   <% end %>
 <% end %> 

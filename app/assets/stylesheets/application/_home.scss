@@ -24,11 +24,11 @@
   text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
 
   @media (max-width: 767.98px) {
-    font-size: clamp(1.5rem, 8vw, 2.5rem);
+    font-size: clamp(1.2rem, 7vw, 2rem);
   }
 
   @media (max-width: 575.98px) {
-    font-size: clamp(1.2rem, 9vw, 2rem);
+    font-size: clamp(1rem, 8vw, 1.5rem);
   }
 }
 
@@ -42,41 +42,13 @@
 
   // Reducir la etiqueta en pantallas más pequeñas si es necesario
   @media (max-width: 767.98px) {
-    font-size: 0.8rem;
+    font-size: 0.7rem;
   }
 
   @media (max-width: 575.98px) {
-    font-size: 0.7rem;
+    font-size: 0.5rem;
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -114,6 +86,12 @@
         color: var(--bs-primary);
         padding-left: 0.25rem;
     }
+
+
+
+
+
+
 
     .contact-card, .quote-card {
         background: #fff;
@@ -186,19 +164,42 @@
         transform: translateY(-2px);
     }
 
-    .category-image {
-        overflow: hidden;
-        border-radius: 0.5rem;
-    }
+.category-image {
+    overflow: hidden;
+    border-radius: 0.5rem;
+}
 
-    .category-image img {
-        width: 100%;
-        object-fit: cover;
+.category-image img {
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.3s ease-in-out;
+    aspect-ratio: 4/3;
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .category-image img.category-img {
+        max-width: 280px;
         object-position: center;
-        transition: transform 0.3s ease-in-out;
-        aspect-ratio: 4/3;
+        object-fit: contain;
     }
+}
 
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .category-image img.category-img {
+        max-width: 250px;
+        object-position: center;
+        object-fit: contain;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .category-image img.category-img {
+        max-width: 190px; /* Tamaño para pantallas extra pequeñas */
+        object-position: center;
+        object-fit: contain;
+    }
+}
     .category-item:hover .category-image img {
         transform: scale(1.05);
     }
