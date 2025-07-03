@@ -1,5 +1,9 @@
-// Styles for flash messages
-.alert {
-  border-radius: 0;
-  margin-bottom: 0;
-} 
+.toast-container {
+  top: var(--header-height, 60px) !important;
+}
+
+.toast {
+  font-family: $font-family-base;
+  border-radius: var(--bs-border-radius);
+  margin-bottom: 1rem;
+}
