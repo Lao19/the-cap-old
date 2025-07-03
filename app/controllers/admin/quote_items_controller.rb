@@ -1,12 +1,12 @@
 class Admin::QuoteItemsController < Admin::BaseController
   before_action :set_quote
-  before_action :set_quote_item, only: [:update]
+  before_action :set_quote_item, only: [ :update ]
 
   def update
     if @quote_item.update(quote_item_params)
-      flash[:notice] = "Quote item was successfully updated."
+      flash[:notice] = "Cotización actualizada exitosamente."
     else
-      flash[:alert] = "Unable to update quote item."
+      flash[:alert] = "No se pudo actualizar la cotización."
     end
     redirect_to edit_admin_quote_path(@quote)
   end
@@ -24,4 +24,4 @@ class Admin::QuoteItemsController < Admin::BaseController
   def quote_item_params
     params.require(:quote_item).permit(:quantity, :price)
   end
-end 
+end

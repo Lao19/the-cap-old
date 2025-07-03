@@ -10,7 +10,7 @@ module TheCap
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.0
-
+    config.i18n.default_locale = :es
     # Configure Active Job to use the database adapter
     config.active_job.queue_adapter = :async
 

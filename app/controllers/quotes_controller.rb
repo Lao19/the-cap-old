@@ -1,8 +1,8 @@
 class QuotesController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_cart, only: [:new, :create]
-  before_action :set_quote, only: [:show, :destroy, :accept, :decline, :create_order]
-  before_action :require_company_profile, only: [:new, :create]
+  before_action :set_cart, only: [ :new, :create ]
+  before_action :set_quote, only: [ :show, :destroy, :accept, :decline, :create_order ]
+  before_action :require_company_profile, only: [ :new, :create ]
 
   def index
     @quotes = current_user.quotes
@@ -17,7 +17,7 @@ class QuotesController < ApplicationController
 
   def new
     if @cart.cart_items.empty?
-      redirect_to cart_path, alert: "Your cart is empty. Add items to your cart before creating a quote."
+      redirect_to cart_path, alert: "Tu carrito está vacío! Explora nuestro catálogo para hacer tu pedido."
       return
     end
 
@@ -45,7 +45,7 @@ class QuotesController < ApplicationController
       # Send emails with error handling
       send_quote_emails(@quote)
 
-      redirect_to root_path, notice: "Your quote was successfully created."
+      redirect_to root_path, notice: "Tu cotización fue enviada! Recibirás respuesta en breve."
     else
       @company_profile = current_user.company_profile || current_user.build_company_profile
       render :new, status: :unprocessable_entity
@@ -54,36 +54,36 @@ class QuotesController < ApplicationController
 
   def destroy
     @quote.destroy
-    redirect_to quotes_path, notice: 'Quote was successfully deleted.'
+    redirect_to quotes_path, alert: "Tu cotización fue eliminada."
   end
 
   def accept
     if @quote.can_be_accepted?
       @quote.approved!
-      redirect_to @quote, notice: 'Quote has been accepted successfully.'
+      redirect_to @quote, notice: "Tu cotización fue aprobada."
     else
-      redirect_to @quote, alert: 'Unable to accept quote.'
+      redirect_to @quote, alert: "No fue posible aceptar la cotización."
     end
   end
 
   def decline
     if @quote.can_be_declined?
       @quote.rejected!
-      redirect_to @quote, notice: 'Quote has been declined successfully.'
+      redirect_to @quote, notice: "Tu cotización fue rechazada."
     else
-      redirect_to @quote, alert: 'Unable to decline quote.'
+      redirect_to @quote, alert: "No fue posible rechazar la cotización."
     end
   end
 
   def create_order
     if @quote.can_be_converted_to_order?
       if @quote.convert_to_order
-        redirect_to order_path(@quote.order), notice: 'Order was successfully created from quote.'
+        redirect_to order_path(@quote.order), notice: "Order was successfully created from quote."
       else
-        redirect_to @quote, alert: 'Unable to create order from quote.'
+        redirect_to @quote, alert: "Unable to create order from quote."
       end
     else
-      redirect_to @quote, alert: 'Quote cannot be converted to order at this time.'
+      redirect_to @quote, alert: "Quote cannot be converted to order at this time."
     end
   end
 
@@ -96,13 +96,13 @@ class QuotesController < ApplicationController
   def set_quote
     @quote = current_user.quotes.find(params[:id])
     if @quote.draft?
-      redirect_to quotes_path, alert: 'This quote is not available for viewing.'
+      redirect_to quotes_path, alert: "Esta cotización no está disponible."
     end
   end
 
   def require_company_profile
     unless current_user.company_profile
-      redirect_to edit_company_profile_path(return_to: new_quote_path), alert: 'Please complete your company profile before creating a quote.'
+      redirect_to edit_company_profile_path(return_to: new_quote_path), alert: "Por favor, completa tu perfil de compañía para solicitar tu cotización."
     end
   end
 
@@ -111,7 +111,7 @@ class QuotesController < ApplicationController
     begin
       QuoteMailer.quote_received(quote).deliver_later
     rescue => e
-      Rails.logger.error "Failed to send quote received email for quote #{quote.reference_number}: #{e.message}"
+      Rails.logger.error "Error al enviar el correo electrónico de confirmación de cotización para la cotización #{quote.reference_number}: #{e.message}"
     end
 
     # Send notification email to assigned seller (if assigned)
@@ -119,7 +119,7 @@ class QuotesController < ApplicationController
       begin
         QuoteMailer.quote_notification(quote).deliver_later
       rescue => e
-        Rails.logger.error "Failed to send quote notification email for quote #{quote.reference_number}: #{e.message}"
+        Rails.logger.error "Error al enviar el correo electrónico de notificación de cotización para la cotización #{quote.reference_number}: #{e.message}"
       end
     end
   end
@@ -134,4 +134,4 @@ class QuotesController < ApplicationController
       :address, :city, :state, :zip_code, :country
     )
   end
-end 
+end

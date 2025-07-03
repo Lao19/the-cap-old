@@ -1,10 +1,36 @@
 <% if flash.any? %>
-  <div id="flash" class="mb-4">
+  <div id="flash" data-controller="flash-toasts">
     <% flash.each do |type, message| %>
-      <div class="alert alert-<%= type == 'notice' ? 'success' : 'danger' %> alert-dismissible fade show" role="alert">
-        <%= message %>
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      <%
+        toast_bg_class = case type
+                         when "notice" then "bg-success"
+                         when "alert" then "bg-danger"
+                         when "info" then "bg-info"
+                         when "warning" then "bg-warning"
+                         else "bg-primary"
+                         end
+
+        text_color_class = case type
+                           when "warning", "info" then "text-dark"
+                           else "text-white"
+                           end
+      %>
+
+      <div class="toast hide <%= toast_bg_class %> <%= text_color_class %> border-0"
+           role="alert"
+           aria-live="assertive"
+           aria-atomic="true"
+           data-bs-autohide="false"
+           data-delay="4000"
+           data-animation-in-class="animate__bounceInRight"
+           data-animation-out-class="animate__bounceOutRight"
+           >
+        <div class="toast-header justify-content-between">
+          <i class="bi bi-info-circle-fill me-2" style="color: <%= toast_bg_class == 'bg-success' ? 'darkgreen' : (toast_bg_class == 'bg-danger' ? 'darkred' : 'darkblue') %>;"></i>
+          <strong class="ms-1"> <%= message %> </strong>
+          <button type="button" class="btn-close me-0" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+        </div>
       </div>
     <% end %>
   </div>
-<% end %> 
+<% end %>
