@@ -1,7 +1,7 @@
 <!-- Main Content -->
 <div class="trusted-design ">
     <!-- Hero Section -->
-    <section class="hero-section position-relative">
+    <section class="hero-section position-relative animate__animated animate__fadeIn">
 
         <%# + Esta es una solución momentánea, mientras encuentro como mover los estilos a su hoja de estilos correspondientes %>
         <style>
@@ -25,10 +25,10 @@
 
 
         <%# + HERO SECTION %>
-        <div class="hero-overlay ">
+        <div class="hero-overlay">
             <div class="container-fluid container-lg overlay-hero-content position-relative">
                 <div class="row align-items-center  ">
-                    <div class="col-lg-8 text-white text-center text-lg-start">
+                    <div class="col-lg-8 text-white text-center text-lg-start  animate__animated animate__fadeInLeftBig">
                         <h1 class="hero-title display-3 display-md-2 display-lg-1 mb-4 ">SOMOS MAYORISTAS</h1>
                         <p class="mb-5 fw-medium fs-6 fs-md-5">
                             Explora nuestra amplia gama de tornillos, tuercas y complementos de alta calidad. 
@@ -60,7 +60,7 @@
 
 
     <%# + TRUST SECTION %>
-    <section class="py-1 px-5 mb-4 bg-light">
+    <section class="py-1 px-5 mb-4 trust-section">
         <div class="container-fluid container-lg">
             <div class="trust-indicators p-2 rounded">
                 <div class="row align-items-center g-3 px-5 flex-nowrap justify-content-center">
@@ -86,64 +86,138 @@
             </div>
     </section>
 
-<%# + Contenido principal de categorias %>
-<div class="container-fluid container-lg">
-    <section class="py-5 mb-5 category-sec">
-        <h2>Explora nuestro amplio catálogo</h2>
-        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
-            <% @categories.each do |category| %>
-                <div class="col">
-                    <%= link_to catalog_path(category), class: "text-decoration-none", data: { turbo_frame: "_top" } do %>
-                        <div class="category-item text-center">
-                            <div class="category-image mb-2">
-                                <% if category.images.attached? %>
-                                    <%= image_tag category.images.first, class: "img-fluid rounded category-img", alt: category.name %>
-                                <% else %>
-                                    <img src="<%= asset_path('200.png') %>" class="img-fluid rounded" alt="<%= category.name %>">
-                                <% end %>
-                            </div>
-                            <h5 class="category-name text-dark mb-0"><%= category.name %></h5>
-                        </div>
-                    <% end %>
-                </div>
-            <% end %>
-        </div>
-    </section>
-</div>
+    <%# + fondo animado %>
+    <div class="bg"></div>
+    <div class="bg bg2"></div>
+    <div class="bg bg3"></div>
+
+    <%# + Contenido principal de categorias %>
     <div class="container-fluid container-lg">
-        <!-- Contact Section -->
-        <section class="py-5">
-            <div class="row g-3">
-                <div class="col-md-6">
-                    <div class="contact-card">
-                        <h3 class="h5 mb-3">¿Necesitas ayuda?</h3>
-                        <p class="small text-muted mb-3">Nuestro equipo experimentado está listo para ayudarte con cualquier pregunta sobre nuestros productos o servicios.</p>
-                        <div class="contact-methods">
-                            <div class="contact-method mb-2">
-                                <i class="bi bi-telephone me-2"></i>
-                                <a href="tel:1-800-FASTENERS" class="text-decoration-none">(800) FASTENERS</a>
+        <section class="py-5 mb-5 category-section">
+            
+            <div class="category-text">
+                <h2 class="category-title display-5 display-md-3 display-lg-5">NUESTROS PRODUCTOS</h2>
+                <p class="fw-medium fs-6 fs-md-5">
+                    Explora entre nuestras variadas categorías y pide tu cotización
+                </p>
+            </div>
+
+
+
+            <div class="categories row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+                <% @categories.each do |category| %>
+                    <div class="col">
+                        <%= link_to catalog_path(category), class: "text-decoration-none", data: { turbo_frame: "_top" } do %>
+                            <div class="category-item text-center">
+                                <div class="category-image mb-2">
+                                    <% if category.images.attached? %>
+                                        <%= image_tag category.images.first.variant(:medium), class: "img-fluid rounded category-img", alt: category.name %>
+                                    <% else %>
+                                        <img src="<%= asset_path('200.png') %>" class="img-fluid rounded" alt="<%= category.name %>">
+                                    <% end %>
+                                </div>
+                                <h5 class="category-name text-dark mb-0"><%= category.name %></h5>
                             </div>
-                            <div class="contact-method mb-2">
-                                <i class="bi bi-envelope me-2"></i>
-                                <a href="mailto:sales@fasteners.com" class="text-decoration-none">sales@fasteners.com</a>
-                            </div>
-                            <div class="contact-method">
-                                <i class="bi bi-clock me-2"></i>
-                                <span>Lun-Vie: 8AM - 6PM EST</span>
+                        <% end %>
+                    </div>
+                <% end %>
+            </div>
+        </section>
+    </div>
+
+    <%# + Tutorial de como cotizar %>
+        <section class="how-it-works py-5">
+            <div class="container-fluid container-lg">
+                <div class="row mb-2">
+                    <div class="col-12 howto-text">
+                        <h2 class="fw-bold display-5 display-md-4 display-lg-3">¿Sabes cómo realizar tu cotización?</h2>
+                        <p class="fw-medium fs-6 fs-md-5">Automatiza tu proceso de compra de tornillería en solo unos minutos.</p>
+                    </div>
+                </div>
+
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-6 col-lg-4 d-flex">
+                        <div class="step-card card shadow-sm p-4 w-100">
+                            <div class="card-body text-center">
+                                <div class="step-icon-wrapper mb-4">
+                                    <i class="bi bi-search display-4 step-icon"></i>
+                                </div>
+                                <h3 class="card-title h4 mb-3 fw-bold">1. Explora y Encuentra</h3>
+                                <p class="card-text text-muted">Navega por nuestro extenso catálogo de tornillos, tuercas y accesorios. Utiliza los filtros para encontrar el producto exacto que necesitas.</p>
+                                <%= link_to catalog_index_path, class: "btn-session mt-3" do %>
+                                    Explorar catálogo
+                                <% end %>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="quote-card">
-                        <h3 class="h5 mb-3">Solicita una Cotización</h3>
-                        <p class="small text-muted mb-3">Obtén precios competitivos para tus requerimientos específicos. Nuestro equipo responderá en menos de 24 horas.</p>
-                        <%= link_to new_quote_path, class: "btn btn-primary btn-sm" do %>
-                            Solicitar Cotización
-                        <% end %>
+
+                    <div class="col-md-6 col-lg-4 d-flex">
+                        <div class="step-card card shadow-sm p-4 w-100">
+                            <div class="card-body text-center">
+                                <div class="step-icon-wrapper mb-4">
+                                    <i class="bi bi-file-earmark-plus display-4 step-icon"></i>
+                                </div>
+                                <h3 class="card-title h4 mb-3 fw-bold">2. Prepara tu Solicitud</h3>
+                                <p class="card-text text-muted">Añade los productos y las cantidades deseadas a tu lista de cotización. Revisa los detalles y haz ajustes si es necesario.</p>
+                                <%= link_to cart_path, class: "btn-session mt-3" do %>
+                                    Revisar carrito
+                                <% end %>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 d-flex">
+                        <div class="step-card card shadow-sm p-4 w-100"">
+                            <div class="card-body text-center">
+                                <div class="step-icon-wrapper mb-4">
+                                    <i class="bi bi-envelope-check display-4 step-icon"></i>
+                                </div>
+                                <h3 class="card-title h4 mb-3 fw-bold">3. Envía y Recibe</h3>
+                                <p class="card-text text-muted">Una vez lista, envía tu solicitud. Nuestro equipo de ventas revisará tu pedido y te enviará una respuesta con precios y disponibilidad en tiempo récord.</p>
+                                <%= link_to new_quote_path, class: "btn-session mt-3" do %>
+                                    Envía tu Cotización
+                                <% end %>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
+
+    <%# + Seccion de llamado a la accion %>
+    <%# Eliminado el div padre con container-fluid container-lg %>
+<section class="cta-section py-0 mt-5" > <%# Movido mt-5 a la sección directamente %>
+    <div class="container-fluid cta-container px-0 h-100">
+        <div class="row g-0 h-100">
+            <div class="col-lg-6 cta-content d-flex">
+                <div class="px-4 px-md-5 cta-text mx-auto my-auto w-100">
+                    <h2 class="lh-1 mb-3 text-white fw-bold display-5 display-md-3 display-lg-5">¿Necesitas ayuda?</h2>
+                    <h4 class="text-white fw-medium fs-5 fs-md-4">No dudes en contactarnos</h4>
+                    <%# Ajuste de clases para el párrafo para una mejor responsividad de texto %>
+                    <p class="mt-4 text-white text-lg-start description fs-6 fs-md-5">Nuestro equipo experimentado está listo para ayudarte con cualquier pregunta sobre nuestros productos o servicios.</p>
+                    <div class="contact-methods">
+                        <div class="contact-method nav-link-user mb-2 ">
+                            <i class="bi bi-telephone me-2 text-white fw-bold"></i>
+                            <a href="tel:1-800-FASTENERS" class="text-decoration-none text-white fw-bold">(800) FASTENERS</a>
+                        </div>
+                        <div class="contact-method nav-link-user mb-2">
+                            <i class="bi bi-envelope me-2 text-white fw-bold"></i>
+                            <a href="mailto:info@tornilloselcapitan.com" class="text-decoration-none text-white fw-bold">info@tornilloselcapitan.com</a>
+                        </div>
+                        <%# <div class="contact-method">
+                            <i class="bi bi-clock me-2"></i>
+                            <span>Lun-Vie: 8AM - 6PM EST</span>
+                        </div> %>
+                    </div>
+                </div>
+            </div>      
+            <div class="col-lg-6 img-container">
+                <img src="<%= asset_path('CTA.jpg') %>" 
+                    class="cta-image" 
+                    alt="CTA Image" 
+                >
+            </div>
+        </div>
     </div>
+</section>
 </div>

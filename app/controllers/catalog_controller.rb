@@ -71,7 +71,7 @@ class CatalogController < ApplicationController
       # Get available measurement systems
       measurement_systems: [
         { id: 0, name: "Imperial" },
-        { id: 1, name: "Métrico" }
+        { id: 1, name: "Metric" }
       ].select { |system|
         @products.where(measurement_system: system[:id]).exists?
       },

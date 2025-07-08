@@ -11,6 +11,10 @@
         <a href="<%= parent_path %>" class="breadcrumbs__item"><%= parent_title %></a>
       <% end %>
 
+      <% if defined?(middle_parent) && middle_parent.is_a?(Hash) && middle_parent[:path].present? && middle_parent[:title].present? %>
+        <a href="<%= middle_parent[:path] %>" class="breadcrumbs__item"><%= middle_parent[:title] %></a>
+      <% end %>
+
       <span class="breadcrumbs__item is-active"><%= title %></span>
     </nav>
   </div>

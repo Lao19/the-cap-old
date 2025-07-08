@@ -6,16 +6,16 @@ class Category < ApplicationRecord
   has_many :products, through: :product_categories
 
   has_many_attached :images do |attachable|
-    attachable.variant :thumb, resize_to_limit: [ 160, 120 ]  # 4:3 ratio for thumbnails
-    attachable.variant :small, resize_to_limit: [ 200, 150 ] # Nueva variante para pantallas pequeñas/medianas
-    attachable.variant :medium, resize_to_limit: [ 320, 240 ] # 4:3 ratio for grid display
-    attachable.variant :large, resize_to_limit: [ 640, 480 ]  # 4:3 ratio for larger displays
+    attachable.variant :thumb, resize_to_limit: [ 160, 120 ]
+    attachable.variant :small, resize_to_limit: [ 200, 150 ]
+    attachable.variant :medium, resize_to_limit: [ 320, 240 ]
+    attachable.variant :large, resize_to_limit: [ 640, 480 ]
   end
 
   validates :name, presence: true
 
   scope :visible, -> { where(is_visible: true) }
-  scope :root_categories, -> { where(parent_id: nil) } # Use parent_id for now
+  scope :root_categories, -> { where(parent_id: nil) }
 
   def self.hierarchical_options
     root_categories.flat_map do |root|
