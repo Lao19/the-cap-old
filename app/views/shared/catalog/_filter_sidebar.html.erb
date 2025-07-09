@@ -6,10 +6,11 @@
       </div>
       <div class="card-body">
         <div data-controller="filter-form">
+          <!-- Measurement System Filter -->
           <div class="mb-4">
             <h6 class="mb-2 fs-6 fs-md-5">Sistema de medida:</h6>
             <select name="measurement_system"
-                    class="form-select form-select-sm" {# form-select-sm ya ayuda con el tamaño #}
+                    class="form-select form-select-sm"
                     data-action="change->filter-form#updateAllMeasurementOptions"
                     data-filter-form-target="measurementSystem">
               <option value="">Selecciona el tipo de medida</option>
@@ -23,10 +24,12 @@
             </select>
           </div>
 
+          <!-- Measurement Fields (Dependent on Measurement System) -->
           <div class="mb-4" data-filter-form-target="measurementsSection" style="display: <%= params[:measurement_system].present? ? 'block' : 'none' %>;">
             <h6 class="mb-2 fs-6 fs-md-5">Medidas:</h6> 
             
-            <div class="mb-3">
+            <!-- Diameter Field -->
+            <div class="mb-3" data-filter-form-target="diameterField" style="display: <%= @available_options&.dig(:diameters).present? ? 'block' : 'none' %>;">
               <label class="form-label fs-6 fs-md-6">Diámetro</label>
               <select name="diameter" 
                       class="form-select form-select-sm"
@@ -42,7 +45,8 @@
               </select>
             </div>
 
-            <div class="mb-3">
+            <!-- Length Field -->
+            <div class="mb-3" data-filter-form-target="lengthField" style="display: <%= @available_options&.dig(:lengths).present? ? 'block' : 'none' %>;">
               <label class="form-label fs-6 fs-md-6">Largo:</label>
               <select name="length" 
                       class="form-select form-select-sm"
@@ -58,12 +62,13 @@
               </select>
             </div>
 
-            <div class="mb-3">
+            <!-- Thread Length Field -->
+            <div class="mb-3" data-filter-form-target="threadLengthField" style="display: <%= @available_options&.dig(:thread_lengths).present? ? 'block' : 'none' %>;">
               <label class="form-label fs-6 fs-md-6">Largo de rosca:</label>
               <select name="thread_length" 
                       class="form-select form-select-sm"
                       data-action="change->filter-form#updateLengthOptions change->filter-form#updateDiameterOptions change->filter-form#updateProductList">
-                <option value="">Selecciona el largo de rooption>
+                <option value="">Selecciona el largo de rosca</option>
                 <% if @available_options&.dig(:thread_lengths).present? %>
                   <% @available_options[:thread_lengths].each do |thread_length| %>
                     <option value="<%= thread_length %>" <%= 'selected' if params[:thread_length] == thread_length %>>
@@ -75,7 +80,8 @@
             </div>
           </div>
 
-          <div class="mb-4">
+          <!-- Material Section -->
+          <div class="mb-4" data-filter-form-target="materialSection" style="display: <%= @available_options&.dig(:materials).present? ? 'block' : 'none' %>;">
             <h6 class="mb-2 fs-6 fs-md-5">Material:</h6>
             
             <div class="mb-3">
@@ -112,10 +118,11 @@
             </div>
           </div>
 
-          <div class="mb-4">
+          <!-- Physical Characteristics Section -->
+          <div class="mb-4" data-filter-form-target="physicalCharacteristicsSection" style="display: <%= (@available_options&.dig(:thread_types).present? || @available_options&.dig(:head_types).present? || @available_options&.dig(:point_types).present?) ? 'block' : 'none' %>;">
             <h6 class="mb-2 fs-6 fs-md-5">Características físicas:</h6>
             
-            <div class="mb-3">
+            <div class="mb-3" data-filter-form-target="threadTypeField" style="display: <%= @available_options&.dig(:thread_types).present? ? 'block' : 'none' %>;">
               <label class="form-label fs-6 fs-md-6">Tipo de rosca</label>
               <select name="thread_type_id" 
                       class="form-select form-select-sm"
@@ -131,7 +138,7 @@
               </select>
             </div>
 
-            <div class="mb-3">
+            <div class="mb-3" data-filter-form-target="headTypeField" style="display: <%= @available_options&.dig(:head_types).present? ? 'block' : 'none' %>;">
               <label class="form-label fs-6 fs-md-6">Cabeza</label>
               <select name="head_type_id" 
                       class="form-select form-select-sm"
@@ -147,7 +154,7 @@
               </select>
             </div>
 
-            <div class="mb-3">
+            <div class="mb-3" data-filter-form-target="pointTypeField" style="display: <%= @available_options&.dig(:point_types).present? ? 'block' : 'none' %>;">
               <label class="form-label fs-6 fs-md-6">Punta</label> 
               <select name="point_type_id" 
                       class="form-select form-select-sm"
@@ -164,10 +171,11 @@
             </div>
           </div>
 
-          <div class="mb-4">
+          <!-- Additional Properties Section -->
+          <div class="mb-4" data-filter-form-target="additionalPropertiesSection" style="display: <%= (@available_options&.dig(:finishes).present? || @available_options&.dig(:drive_types).present?) ? 'block' : 'none' %>;">
             <h6 class="mb-2 fs-6 fs-md-5">Propiedades adicionales:</h6> 
             
-            <div class="mb-3">
+            <div class="mb-3" data-filter-form-target="finishField" style="display: <%= @available_options&.dig(:finishes).present? ? 'block' : 'none' %>;">
               <label class="form-label fs-6 fs-md-6">Acabado</label> 
               <select name="finish_id" 
                       class="form-select form-select-sm"
@@ -183,7 +191,7 @@
               </select>
             </div>
 
-            <div class="mb-3">
+            <div class="mb-3" data-filter-form-target="driveTypeField" style="display: <%= @available_options&.dig(:drive_types).present? ? 'block' : 'none' %>;">
               <label class="form-label fs-6 fs-md-6">Drive</label>
               <select name="drive_type_id" 
                       class="form-select form-select-sm"

@@ -4,8 +4,19 @@ export default class extends Controller {
   static targets = [
     "measurementSystem",
     "measurementsSection",
+    "diameterField",
+    "lengthField", 
+    "threadLengthField",
     "material",
-    "materialGradeSection"
+    "materialSection",
+    "materialGradeSection",
+    "physicalCharacteristicsSection",
+    "threadTypeField",
+    "headTypeField",
+    "pointTypeField",
+    "additionalPropertiesSection",
+    "finishField",
+    "driveTypeField"
   ]
 
   connect() {
@@ -111,6 +122,7 @@ export default class extends Controller {
         const select = this.element.querySelector('select[name="material_id"]')
         if (select) {
           this.updateSelectOptions(select, data)
+          this.updateFieldVisibility('materialSection', data.length > 0)
           // If material is selected, update material grade options
           if (select.value) {
             this.updateMaterialGradeOptions(select.value)
@@ -136,6 +148,8 @@ export default class extends Controller {
         const select = this.element.querySelector('select[name="thread_type_id"]')
         if (select) {
           this.updateSelectOptions(select, data)
+          this.updateFieldVisibility('threadTypeField', data.length > 0)
+          this.updateSectionVisibility()
         }
       })
       .catch(error => console.error('Error fetching thread type options:', error))
@@ -150,6 +164,8 @@ export default class extends Controller {
         const select = this.element.querySelector('select[name="head_type_id"]')
         if (select) {
           this.updateSelectOptions(select, data)
+          this.updateFieldVisibility('headTypeField', data.length > 0)
+          this.updateSectionVisibility()
         }
       })
       .catch(error => console.error('Error fetching head type options:', error))
@@ -164,6 +180,8 @@ export default class extends Controller {
         const select = this.element.querySelector('select[name="point_type_id"]')
         if (select) {
           this.updateSelectOptions(select, data)
+          this.updateFieldVisibility('pointTypeField', data.length > 0)
+          this.updateSectionVisibility()
         }
       })
       .catch(error => console.error('Error fetching point type options:', error))
@@ -178,6 +196,8 @@ export default class extends Controller {
         const select = this.element.querySelector('select[name="finish_id"]')
         if (select) {
           this.updateSelectOptions(select, data)
+          this.updateFieldVisibility('finishField', data.length > 0)
+          this.updateSectionVisibility()
         }
       })
       .catch(error => console.error('Error fetching finish options:', error))
@@ -192,6 +212,8 @@ export default class extends Controller {
         const select = this.element.querySelector('select[name="drive_type_id"]')
         if (select) {
           this.updateSelectOptions(select, data)
+          this.updateFieldVisibility('driveTypeField', data.length > 0)
+          this.updateSectionVisibility()
         }
       })
       .catch(error => console.error('Error fetching drive type options:', error))
@@ -270,6 +292,7 @@ export default class extends Controller {
 
   updateSectionVisibility() {
     console.log('Updating section visibility')
+    
     // Show/hide measurements section based on measurement system
     if (this.measurementSystemTarget.value) {
       this.measurementsSectionTarget.style.display = 'block'
@@ -286,6 +309,43 @@ export default class extends Controller {
     } else {
       this.materialGradeSectionTarget.style.display = 'none'
       console.log('Hiding material grade section')
+    }
+
+    // Update section visibility based on available fields
+    this.updatePhysicalCharacteristicsSection()
+    this.updateAdditionalPropertiesSection()
+  }
+
+  updatePhysicalCharacteristicsSection() {
+    const hasThreadTypes = this.threadTypeFieldTarget && this.threadTypeFieldTarget.style.display !== 'none'
+    const hasHeadTypes = this.headTypeFieldTarget && this.headTypeFieldTarget.style.display !== 'none'
+    const hasPointTypes = this.pointTypeFieldTarget && this.pointTypeFieldTarget.style.display !== 'none'
+    
+    if (hasThreadTypes || hasHeadTypes || hasPointTypes) {
+      this.physicalCharacteristicsSectionTarget.style.display = 'block'
+    } else {
+      this.physicalCharacteristicsSectionTarget.style.display = 'none'
+    }
+  }
+
+  updateAdditionalPropertiesSection() {
+    const hasFinishes = this.finishFieldTarget && this.finishFieldTarget.style.display !== 'none'
+    const hasDriveTypes = this.driveTypeFieldTarget && this.driveTypeFieldTarget.style.display !== 'none'
+    
+    if (hasFinishes || hasDriveTypes) {
+      this.additionalPropertiesSectionTarget.style.display = 'block'
+    } else {
+      this.additionalPropertiesSectionTarget.style.display = 'none'
+    }
+  }
+
+  updateFieldVisibility(fieldTarget, hasOptions) {
+    const targetName = `${fieldTarget}Target`
+    if (this[targetName]) {
+      this[targetName].style.display = hasOptions ? 'block' : 'none'
+      console.log(`${fieldTarget} visibility updated:`, hasOptions ? 'visible' : 'hidden')
+    } else {
+      console.log(`Target ${fieldTarget} not found, skipping visibility update`)
     }
   }
 
@@ -346,6 +406,7 @@ export default class extends Controller {
         
         // Update options
         this.updateSelectOptions(select, data)
+        this.updateFieldVisibility('lengthField', data.length > 0)
         
         // If current value is no longer valid, clear it and update dependent fields
         if (currentValue && !data.some(option => option.id === currentValue)) {
@@ -378,6 +439,7 @@ export default class extends Controller {
         
         // Update options
         this.updateSelectOptions(select, data)
+        this.updateFieldVisibility('threadLengthField', data.length > 0)
         
         // If current value is no longer valid, clear it and update dependent fields
         if (currentValue && !data.some(option => option.id === currentValue)) {
@@ -421,6 +483,7 @@ export default class extends Controller {
         
         // Update options
         this.updateSelectOptions(select, data)
+        this.updateFieldVisibility('diameterField', data.length > 0)
         
         // If current value is no longer valid, clear it and update dependent fields
         if (currentValue && !data.some(option => option.id === currentValue)) {
