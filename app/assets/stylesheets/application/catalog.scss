@@ -98,3 +98,38 @@
 .clear {
   border-radius: 0.5rem !important;
 }
+
+
+
+
+
+/* Estilos para la tabla de productos */
+.table {
+  th, td {
+    vertical-align: middle; 
+  }
+
+  @media (max-width: 575.98px) { 
+    font-size: 0.8rem;
+  }
+
+  @media (min-width: 576px) and (max-width: 767.98px) {
+    font-size: 0.9rem;
+  }
+}
+
+// Ajustes específicos para los campos de cantidad dentro de la tabla
+.table .form-control-sm {
+  font-size: 0.8rem;
+  height: 28px;
+  padding: 0.25rem 0.5rem;
+}
+
+// Estilos para el botón '+'
+.btn-add {
+  @media (max-width: 767.98px) {
+    width: 24px;
+    height: 24px;
+    font-size: 1rem;
+  }
+}

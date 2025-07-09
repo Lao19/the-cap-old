@@ -146,15 +146,15 @@
         display: inline-block;
         font-weight: bold;
 
-        &::after {
-            content: '';
-            display: block;
-            width: 150px;
-            height: 5px;
-            background-color: $color-brand-primary;
-            margin-right: 0;
-            margin-left: auto;
-        }
+        // &::after {
+        //     content: '';
+        //     display: block;
+        //     width: 150px;
+        //     height: 5px;
+        //     background-color: $color-brand-primary;
+        //     margin-right: 0;
+        //     margin-left: auto;
+        // }
     }
 
     p {

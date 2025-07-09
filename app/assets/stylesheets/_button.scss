@@ -55,3 +55,15 @@
   font-size: medium;
   font-weight: 600;
 }
+
+.btn-add {
+  @extend .btn;
+  @include button-variant($color-brand-primary, $color-white, transparent);
+  background-color: transparent;
+  color: $color-brand-primary;
+  border-radius: 0px;
+  font-size: medium;
+  font-weight: 600;
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
