@@ -2,8 +2,8 @@
   <!-- Breadcrumb -->
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb small mb-0 py-1" style="font-size: 0.90rem;">
-      <li class="breadcrumb-item"><%= link_to "Home", root_path, class: "text-decoration-none" %></li>
-      <li class="breadcrumb-item"><%= link_to "Catalog", catalog_index_path, class: "text-decoration-none" %></li>
+      <li class="breadcrumb-item"><%= link_to "Inicio", root_path, class: "text-decoration-none" %></li>
+      <li class="breadcrumb-item"><%= link_to "Catálogo", catalog_index_path, class: "text-decoration-none" %></li>
       <% if @breadcrumb_parents.present? %>
         <% @breadcrumb_parents.each do |parent| %>
           <li class="breadcrumb-item"><%= link_to parent[:title], parent[:path], class: "text-decoration-none" %></li>
@@ -53,10 +53,10 @@
             <div class="col-md-8">
               <div class="d-flex align-items-center mb-2">
                 <span class="badge bg-<%= @product.active? ? 'success' : 'danger' %> me-2">
-                  <%= @product.active? ? 'In Stock' : 'Out of Stock' %>
+                  <%= @product.active? ? 'En Stock' : 'Sin Stock' %>
                 </span>
                 <span class="badge bg-<%= @product.measurement_system == 'inch' ? 'warning' : 'primary' %>">
-                  <%= @product.measurement_system == 'inch' ? 'Imperial' : 'Metric' %>
+                  <%= @product.measurement_system == 'inch' ? 'Imperial' : 'Métrico' %>
                 </span>
               </div>
               
@@ -65,13 +65,19 @@
               
               <div class="mb-4">
                 <%= form_with model: CartItem.new, url: cart_items_path, class: "d-flex flex-column" do |f| %>
-                  <div class="input-group input-group-lg">
-                    <%= f.number_field :quantity, class: "form-control", value: 1, min: 1, placeholder: "Enter quantity" %>
-                    <span class="input-group-text">units</span>
-                    <%= f.hidden_field :product_id, value: @product.id %>
-                    <%= f.submit "Add to Cart", class: "btn btn-primary" do %>
-                      <i class="bi bi-cart-plus me-2"></i> Add to Cart
-                    <% end %>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <div class="input-group input-group-lg">
+                        <%= f.number_field :quantity, class: "form-control", value: 1, min: 1, placeholder: "Ingrese cantidad" %>
+                        <span class="input-group-text">pcs</span>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <%= f.hidden_field :product_id, value: @product.id %>
+                      <%= f.submit "Agregar al Carrito", class: "btn btn-primary btn-lg w-100" do %>
+                        <i class="bi bi-cart-plus me-2"></i> Agregar al Carrito
+                      <% end %>
+                    </div>
                   </div>
                 <% end %>
               </div>
@@ -79,7 +85,7 @@
               <!-- Technical Specifications -->
               <div class="card border-0 bg-light mb-4">
                 <div class="card-body p-4">
-                  <h5 class="border-bottom pb-2 mb-3">Technical Specifications</h5>
+                  <h5 class="border-bottom pb-2 mb-3">Especificaciones Técnicas</h5>
                   <div class="row">
                     <div class="col-md-6">
                       <table class="table table-sm mb-0 bg-transparent">
@@ -96,19 +102,19 @@
                           <% end %>
                           <% if @product.material_grade&.name.present? %>
                           <tr class="bg-transparent">
-                            <th class="ps-0 bg-transparent">Material Grade</th>
+                            <th class="ps-0 bg-transparent">Grado del Material</th>
                             <td class="bg-transparent"><%= @product.material_grade.name %></td>
                           </tr>
                           <% end %>
                           <% if @product.thread_type&.name.present? %>
                           <tr class="bg-transparent">
-                            <th class="ps-0 bg-transparent">Thread Type</th>
+                            <th class="ps-0 bg-transparent">Tipo de Rosca</th>
                             <td class="bg-transparent"><%= @product.thread_type.name %></td>
                           </tr>
                           <% end %>
                           <% if @product.head_type&.name.present? %>
                           <tr class="bg-transparent">
-                            <th class="ps-0 bg-transparent">Head Type</th>
+                            <th class="ps-0 bg-transparent">Tipo de Cabeza</th>
                             <td class="bg-transparent"><%= @product.head_type.name %></td>
                           </tr>
                           <% end %>
@@ -120,37 +126,37 @@
                         <tbody>
                           <% if @product.point_type&.name.present? %>
                           <tr class="bg-transparent">
-                            <th class="ps-0 border-0 bg-transparent">Point Type</th>
+                            <th class="ps-0 border-0 bg-transparent">Tipo de Punta</th>
                             <td class="border-0 bg-transparent"><%= @product.point_type.name %></td>
                           </tr>
                           <% end %>
                           <% if @product.finish&.name.present? %>
                           <tr class="bg-transparent">
-                            <th class="ps-0 bg-transparent">Finish</th>
+                            <th class="ps-0 bg-transparent">Acabado</th>
                             <td class="bg-transparent"><%= @product.finish.name %></td>
                           </tr>
                           <% end %>
                           <% if @product.drive_type&.name.present? %>
                           <tr class="bg-transparent">
-                            <th class="ps-0 bg-transparent">Drive Type</th>
+                            <th class="ps-0 bg-transparent">Tipo de Conducción</th>
                             <td class="bg-transparent"><%= @product.drive_type.name %></td>
                           </tr>
                           <% end %>
                           <% if @product.length_str.present? %>
                           <tr class="bg-transparent">
-                            <th class="ps-0 bg-transparent">Length</th>
+                            <th class="ps-0 bg-transparent">Longitud</th>
                             <td class="bg-transparent"><%= @product.length_str %></td>
                           </tr>
                           <% end %>
                           <% if @product.thread_length_str.present? %>
                           <tr class="bg-transparent">
-                            <th class="ps-0 bg-transparent">Thread Length</th>
+                            <th class="ps-0 bg-transparent">Longitud de Rosca</th>
                             <td class="bg-transparent"><%= @product.thread_length_str %></td>
                           </tr>
                           <% end %>
                           <% if @product.diameter_str.present? %>
                           <tr class="bg-transparent">
-                            <th class="ps-0 bg-transparent">Diameter</th>
+                            <th class="ps-0 bg-transparent">Diámetro</th>
                             <td class="bg-transparent"><%= @product.diameter_str %></td>
                           </tr>
                           <% end %>
@@ -165,130 +171,33 @@
         </div>
       </div>
       
-      <!-- Tabs for Additional Information -->
-      <ul class="nav nav-tabs mb-4" id="productTabs" role="tablist">
-        <li class="nav-item" role="presentation">
-          <button class="nav-link active" id="applications-tab" data-bs-toggle="tab" data-bs-target="#applications" type="button" role="tab" aria-controls="applications" aria-selected="true">
-            Applications
-          </button>
-        </li>
-        <li class="nav-item" role="presentation">
-          <button class="nav-link" id="related-tab" data-bs-toggle="tab" data-bs-target="#related" type="button" role="tab" aria-controls="related" aria-selected="false">
-            Related Products
-          </button>
-        </li>
-      </ul>
-      
-      <div class="tab-content" id="productTabsContent">
-        <!-- Applications Tab -->
-        <div class="tab-pane fade show active" id="applications" role="tabpanel" aria-labelledby="applications-tab">
-          <div class="card border-0 shadow-sm mb-4">
-            <div class="card-body p-4">
-              <h5 class="border-bottom pb-2 mb-3">Common Applications</h5>
-              
-              <div class="row g-4">
-                <div class="col-md-6">
-                  <div class="d-flex">
-                    <div class="flex-shrink-0">
-                      <div class="bg-light rounded-circle p-3 me-3">
-                        <i class="bi bi-building fs-4 text-primary"></i>
+      <!-- Related Products Section -->
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+          <h5 class="border-bottom pb-2 mb-3">Productos Relacionados</h5>
+          
+          <% if @related_products.any? %>
+            <div class="row g-4">
+              <% @related_products.each do |product| %>
+                <div class="col-md-4">
+                  <div class="card h-100 border">
+                    <div class="card-body text-center p-3">
+                      <div class="mb-3 py-2">
+                        <%= image_tag "500.png", alt: generate_product_title(product), class: "img-fluid", style: "max-height: 150px;" %>
                       </div>
-                    </div>
-                    <div>
-                      <h6>Construction</h6>
-                      <p class="text-muted small">
-                        <%= @product.material&.name %> fasteners are commonly used in construction projects 
-                        requiring <%= @product.finish&.name || 'durable' %> hardware.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                
-                <div class="col-md-6">
-                  <div class="d-flex">
-                    <div class="flex-shrink-0">
-                      <div class="bg-light rounded-circle p-3 me-3">
-                        <i class="bi bi-tools fs-4 text-primary"></i>
-                      </div>
-                    </div>
-                    <div>
-                      <h6>General Assembly</h6>
-                      <p class="text-muted small">
-                        <%= @product.thread_type&.name || 'These' %> fasteners are ideal for general assembly 
-                        applications requiring <%= @product.head_type&.name || 'standard' %> heads.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                
-                <div class="col-md-6">
-                  <div class="d-flex">
-                    <div class="flex-shrink-0">
-                      <div class="bg-light rounded-circle p-3 me-3">
-                        <i class="bi bi-gear fs-4 text-primary"></i>
-                      </div>
-                    </div>
-                    <div>
-                      <h6>Manufacturing</h6>
-                      <p class="text-muted small">
-                        These <%= @product.length_str.presence || 'standard' %> 
-                        fasteners are suitable for manufacturing equipment and machinery assembly.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                
-                <div class="col-md-6">
-                  <div class="d-flex">
-                    <div class="flex-shrink-0">
-                      <div class="bg-light rounded-circle p-3 me-3">
-                        <i class="bi bi-house fs-4 text-primary"></i>
-                      </div>
-                    </div>
-                    <div>
-                      <h6>Residential</h6>
-                      <p class="text-muted small">
-                        <%= @product.drive_type&.name || 'These' %> fasteners are perfect for DIY and home 
-                        improvement projects requiring reliable hardware.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <!-- Related Products Tab -->
-        <div class="tab-pane fade" id="related" role="tabpanel" aria-labelledby="related-tab">
-          <div class="card border-0 shadow-sm mb-4">
-            <div class="card-body p-4">
-              <h5 class="border-bottom pb-2 mb-3">Related Products</h5>
-              
-              <% if @related_products.any? %>
-                <div class="row g-4">
-                  <% @related_products.each do |product| %>
-                    <div class="col-md-4">
-                      <div class="card h-100 border">
-                        <div class="card-body text-center p-3">
-                          <div class="mb-3 py-2">
-                            <%= image_tag "500.png", alt: generate_product_title(product), class: "img-fluid", style: "max-height: 150px;" %>
+                      <h6 class="mb-1"><%= product.description %></h6>
+                      <p class="small text-muted mb-3">SKU: <%= product.sku %></p>
+                                                <div class="d-grid">
+                            <%= link_to "Ver Detalles", product_path(product), class: "btn btn-sm btn-outline-primary" %>
                           </div>
-                          <h6 class="mb-1"><%= generate_product_title(product) %></h6>
-                          <p class="small text-muted mb-3">SKU: <%= product.sku %></p>
-                          <div class="d-grid">
-                            <%= link_to "View Details", product_path(product), class: "btn btn-sm btn-outline-primary" %>
-                          </div>
-                        </div>
-                      </div>
                     </div>
-                  <% end %>
+                  </div>
                 </div>
-              <% else %>
-                <p class="text-muted">No related products found.</p>
               <% end %>
             </div>
-          </div>
+                        <% else %>
+                <p class="text-muted">No se encontraron productos relacionados.</p>
+              <% end %>
         </div>
       </div>
     </div>
