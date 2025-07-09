@@ -1,9 +1,10 @@
 .help-page {
-    background-color: #f8f9fa;
+    margin-top: 3rem;
+    font-family: $font-family-base;
   }
 
   .accordion-button:not(.collapsed) {
-    background-color: var(--bs-primary);
+    background-color: $color-brand-primary;
     color: white;
   }
 

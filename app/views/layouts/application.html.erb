@@ -10,9 +10,6 @@
 
     <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
@@ -23,6 +20,7 @@
 
 
     <%# Includes application stylesheet %>
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
@@ -30,9 +28,6 @@
   <body>
     <%= render 'shared/header' %>
     
-    <%# Nuevo contenedor para los toasts: Se posiciona fijo en la parte superior derecha %>
-    <%# El 'pt-5' y 'pe-3' son para dejar espacio debajo del header y a la derecha. %>
-    <%# El z-index es importante para asegurar que se muestren por encima de otros elementos. %>
     <div aria-live="polite" aria-atomic="true" class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1080;">
       <%= turbo_frame_tag "flash" do %>
         <%= render 'shared/flash' %>

@@ -1,0 +1,115 @@
+.product-details-dropdown {
+  border-radius: 0.5rem;
+  background-color: #ffffff;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  font-size: 0.8rem;
+
+  .product-image-section {
+    width: 300px;
+    flex-shrink: 0;
+    
+    .product-detail-img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.3em 0.6em;
+    }
+
+    @media (max-width: 767.98px) {
+        width: 60%;
+        margin-bottom: 1rem;
+    }
+
+    @media (max-width: 575.98px) {
+        width: 50%;
+    }
+  }
+
+  .product-info-section {
+    .text-primary {
+      color: $color-brand-primary;
+    }
+ 
+    @media (max-width: 575.98px) {
+        .col { 
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+    }
+  }
+
+  .product-actions-section {
+    width: 250px;
+    flex-shrink: 0;
+    border-left: 1px solid #e9ecef;
+
+    @media (max-width: 991.98px) { // lg-breakpoint es 992px, así que este media query aplica a todo lo que sea menor que lg
+        width: 100%;
+        border-left: none;
+        border-top: 1px solid #e9ecef;
+        margin-left: 0 !important;
+        margin-top: 1rem !important;
+        flex-wrap: wrap; // Permite que los ítems se envuelvan si no caben
+        align-items: flex-start; // Alinea los ítems al inicio del cross-axis (arriba si es columna, izquierda si es fila)
+    }
+
+    .action-group {
+      p {
+        font-size: 0.85rem;
+        margin-bottom: 0.25rem;
+      }
+      small {
+        font-size: 0.75rem;
+      }
+      .form-control-sm {
+        font-size: 0.8rem;
+        height: 28px;
+      }
+      .btn-primary {
+        background-color: $color-brand-primary;
+        border-color: $color-brand-primary;
+        font-size: 0.9rem;
+        padding: 0.25rem 0.5rem;
+        height: 28px;
+      }
+
+      // Para que cada action-group ocupe aproximadamente la mitad del ancho en pantallas pequeñas
+      // Ajustes específicos para pantallas pequeñas, para que estén lado a lado y ocupen espacio
+      @media (max-width: 991.98px) { // Aplica a pantallas menores que lg
+          flex-basis: calc(50% - 0.5rem); // Intenta ocupar el 50% del ancho, ajustando por el gap-3 (1rem)
+          max-width: calc(50% - 0.5rem);
+          flex-grow: 1; // Permite que crezcan y llenen el espacio restante
+          flex-shrink: 1; // Permite que se encojan si es necesario
+          // Asegúrate de que el texto no se corte si el espacio es muy limitado
+          min-width: 140px; // Un ancho mínimo para evitar que el texto se corte
+      }
+
+      @media (max-width: 400px) { // Para móviles muy pequeños (ejemplo)
+          flex-basis: 100%; // Ocupa todo el ancho disponible si la pantalla es muy estrecha
+          max-width: 100%;
+      }
+      
+      .d-flex.align-items-center { // El contenedor del input y el botón +
+        justify-content: center; // Centra estos elementos dentro de su action-group
+        @media (min-width: 992px) { // Desde lg hacia arriba, alinéalos al inicio si es preferible
+          justify-content: flex-start;
+        }
+      }
+
+
+    }
+  }
+}
+
+.product-details-row.d-none {
+  display: none !important;
+}
+
+.product-details-row {
+    transition: all 0.3s ease-in-out; 
+}

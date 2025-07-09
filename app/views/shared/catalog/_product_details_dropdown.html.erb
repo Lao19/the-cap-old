@@ -1,0 +1,161 @@
+<div class="container-fluid container-lg product-details-dropdown p-3 d-flex flex-column flex-md-row align-items-center align-items-md-start justify-content-between gap-3" style="width: 100%;">
+  <div class="product-image-section me-md-4 text-center d-flex flex-column align-items-center justify-content-center" style="flex-basis: 15%; max-width: 100%;">
+    <% if product.images.attached? %>
+      <%= image_tag product.images.first.variant(:large), class: "img-fluid product-detail-img", alt: generate_product_title(product) %>
+    <% else %>
+      <%= image_tag "500.png", class: "img-fluid product-detail-img", alt: generate_product_title(product) %>
+    <% end %>
+    <span class="badge bg-<%= product.measurement_system == 'inch' ? 'warning' : 'primary' %> text-dark mt-2">
+      <%= product.measurement_system == 'inch' ? 'Imperial' : 'Metric' %>
+    </span>
+  </div>
+
+  <%# + Sección de información del producto %>
+  <div class="product-info-section flex-grow-1 row g-2" style="flex-basis: 50%; max-width: 50%;">
+    <%# + Descripción del producto y sku %>
+    <div class="col-12">
+      <h5 class="mb-1 text-primary fw-bold"><%= product.description %></h5>
+      <p class="fs-6 text-muted mb-2">SKU: <span class="fw-semibold"><%= product.sku %></span></p>
+    </div>
+
+    <%# + Primera columna de información %>
+    <div class="col-md-6">
+      <% if product.diameter_str.present? %>
+      <div class="mb-1">
+        <small class="d-block text-muted">Diámetro:</small>
+        <span class="fw-semibold"><%= product.diameter_str %></span>
+      </div>
+      <% end %>
+      <% if product.material&.name.present? %>
+      <div class="mb-1">
+        <small class="d-block text-muted">Material:</small>
+        <span class="fw-semibold"><%= product.material.name %></span>
+      </div>
+      <% end %>
+      <% if product.head_type&.name.present? %>
+      <div class="mb-1">
+        <small class="d-block text-muted">Tipo de cabeza:</small>
+        <span class="fw-semibold"><%= product.head_type.name %></span>
+      </div>
+      <% end %>
+      <% if product.thread_type.present? %>
+      <div class="mb-1">
+        <small class="d-block text-muted">Tipo de rosca:</small>
+        <span class="fw-semibold"><%= product.thread_type.name %></span>
+      </div>
+      <% end %>
+    </div>
+
+    <%# + Segunda columna de información %>
+    <div class="col-md-6">
+      <% if product.length_str.present? %>
+      <div class="mb-1">
+        <small class="d-block text-muted">Largo:</small>
+        <span class="fw-semibold"><%= product.length_str %></span>
+      </div>
+      <% end %>
+      <% if product.material_grade&.name.present? %>
+      <div class="mb-1">
+        <small class="d-block text-muted">Grado:</small>
+        <span class="fw-semibold"><%= product.material_grade.name %></span>
+      </div>
+      <% end %>
+      <% if product.finish&.name.present? %>
+      <div class="mb-1">
+        <small class="d-block text-muted">Acabado:</small>
+        <span class="fw-semibold"><%= product.finish.name %></span>
+      </div>
+      <% end %>
+      <% if product.thread_length_str.present? %>
+      <div class="mb-1">
+        <small class="d-block text-muted">Largo de rosca:</small>
+        <span class="fw-semibold"><%= product.thread_length_str %></span>
+      </div>
+      <% end %>
+      <% if product.point_type&.name.present? %>
+      <div class="mb-1">
+        <small class="d-block text-muted">Tipo de punta:</small>
+        <span class="fw-semibold"><%= product.point_type.name %></span>
+      </div>
+      <% end %>
+      <% if product.drive_type&.name.present? %>
+      <div class="mb-1">
+        <small class="d-block text-muted">Tipo de accionamiento:</small>
+        <span class="fw-semibold"><%= product.drive_type.name %></span>
+      </div>
+      <% end %>
+    </div>
+    
+    <div class="col-12 mt-3">
+        <%= link_to "Ver más", product_path(product), class: "btn btn-link p-0 fw-semibold", data: { turbo_frame: "_top" } %>
+    </div>
+  </div>
+
+  <%# + Sección de acciones de cantidad %>
+  <div class="container-fluid container-lg product-actions-section d-flex flex-md-column align-self-stretch justify-content-center bg-light p-3 rounded gap-3
+              justify-content-center justify-content-evenly justify-content-md-start" style="flex-basis: 25%; max-width: 25%;"> 
+    <div class="action-group mb-3 mb-md-0">
+      <p class="mb-1 text-muted">Comprar por unidad:</p>
+      <div class="d-flex align-items-center justify-content-center justify-content-md-start">
+        <%= form_with url: cart_items_path, method: :post, class: "d-flex gap-2",
+            data: {
+              controller: "bulk-cart",
+              turbo: true,
+              action: "submit->bulk-cart#handleSubmit turbo:submit-end->bulk-cart#handleSubmitEnd"
+            } do |f| %>
+          <%= f.number_field "items[][quantity]",
+              class: "form-control form-control-sm text-center",
+              style: "width: 70px;",
+              min: 1,
+              value: 1,
+              placeholder: "pcs",
+              data: {
+                bulk_cart_target: "quantity",
+                action: "change->bulk-cart#quantityChanged input->bulk-cart#quantityChanged"
+              } %>
+          <%= f.hidden_field "items[][product_id]", value: product.id %>
+          <%= button_tag type: 'submit',
+              class: "btn-add",
+              data: {
+                action: "click->bulk-cart#addSingleItem",
+                product_id: product.id
+              } do %>
+            +
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+    <div class="action-group mt-3 mt-md-5">
+      <p class="mb-1 text-muted">Comprar por bulto:</p>
+      <p class="mb-1 text-primary">Cantidad por bulto: 100pcs</p>
+      <div class="d-flex align-items-center justify-content-center justify-content-md-start"> <%# Centramos el contenido del input/boton %>
+        <%= form_with url: cart_items_path, method: :post, class: "d-flex gap-2",
+            data: {
+              controller: "bulk-cart",
+              turbo: true,
+              action: "submit->bulk-cart#handleSubmit turbo:submit-cart#handleSubmitEnd"
+            } do |f| %>
+          <%= f.number_field "items[][quantity]",
+              class: "form-control form-control-sm text-center",
+              style: "width: 70px;",
+              min: 1,
+              value: 1,
+              placeholder: "pcs",
+              data: {
+                bulk_cart_target: "quantity",
+                action: "change->bulk-cart#quantityChanged input->bulk-cart#quantityChanged"
+              } %>
+          <%= f.hidden_field "items[][product_id]", value: product.id %>
+          <%= button_tag type: 'submit',
+              class: "btn-add",
+              data: {
+                action: "click->bulk-cart#addSingleItem",
+                product_id: product.id
+              } do %>
+            +
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

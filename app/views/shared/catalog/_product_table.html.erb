@@ -1,10 +1,10 @@
 <%= turbo_frame_tag "product_table" do %>
   <div class="table-responsive" data-controller="bulk-cart">
-    <%= form_with url: cart_items_path, method: :post, class: "d-inline", data: { 
+    <%= form_with url: cart_items_path, method: :post, class: "d-inline", data: {
       turbo: true,
       action: "submit->bulk-cart#handleSubmit turbo:submit-end->bulk-cart#handleSubmitEnd"
     } do |f| %>
-      <table class="table table-striped">
+      <table class="table table-striped table-sm p-0">
         <thead>
           <tr>
             <th>SKU</th>
@@ -14,32 +14,53 @@
         </thead>
         <tbody>
           <% products.each do |product| %>
-            <tr>
+            <%# Fila del producto principal, que servirá como TOGGLE %>
+            <tr id="product-row-<%= product.id %>">
               <td>
-                <%= link_to product.sku, product_path(product), class: "text-decoration-none", data: { turbo_frame: "_top" } %>
+                <%# Usamos una etiqueta <a> con los atributos data-bs-toggle para activar el collapse %>
+                <a class="text-decoration-none product-sku-link d-block" <%# d-block para que ocupe todo el td %>
+                   data-bs-toggle="collapse"
+                   href="#collapseDetails-<%= product.id %>" <%# Apunta al ID del div de collapse debajo %>
+                   role="button"
+                   aria-expanded="false"
+                   aria-controls="collapseDetails-<%= product.id %>">
+                  <%= product.sku %>
+                </a>
               </td>
               <td><%= product.description %></td>
               <td>
                 <div class="d-flex gap-2">
-                  <%= f.number_field "items[][quantity]", 
-                      class: "form-control form-control-sm", 
-                      style: "width: 80px;", 
-                      min: 1, 
+                  <%= f.number_field "items[][quantity]",
+                      class: "form-control form-control-sm",
+                      style: "width: 80px;",
+                      min: 1,
                       value: nil,
                       placeholder: "pcs",
-                      data: { 
+                      data: {
                         bulk_cart_target: "quantity",
                         action: "change->bulk-cart#quantityChanged input->bulk-cart#quantityChanged"
                       } %>
                   <%= f.hidden_field "items[][product_id]", value: product.id %>
-                  <%= button_tag type: 'submit', 
-                      class: "btn btn-sm btn-outline-secondary",
-                      data: { 
+                  <%= button_tag type: 'submit',
+                      class: "btn-add",
+                      data: {
                         action: "click->bulk-cart#addSingleItem",
                         product_id: product.id
                       } do %>
-                    Agregar
+                    +
                   <% end %>
+                </div>
+              </td>
+            </tr>
+
+            <%# Fila para el contenido colapsable (inicialmente oculta por la clase "collapse") %>
+            <%# Esta fila no tiene ID, el ID está en el div interno que es el verdadero collapse target %>
+            <tr class="hide-table-padding"> <%# Clase opcional si quieres eliminar el padding de la fila, como tu ejemplo %>
+              <td colspan="3"> <%# OCUPA TODAS LAS COLUMNAS DE TU TABLA (SKU, Descripción, Cantidad) %>
+                <%# El DIV que realmente es el "collapse" de Bootstrap %>
+                <div class="collapse" id="collapseDetails-<%= product.id %>"> <%# El ID debe coincidir con el href del <a> de arriba %>
+                  <%# Aquí renderizamos el partial. Su contenido ya estará en el DOM, solo se oculta/muestra. %>
+                  <%= render partial: "shared/catalog/product_details_dropdown", locals: { product: product } %>
                 </div>
               </td>
             </tr>
@@ -57,4 +78,4 @@
       </div>
     <% end %>
   </div>
-<% end %> 
+<% end %>

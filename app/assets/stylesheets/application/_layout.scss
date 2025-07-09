@@ -1,2 +1,25 @@
-// Styles specific to the application layout 
-// Content from layouts/_application.scss 
+html {
+  height: 100%;
+}
+
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  margin: 0;
+}
+
+header {
+  grid-row: 1;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+main {
+  grid-row: 2;
+}
+
+footer {
+  grid-row: 3;
+}
