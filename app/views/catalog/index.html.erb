@@ -1,13 +1,14 @@
 <%= render 'shared/page_banner', title: "Catálogo de productos" %>
 
-<main class="container-fluid container-lg  catalog-cotainer py-4">
+<main class="container-fluid container-lg  catalog-cotainer py-5">
 
   <div class="catalog-title mb-5 ">
     <h2 class="display-5 fw-bold" >
-      Catálogo de productos
+      CATÁLOGO
     </h2>
+
   </div>
-  <div class="row">
+  <div class="row mt-5">
     <!-- Left Sidebar - Categories & Filters -->
     <% unless params[:search].present? %>
       <%= render 'shared/catalog/filter_sidebar' %>
