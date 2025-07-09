@@ -77,7 +77,6 @@
           </div>
 
           <div class=" d-flex flex-row gap-2 mb-3">
-            <a href="<%= company_profile_path %>" class="btn btn-auth">PERFIL EMPRESARIAL</a>
             <a href="<%= edit_user_registration_path %>" class="btn btn-auth">CONFIGURACIÓN</a>
           </div>
 
@@ -127,9 +126,6 @@
             <span class="fw-semibold">Bienvenido, <%= current_user.company_identifier.present? ? current_user.company_identifier : current_user.email %></span>
           </div>
           <div class="d-flex gap-5">
-            <a href="<%= company_profile_path %>" class="<%= active_class(company_profile_path) %> nav-link-user text-white text-decoration-none">
-              PERFIL EMPRESARIAL
-            </a>
             <a href="<%= edit_user_registration_path %>" class="<%= active_class(edit_user_registration_path) %> nav-link-user text-white text-decoration-none">
               CONFIGURACIÓN
             </a>
