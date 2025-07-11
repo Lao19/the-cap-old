@@ -29,7 +29,7 @@ class ProductImportService
   private
 
   def process_row(row)
-    return if row['DESCRIPCION'].blank?
+    return if clean_value(row['DESCRIPCION']).blank?
 
     begin
       ActiveRecord::Base.transaction do
@@ -37,11 +37,11 @@ class ProductImportService
         product_attrs = map_product_attributes(row)
         
         # Find or create product
-        product = Product.find_or_initialize_by(sku: row['CODIGO'])
+        product = Product.find_or_initialize_by(sku: clean_value(row['CODIGO']))
         product.assign_attributes(product_attrs)
         
         # Handle categories
-        handle_categories(product, row['Categoria'], row['Sub-Categoria'])
+        handle_categories(product, clean_value(row['Categoria']), clean_value(row['Sub-Categoria']))
         
         # Save product
         if product.save
@@ -51,25 +51,25 @@ class ProductImportService
         end
       end
     rescue StandardError => e
-      @errors << { sku: row['CODIGO'], error: e.message }
+      @errors << { sku: clean_value(row['CODIGO']), error: e.message }
     end
   end
 
   def map_product_attributes(row)
     {
-      description: row['DESCRIPCION'],
-      short_description: extract_short_description(row['DESCRIPCION']),
-      measurement_system: determine_measurement_system(row['Size Unit']),
-      material_id: find_or_create_reference_data(:material, row['Material'])&.id,
-      material_grade_id: find_or_create_reference_data(:material_grade, row['Grado'], row['Material'])&.id,
-      thread_type_id: find_or_create_reference_data(:thread_type, row['Tipo de Rosca'])&.id,
-      head_type_id: find_or_create_reference_data(:head_type, row['Cabeza'])&.id,
-      point_type_id: find_or_create_reference_data(:point_type, row['Punta'])&.id,
-      finish_id: find_or_create_reference_data(:finish, row['Acabado'])&.id,
-      drive_type_id: find_or_create_reference_data(:drive_type, row['Drive'])&.id,
-      length_str: row['Largo'],
-      thread_length_str: row['Largo de Rosca'],
-      diameter_str: row['Diametro'],
+      description: clean_value(row['DESCRIPCION']),
+      short_description: extract_short_description(clean_value(row['DESCRIPCION'])),
+      measurement_system: determine_measurement_system(clean_value(row['Size Unit'])),
+      material_id: find_or_create_reference_data(:material, clean_value(row['Material']))&.id,
+      material_grade_id: find_or_create_reference_data(:material_grade, clean_value(row['Grado']), clean_value(row['Material']))&.id,
+      thread_type_id: find_or_create_reference_data(:thread_type, clean_value(row['Tipo de Rosca']))&.id,
+      head_type_id: find_or_create_reference_data(:head_type, clean_value(row['Cabeza']))&.id,
+      point_type_id: find_or_create_reference_data(:point_type, clean_value(row['Punta']))&.id,
+      finish_id: find_or_create_reference_data(:finish, clean_value(row['Acabado']))&.id,
+      drive_type_id: find_or_create_reference_data(:drive_type, clean_value(row['Drive']))&.id,
+      length_str: clean_value(row['Largo']),
+      thread_length_str: clean_value(row['Largo de Rosca']),
+      diameter_str: clean_value(row['Diametro']),
       active: true
     }
   end
@@ -135,6 +135,12 @@ class ProductImportService
     else
       description
     end
+  end
+
+  # Helper method to clean whitespace from CSV values
+  def clean_value(value)
+    return nil if value.nil?
+    value.strip
   end
 
   def generate_error_report
